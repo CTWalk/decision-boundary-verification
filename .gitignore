@@ -6,3 +6,7 @@ __pycache__/
 *.partial
 local-data/
 local-results/
+.hypothesis/
+.coverage
+mutants/
+.pytest_cache/

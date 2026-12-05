@@ -1,0 +1,28 @@
+name: Test quality (property and gap tests)
+
+on:
+  push:
+    branches: [main, verification/release-preflight]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.5'
+      - name: Install pinned quality dependencies
+        run: |
+          python --version
+          python -m pip install -r requirements-quality.lock
+          python -m pip freeze
+      - name: Property and gap tests
+        run: python -m pytest tests_quality -v
+      # The mutation run stays manual: see docs/test-quality.md and quality/run_mutation.sh.

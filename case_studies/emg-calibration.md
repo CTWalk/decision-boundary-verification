@@ -10,7 +10,7 @@ Data: Jiang, N., Pradhan, A., & He, J. (2024). *Gesture Recognition and Biometri
 
 - Fit: participants 1–2, all three sessions, 714 records, 2,142 included windows. Participant 1 had prior feasibility exposure.
 - Unchanged development check: participant 3, 357 records, 1,071 windows.
-- Amendment confirmation: participant 4, 357 records, 1,071 windows; reserved before access according to the dated preregistration. Participants 5–43 remain unexamined according to the source record.
+- Amendment confirmation: participant 4, 357 records, 1,071 windows; reserved for this check by the [preregistration](../docs/grabmyo-p4-confirmation-preregistration.md). The project records say participants 5–43 were never opened ([preregistration](../docs/grabmyo-p4-confirmation-preregistration.md), [result](../docs/grabmyo-p4-confirmation-2026-12-05.md)).
 - 2-second windows at 2,048 Hz, 1-second increment, three windows per 5-second recording with 0.5-second boundary insets. Overlapping windows are not independent samples; insets are not verified movement-onset exclusions.
 - 16 forearm and 12 wrist channels, separately aggregated; WFDB physical mV values; exact channel and input checks; no additional filtering. See the [original input contract](../docs/grabmyo-calibration-contract-proposal.md) for exact PSD and perturbation definitions.
 
@@ -22,14 +22,14 @@ The combined three-level quality rule failed: both plateau percentile thresholds
 
 | Group | p95 | p99 |
 |---|---:|---:|
-| Forearm | 0.008121643068068462 | 0.03230280502774296 |
-| Wrist | 0.0394994348114492 | 0.09926985636678602 |
+| Forearm | 0.0081 | 0.0323 |
+| Wrist | 0.0395 | 0.0993 |
 
-These cutoffs describe the fit distribution, not known clean/dirty separation. See [pilot report](../docs/grabmyo-development-pilot-2026-09-20.md), [fit JSON](../analysis/reports/grabmyo-2026-09-20/fit.json) and [check JSON](../analysis/reports/grabmyo-2026-09-20/check.json).
+Values are rounded; the exact values are in the [fit JSON](../analysis/reports/grabmyo-2026-09-20/fit.json) (`thresholds` → `excess/F` and `excess/W`). These cutoffs describe the fit distribution, not known clean/dirty separation. See the [pilot report](../docs/grabmyo-development-pilot-2026-09-20.md) and [check JSON](../analysis/reports/grabmyo-2026-09-20/check.json).
 
 ## Result 2 — December 5 amendment confirmation
 
-The [accepted amendment](../docs/grabmyo-calibration-amendment-proposal.md) reused the original spectral thresholds, assigned score zero when a positive plateau fraction is present, and used the minimum group score. The rule and four artifact hashes were recorded in the [preregistration](../docs/grabmyo-p4-confirmation-preregistration.md) before participant 4 was acquired, according to the source record. One unchanged run was reported; no refitting.
+The [accepted amendment](../docs/grabmyo-calibration-amendment-proposal.md) reused the original spectral thresholds, assigned score zero when a positive plateau fraction is present, and used the minimum group score. The rule and four file hashes were recorded in the [preregistration](../docs/grabmyo-p4-confirmation-preregistration.md). That file says it was written at 2026-12-05T02:15:28Z, before any participant-4 data was fetched. No archived file records when the data was fetched. This repository's git history starts at curation later that day, so it cannot check the order. The hashes do show that the rule and code did not change between the preregistration and the run. One unchanged run was reported; no refitting.
 
 | Check | Recorded result |
 |---|---|

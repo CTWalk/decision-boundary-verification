@@ -14,9 +14,9 @@ The final guard recomputes routing and the cage with the same functions (`refere
 
 ## Reference and qualification design
 
-[Catalog 1.1.0](../oracle_qualification/catalog.json) declares requirements, 18 unique cases, five relations, 12 component variants, seven critical variants, and the expected detections. It was declared before the mutant implementations according to the source qualification record. Repeated executions are not counted as additional unique cases. The catalog amendment removed a tautological attribution criterion and preserves its reason.
+[Catalog 1.1.0](../oracle_qualification/catalog.json) declares requirements, 18 unique cases, five relations, 12 component variants, seven critical variants, and the expected detections. The code calls the cases and faulty variants "pre-registered" (`oracle_qualification/mutants.py:1`). No archived timestamp shows the catalog was written before the faults; both enter this repository in one import commit. Repeated executions are not counted as additional unique cases. The catalog amendment removed a tautological attribution criterion and preserves its reason.
 
-Qualification tests cover boundaries, invariance to untrusted input, metamorphic relationships, repeated-state consistency, and differential behavior against known faults. The baseline must pass; the registered expected detections and critical detections must occur; retention criteria are distinct from mutant detection.
+Qualification tests cover boundaries, invariance to untrusted input, metamorphic relationships, repeated-state consistency, and differential behavior against known faults. The baseline must pass; the registered expected detections and critical detections must occur; retention criteria are distinct from mutant detection. The archived test `test_catalog_is_complete_and_pre_registered` (`tests/test_oracle_qualification.py:19`) only validates the catalog structure and counts its entries; despite its name, it does not check when anything was registered.
 
 ## Historical outcome
 
@@ -24,6 +24,6 @@ The [archived report](../evidence/rerun-attempt-01-s2a-report.json) records PASS
 
 ## Subsequent defect and correction
 
-The source project later found that a synchronous in-process reasoner could mutate shared nested input state. The current [pipeline](../reference_loop/pipeline.py) constructs detached requests and detects callback mutation; [safety-boundary tests](../tests/test_safety_boundaries.py) exercise mutation, exceptions and shadow behavior. None of the original 12 planted faults covered this defect. The 37 tests in the CI rerun passed; 3 catalog-check tests added since then pass locally ([record](../VERIFICATION.md)). Asynchronous reasoners were not tested.
+The source project later found that a synchronous in-process reasoner could mutate shared nested input state. The current [pipeline](../reference_loop/pipeline.py) constructs detached requests and detects callback mutation; [safety-boundary tests](../tests/test_safety_boundaries.py) exercise mutation, exceptions and shadow behavior. None of the original 12 planted faults covered this defect. The 37 tests in the CI rerun passed; 9 catalog-check tests added since then pass locally ([record](../VERIFICATION.md)). Asynchronous reasoners were not tested.
 
 See [Reproduction guide](../REPRODUCE.md) for executable checks, and [limitations](../LIMITATIONS.md) for the scope.

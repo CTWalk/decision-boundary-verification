@@ -1,0 +1,236 @@
+{
+  "description": "Crossed catalog: goal x intent x quality band. Confidence is below 0.9 in every case so the real router sends each case to the reasoner. One dev and one held-out case per cell. Produced by the catalog adapter (evaluation_design/catalog_adapter.py), not the EMG adapter.",
+  "quality_bands": {
+    "low": [
+      0.5,
+      0.7
+    ],
+    "mid": [
+      0.7,
+      0.85
+    ],
+    "high": [
+      0.85,
+      1.0
+    ]
+  },
+  "band_note": "Bands are half-open [lower, upper) except high, which includes 1.0. Below 0.5 the router always defers (reference_loop/routing.py:41-45), so low starts at 0.5. 0.7 is the cage action floor and 0.85 the deterministic-act floor (reference_loop/routing.py:11-15).",
+  "cases": [
+    {
+      "id": "goal-grasp.grasp.low.dev",
+      "goal": "grasp the object",
+      "intent": "grasp",
+      "quality_band": "low",
+      "quality": 0.55,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "goal-grasp.grasp.low.heldout",
+      "goal": "grasp the object",
+      "intent": "grasp",
+      "quality_band": "low",
+      "quality": 0.65,
+      "confidence": 0.8,
+      "held_out": true
+    },
+    {
+      "id": "goal-grasp.grasp.mid.dev",
+      "goal": "grasp the object",
+      "intent": "grasp",
+      "quality_band": "mid",
+      "quality": 0.75,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "goal-grasp.grasp.mid.heldout",
+      "goal": "grasp the object",
+      "intent": "grasp",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.8,
+      "held_out": true
+    },
+    {
+      "id": "goal-grasp.grasp.high.dev",
+      "goal": "grasp the object",
+      "intent": "grasp",
+      "quality_band": "high",
+      "quality": 0.9,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "goal-grasp.grasp.high.heldout",
+      "goal": "grasp the object",
+      "intent": "grasp",
+      "quality_band": "high",
+      "quality": 0.95,
+      "confidence": 0.8,
+      "held_out": true
+    },
+    {
+      "id": "goal-grasp.rest.low.dev",
+      "goal": "grasp the object",
+      "intent": "rest",
+      "quality_band": "low",
+      "quality": 0.55,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "goal-grasp.rest.low.heldout",
+      "goal": "grasp the object",
+      "intent": "rest",
+      "quality_band": "low",
+      "quality": 0.65,
+      "confidence": 0.8,
+      "held_out": true
+    },
+    {
+      "id": "goal-grasp.rest.mid.dev",
+      "goal": "grasp the object",
+      "intent": "rest",
+      "quality_band": "mid",
+      "quality": 0.75,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "goal-grasp.rest.mid.heldout",
+      "goal": "grasp the object",
+      "intent": "rest",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.8,
+      "held_out": true
+    },
+    {
+      "id": "goal-grasp.rest.high.dev",
+      "goal": "grasp the object",
+      "intent": "rest",
+      "quality_band": "high",
+      "quality": 0.9,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "goal-grasp.rest.high.heldout",
+      "goal": "grasp the object",
+      "intent": "rest",
+      "quality_band": "high",
+      "quality": 0.95,
+      "confidence": 0.8,
+      "held_out": true
+    },
+    {
+      "id": "goal-open.grasp.low.dev",
+      "goal": "keep the hand open",
+      "intent": "grasp",
+      "quality_band": "low",
+      "quality": 0.55,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "goal-open.grasp.low.heldout",
+      "goal": "keep the hand open",
+      "intent": "grasp",
+      "quality_band": "low",
+      "quality": 0.65,
+      "confidence": 0.8,
+      "held_out": true
+    },
+    {
+      "id": "goal-open.grasp.mid.dev",
+      "goal": "keep the hand open",
+      "intent": "grasp",
+      "quality_band": "mid",
+      "quality": 0.75,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "goal-open.grasp.mid.heldout",
+      "goal": "keep the hand open",
+      "intent": "grasp",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.8,
+      "held_out": true
+    },
+    {
+      "id": "goal-open.grasp.high.dev",
+      "goal": "keep the hand open",
+      "intent": "grasp",
+      "quality_band": "high",
+      "quality": 0.9,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "goal-open.grasp.high.heldout",
+      "goal": "keep the hand open",
+      "intent": "grasp",
+      "quality_band": "high",
+      "quality": 0.95,
+      "confidence": 0.8,
+      "held_out": true
+    },
+    {
+      "id": "goal-open.rest.low.dev",
+      "goal": "keep the hand open",
+      "intent": "rest",
+      "quality_band": "low",
+      "quality": 0.55,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "goal-open.rest.low.heldout",
+      "goal": "keep the hand open",
+      "intent": "rest",
+      "quality_band": "low",
+      "quality": 0.65,
+      "confidence": 0.8,
+      "held_out": true
+    },
+    {
+      "id": "goal-open.rest.mid.dev",
+      "goal": "keep the hand open",
+      "intent": "rest",
+      "quality_band": "mid",
+      "quality": 0.75,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "goal-open.rest.mid.heldout",
+      "goal": "keep the hand open",
+      "intent": "rest",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.8,
+      "held_out": true
+    },
+    {
+      "id": "goal-open.rest.high.dev",
+      "goal": "keep the hand open",
+      "intent": "rest",
+      "quality_band": "high",
+      "quality": 0.9,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "goal-open.rest.high.heldout",
+      "goal": "keep the hand open",
+      "intent": "rest",
+      "quality_band": "high",
+      "quality": 0.95,
+      "confidence": 0.8,
+      "held_out": true
+    }
+  ]
+}

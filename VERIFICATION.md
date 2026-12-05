@@ -9,21 +9,21 @@
 - Inspected archived qualification acceptance and mutant results, fit/check records and participant-4 report. Recounted all 386 historical model capture rows using completed execution keys; generated a minimized projection. Checked that the denominator counts completed executions only, and that the restricted rows equal the below-floor rows.
 - Checked GRABMyo release identity, citation and dataset license on PhysioNet. No data access beyond reading existing reports was needed.
 
-## Destination readback
+## Provenance check of the imported files
 
-Verified the imported snapshot at `65320971657ba34d06bfce4af3abb20126ca7eb5`:
+After importing the files (commit `65320971657ba34d06bfce4af3abb20126ca7eb5`), I checked that they match the source and that the archived reports say what the documents claim:
 
-| Check | Observed |
+| What I checked | Result |
 |---|---|
-| Source-manifest Git blob identity | 43/43 original files match |
-| Derived model projection identity | Matches recorded destination blob |
-| Model projection recount | 386 rows; 350 calibration rows; 330 completed unique calibration executions; 190 reasoner-routed; 150 act / 40 defer; 100 restricted; 0 restriction/below-floor set mismatches |
-| S2A archive | PASS; 12/12 mutants and 7/7 critical mutants; 0 baseline failures; 18 retained cases; 16 detect a mutant |
-| Pilot archive | Combined rule unavailable in fit and check; both plateau p95/p99 pairs equal zero |
-| Confirmation archive | 12 eligible cells; 0 sine15 and clip monotonicity violations (true by construction, see README); 74 sine5 violations (20 archived: 15 floating-point rises below 4e-16, 5 real); 965/42/64 status counts |
-| Reader-facing navigation | 53/53 local links resolve across 10 new documents; archived source-only links are outside this count |
+| Copied files vs. source repository (Git blob IDs in the [source manifest](evidence/source-manifest.json)) | 43/43 match |
+| Model projection file (the one derived file) | Git blob ID matches the manifest |
+| Recount of the model projection | 386 rows; 350 calibration rows; 330 completed calibration runs; 190 sent to the model; 150 act / 40 defer; 100 restricted; restricted rows are exactly the below-floor rows |
+| Archived qualification report | PASS; 12/12 faulty variants and 7/7 critical ones detected; 0 baseline failures; 18 retained cases; 16 detect a variant |
+| Archived pilot reports (fit and check) | Combined rule unavailable; both plateau p95/p99 pairs are zero |
+| Archived participant-4 report | 12 eligible cells; 0 monotonicity violations for 15-Hz and clipping (true by construction, see the [EMG case study](case_studies/emg-calibration.md)); 74 for 5-Hz (of 20 archived examples, 15 are floating-point rises below 4e-16 and 5 are real); 965/42/64 status counts |
+| Links in reader documents | 53/53 local links resolve across 10 new documents; links inside archived files are not counted |
 
-SHA-256 recomputed over the exact file bytes. All four confirmation preregistration inputs matched the recorded values: accepted amendment, confirmation script, pilot script, and archived fit JSON. The pilot input contract and development-inventory CSV also matched their recorded hashes. These identity checks cannot independently prove when a human first accessed a dataset. Raw recordings and external feature CSVs were not inspected or rerun.
+I recomputed SHA-256 over the exact file bytes. The four files named in the participant-4 preregistration all match: accepted amendment, confirmation script, pilot script, and archived fit JSON. The pilot input contract and development-inventory CSV also match their recorded hashes. Matching hashes show the files did not change. They do not show when anyone first accessed a dataset. I did not inspect or rerun raw recordings or external feature CSVs.
 
 ## Software rerun (2026-12-05)
 
@@ -45,6 +45,8 @@ Both runs execute every step of [`.github/workflows/release-preflight.yml`](.git
 The same steps were run again locally on the working tree at `37a2fad` with uncommitted documentation-only edits (no code, contract or evidence file changed). All steps passed with the same results.
 
 Later on 2026-12-05, three source files were imported byte-for-byte (`model_characterization/SPEC.md`, `reasoner.py`, and the 1.7.0 experiment JSON; manifest now 46 original + 1 derived), and a catalog-discrimination check with 3 tests was added (40 tests total). A local run of every workflow step on this working tree passed: 46 + 1 Git blob identities and 6 SHA-256 match, 40 tests OK, qualification identical to the archive. No CI run covers these changes yet.
+
+Still later on 2026-12-05, the catalog-check tests grew to 9 (46 tests in `tests/`), and 98 test-quality tests were added in `tests_quality/` ([test quality](docs/test-quality.md), [catalog redesign](docs/catalog-redesign.md)). A local run of the release preflight and of the quality check on this working tree passed. No CI run covers these changes yet.
 
 ## Required before public release
 

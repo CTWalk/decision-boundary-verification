@@ -1,0 +1,7 @@
+# Direct pins for the quality tooling (mutation testing, property tests, coverage).
+# Python 3.14.5. Runtime packages are constrained to requirements-dev.lock.
+mutmut==3.10.0
+pytest==9.2.0
+hypothesis==6.170.28
+coverage==7.18.0
+jsonschema[format-nongpl]==4.26.0

@@ -2,7 +2,7 @@
 
 ## 1. Offline software-only checks
 
-Run from the repository root with Python 3.14.5; other versions are untested. All steps passed on 2026-12-05 in CI and on macOS ([record](VERIFICATION.md)), using the same install as the [CI workflow](.github/workflows/release-preflight.yml). The catalog-discrimination step and its 3 tests were added afterwards and have passed locally only.
+Run from the repository root with Python 3.14.5; other versions are untested. All steps passed on 2026-12-05 in CI and on macOS ([record](VERIFICATION.md)), using the same install as the [CI workflow](.github/workflows/release-preflight.yml). The catalog-discrimination step and its 9 tests were added afterwards and have passed locally only. The test-quality checks are in [test quality](docs/test-quality.md#reproduce).
 
 ```sh
 python3 -m venv .venv
@@ -42,4 +42,4 @@ export GRABMYO_DATA="$(cd .. && pwd)/dbv-grabmyo-confirmation"
 .venv/bin/python analysis/grabmyo_p4_confirmation.py --data "$GRABMYO_DATA" --output /tmp/dbv-p4-new/confirmation.json
 ```
 
-This would be a reproduction on already-exposed historical participant 4, not a fresh prospective confirmation. Do not retune after a mismatch. Preserve outputs separately, note environment and archive hashes, and report discrepancies. Exact JSON paths may differ; compare counts, features, thresholds and check outcomes rather than assuming regenerated whole-file hashes match historical reports. The original full feature CSVs were stored externally and are not distributed; the original participant-4 download inventory is not included (the recorded hash is in the confirmation JSON).
+Participant 4 has already been analyzed, so this repeats an old check; it is not a new confirmation. If results differ, do not retune; report the difference. Keep new outputs apart from the archived reports, and note your environment and the archive hashes. Compare counts, features, thresholds and check results. Do not expect regenerated files to have the same hash as the archived ones. Two inputs are not distributed: the original feature CSVs, and the original participant-4 download list (its hash is in the confirmation JSON).

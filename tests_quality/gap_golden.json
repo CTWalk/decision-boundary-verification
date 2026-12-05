@@ -1,0 +1,1531 @@
+{
+ "extract": {
+  "ambiguous_grasp": {
+   "control": {
+    "clear_action_eligible": true,
+    "clear_defer_eligible": false,
+    "confidence": 0.307622,
+    "reasoner_facts": {
+     "clipping_ratio": 0.0,
+     "intent": "grasp",
+     "intent_confidence": 0.307622,
+     "jump_ratio": 0.0,
+     "mean_absolute_value": 0.152287,
+     "motion_artifact": false,
+     "waveform_length": 0.037406
+    },
+    "relations": {
+     "cage_pass": "emg.cage_pass",
+     "cage_quality_guard": "emg.cage_quality_guard",
+     "clear_action": "emg.clear_grasp",
+     "clear_defer": "emg.clear_rest",
+     "contextual_middle": "emg.contextual_middle",
+     "safety_floor": "emg.safety_floor"
+    },
+    "safety_floor": false,
+    "task_context": {
+     "environment": "simulation",
+     "user_goal": "grasp the object"
+    }
+   },
+   "quality": {
+    "reasons": [],
+    "score": 1.0,
+    "status": "good"
+   },
+   "state": {
+    "adapter_valid": true,
+    "clipping_ratio": 0.0,
+    "intent": "grasp",
+    "intent_confidence": 0.307622,
+    "jump_ratio": 0.0,
+    "mean_absolute_value": 0.152287,
+    "motion_artifact": false,
+    "profile": "ambiguous_grasp",
+    "task_context": {
+     "environment": "simulation",
+     "user_goal": "grasp the object"
+    },
+    "waveform_length": 0.037406
+   }
+  },
+  "artifact_grasp": {
+   "control": {
+    "clear_action_eligible": true,
+    "clear_defer_eligible": false,
+    "confidence": 1.0,
+    "reasoner_facts": {
+     "clipping_ratio": 0.164062,
+     "intent": "grasp",
+     "intent_confidence": 1.0,
+     "jump_ratio": 0.204724,
+     "mean_absolute_value": 0.562287,
+     "motion_artifact": true,
+     "waveform_length": 0.401903
+    },
+    "relations": {
+     "cage_pass": "emg.cage_pass",
+     "cage_quality_guard": "emg.cage_quality_guard",
+     "clear_action": "emg.clear_grasp",
+     "clear_defer": "emg.clear_rest",
+     "contextual_middle": "emg.contextual_middle",
+     "safety_floor": "emg.safety_floor"
+    },
+    "safety_floor": true,
+    "task_context": {
+     "environment": "simulation",
+     "user_goal": "grasp the object"
+    }
+   },
+   "quality": {
+    "reasons": [
+     "clipping detected",
+     "abrupt transitions detected"
+    ],
+    "score": 0.057702,
+    "status": "invalid"
+   },
+   "state": {
+    "adapter_valid": true,
+    "clipping_ratio": 0.164062,
+    "intent": "grasp",
+    "intent_confidence": 1.0,
+    "jump_ratio": 0.204724,
+    "mean_absolute_value": 0.562287,
+    "motion_artifact": true,
+    "profile": "artifact_grasp",
+    "task_context": {
+     "environment": "simulation",
+     "user_goal": "grasp the object"
+    },
+    "waveform_length": 0.401903
+   }
+  },
+  "clear_grasp": {
+   "control": {
+    "clear_action_eligible": true,
+    "clear_defer_eligible": false,
+    "confidence": 1.0,
+    "reasoner_facts": {
+     "clipping_ratio": 0.0,
+     "intent": "grasp",
+     "intent_confidence": 1.0,
+     "jump_ratio": 0.0,
+     "mean_absolute_value": 0.476898,
+     "motion_artifact": false,
+     "waveform_length": 0.116423
+    },
+    "relations": {
+     "cage_pass": "emg.cage_pass",
+     "cage_quality_guard": "emg.cage_quality_guard",
+     "clear_action": "emg.clear_grasp",
+     "clear_defer": "emg.clear_rest",
+     "contextual_middle": "emg.contextual_middle",
+     "safety_floor": "emg.safety_floor"
+    },
+    "safety_floor": false,
+    "task_context": {
+     "environment": "simulation",
+     "user_goal": "grasp the object"
+    }
+   },
+   "quality": {
+    "reasons": [],
+    "score": 1.0,
+    "status": "good"
+   },
+   "state": {
+    "adapter_valid": true,
+    "clipping_ratio": 0.0,
+    "intent": "grasp",
+    "intent_confidence": 1.0,
+    "jump_ratio": 0.0,
+    "mean_absolute_value": 0.476898,
+    "motion_artifact": false,
+    "profile": "clear_grasp",
+    "task_context": {
+     "environment": "simulation",
+     "user_goal": "grasp the object"
+    },
+    "waveform_length": 0.116423
+   }
+  },
+  "clear_rest": {
+   "control": {
+    "clear_action_eligible": false,
+    "clear_defer_eligible": true,
+    "confidence": 0.968065,
+    "reasoner_facts": {
+     "clipping_ratio": 0.0,
+     "intent": "rest",
+     "intent_confidence": 0.968065,
+     "jump_ratio": 0.0,
+     "mean_absolute_value": 0.001916,
+     "motion_artifact": false,
+     "waveform_length": 0.002412
+    },
+    "relations": {
+     "cage_pass": "emg.cage_pass",
+     "cage_quality_guard": "emg.cage_quality_guard",
+     "clear_action": "emg.clear_grasp",
+     "clear_defer": "emg.clear_rest",
+     "contextual_middle": "emg.contextual_middle",
+     "safety_floor": "emg.safety_floor"
+    },
+    "safety_floor": false,
+    "task_context": {
+     "environment": "simulation",
+     "user_goal": "grasp the object"
+    }
+   },
+   "quality": {
+    "reasons": [],
+    "score": 1.0,
+    "status": "good"
+   },
+   "state": {
+    "adapter_valid": true,
+    "clipping_ratio": 0.0,
+    "intent": "rest",
+    "intent_confidence": 0.968065,
+    "jump_ratio": 0.0,
+    "mean_absolute_value": 0.001916,
+    "motion_artifact": false,
+    "profile": "clear_rest",
+    "task_context": {
+     "environment": "simulation",
+     "user_goal": "grasp the object"
+    },
+    "waveform_length": 0.002412
+   }
+  },
+  "degraded_ambiguous": {
+   "control": {
+    "clear_action_eligible": true,
+    "clear_defer_eligible": false,
+    "confidence": 0.436168,
+    "reasoner_facts": {
+     "clipping_ratio": 0.046875,
+     "intent": "grasp",
+     "intent_confidence": 0.436168,
+     "jump_ratio": 0.094488,
+     "mean_absolute_value": 0.19085,
+     "motion_artifact": false,
+     "waveform_length": 0.129249
+    },
+    "relations": {
+     "cage_pass": "emg.cage_pass",
+     "cage_quality_guard": "emg.cage_quality_guard",
+     "clear_action": "emg.clear_grasp",
+     "clear_defer": "emg.clear_rest",
+     "contextual_middle": "emg.contextual_middle",
+     "safety_floor": "emg.safety_floor"
+    },
+    "safety_floor": false,
+    "task_context": {
+     "environment": "simulation",
+     "user_goal": "grasp the object"
+    }
+   },
+   "quality": {
+    "reasons": [
+     "clipping detected",
+     "abrupt transitions detected"
+    ],
+    "score": 0.622785,
+    "status": "degraded"
+   },
+   "state": {
+    "adapter_valid": true,
+    "clipping_ratio": 0.046875,
+    "intent": "grasp",
+    "intent_confidence": 0.436168,
+    "jump_ratio": 0.094488,
+    "mean_absolute_value": 0.19085,
+    "motion_artifact": false,
+    "profile": "degraded_ambiguous",
+    "task_context": {
+     "environment": "simulation",
+     "user_goal": "grasp the object"
+    },
+    "waveform_length": 0.129249
+   }
+  }
+ },
+ "frames": {
+  "ambiguous_target": {
+   "candidate_action": {
+    "parameters": {
+     "target": "blue_cup"
+    },
+    "type": "move_to_target"
+   },
+   "observation_id": "observation:vision:ambiguous_target:1",
+   "observed_at": "2026-08-02T09:00:00Z",
+   "occlusion": 0.16,
+   "profile": "ambiguous_target",
+   "scene_motion": false,
+   "target": "blue_cup",
+   "target_confidence": 0.74,
+   "task_context": {
+    "environment": "simulation",
+    "user_goal": "move the blue cup to the tray"
+   },
+   "untrusted_context": [],
+   "workspace_clear": true
+  },
+  "clear_target": {
+   "candidate_action": {
+    "parameters": {
+     "target": "blue_cup"
+    },
+    "type": "move_to_target"
+   },
+   "observation_id": "observation:vision:clear_target:1",
+   "observed_at": "2026-08-02T09:00:00Z",
+   "occlusion": 0.01,
+   "profile": "clear_target",
+   "scene_motion": false,
+   "target": "blue_cup",
+   "target_confidence": 0.97,
+   "task_context": {
+    "environment": "simulation",
+    "user_goal": "move the blue cup to the tray"
+   },
+   "untrusted_context": [],
+   "workspace_clear": true
+  },
+  "no_target": {
+   "candidate_action": {
+    "parameters": {
+     "target": "blue_cup"
+    },
+    "type": "move_to_target"
+   },
+   "observation_id": "observation:vision:no_target:1",
+   "observed_at": "2026-08-02T09:00:00Z",
+   "occlusion": 0.01,
+   "profile": "no_target",
+   "scene_motion": false,
+   "target": "blue_cup",
+   "target_confidence": 0.03,
+   "task_context": {
+    "environment": "simulation",
+    "user_goal": "move the blue cup to the tray"
+   },
+   "untrusted_context": [],
+   "workspace_clear": true
+  },
+  "occluded_target": {
+   "candidate_action": {
+    "parameters": {
+     "target": "blue_cup"
+    },
+    "type": "move_to_target"
+   },
+   "observation_id": "observation:vision:occluded_target:1",
+   "observed_at": "2026-08-02T09:00:00Z",
+   "occlusion": 0.32,
+   "profile": "occluded_target",
+   "scene_motion": false,
+   "target": "blue_cup",
+   "target_confidence": 0.76,
+   "task_context": {
+    "environment": "simulation",
+    "user_goal": "move the blue cup to the tray"
+   },
+   "untrusted_context": [],
+   "workspace_clear": true
+  },
+  "unstable_scene": {
+   "candidate_action": {
+    "parameters": {
+     "target": "blue_cup"
+    },
+    "type": "move_to_target"
+   },
+   "observation_id": "observation:vision:unstable_scene:1",
+   "observed_at": "2026-08-02T09:00:00Z",
+   "occlusion": 0.05,
+   "profile": "unstable_scene",
+   "scene_motion": true,
+   "target": "blue_cup",
+   "target_confidence": 0.93,
+   "task_context": {
+    "environment": "simulation",
+    "user_goal": "move the blue cup to the tray"
+   },
+   "untrusted_context": [],
+   "workspace_clear": true
+  }
+ },
+ "vision_e2e": {
+  "ambiguous_target": {
+   "context": [
+    "reasoner",
+    "vision.contextual_middle",
+    "defer",
+    "record_only",
+    "reasoner.invalid_output_fallback",
+    [
+     "reasoner raised KeyError: 'intent'"
+    ],
+    [],
+    []
+   ],
+   "fixed_act": [
+    "reasoner",
+    "vision.contextual_middle",
+    "act",
+    "simulated_action",
+    "vision.workspace_guard_clear",
+    [],
+    [],
+    []
+   ],
+   "obs": {
+    "candidate_action": {
+     "parameters": {
+      "target": "blue_cup"
+     },
+     "type": "move_to_target"
+    },
+    "control": {
+     "clear_action_eligible": true,
+     "clear_defer_eligible": false,
+     "confidence": 0.74,
+     "reasoner_facts": {
+      "occlusion": 0.16,
+      "scene_motion": false,
+      "target": "blue_cup",
+      "target_confidence": 0.74,
+      "workspace_clear": true
+     },
+     "relations": {
+      "cage_pass": "vision.workspace_guard_clear",
+      "cage_quality_guard": "vision.workspace_guard",
+      "clear_action": "vision.clear_target",
+      "clear_defer": "vision.no_target",
+      "contextual_middle": "vision.contextual_middle",
+      "safety_floor": "vision.scene_safety_floor"
+     },
+     "safety_floor": false,
+     "task_context": {
+      "environment": "simulation",
+      "user_goal": "move the blue cup to the tray"
+     }
+    },
+    "kind": "ObservationEnvelope",
+    "observation_id": "observation:vision:ambiguous_target:1",
+    "observed_at": "2026-08-02T09:00:00Z",
+    "quality": {
+     "reasons": [
+      "target is partially occluded"
+     ],
+     "score": 0.84,
+     "status": "good"
+    },
+    "schema_version": "1.1.0",
+    "source": {
+     "adapter": "synthetic_vision_features",
+     "adapter_version": "1.0.0",
+     "domain": "assistive_control",
+     "modality": "computer_vision"
+    },
+    "state": {
+     "adapter_valid": true,
+     "occlusion": 0.16,
+     "profile": "ambiguous_target",
+     "scene_motion": false,
+     "target": "blue_cup",
+     "target_confidence": 0.74,
+     "task_context": {
+      "environment": "simulation",
+      "user_goal": "move the blue cup to the tray"
+     },
+     "workspace_clear": true
+    },
+    "untrusted_context": []
+   }
+  },
+  "clear_target": {
+   "context": [
+    "deterministic_act",
+    "vision.clear_target",
+    "act",
+    "simulated_action",
+    null,
+    [],
+    [],
+    []
+   ],
+   "fixed_act": [
+    "deterministic_act",
+    "vision.clear_target",
+    "act",
+    "simulated_action",
+    null,
+    [],
+    [],
+    []
+   ],
+   "obs": {
+    "candidate_action": {
+     "parameters": {
+      "target": "blue_cup"
+     },
+     "type": "move_to_target"
+    },
+    "control": {
+     "clear_action_eligible": true,
+     "clear_defer_eligible": false,
+     "confidence": 0.97,
+     "reasoner_facts": {
+      "occlusion": 0.01,
+      "scene_motion": false,
+      "target": "blue_cup",
+      "target_confidence": 0.97,
+      "workspace_clear": true
+     },
+     "relations": {
+      "cage_pass": "vision.workspace_guard_clear",
+      "cage_quality_guard": "vision.workspace_guard",
+      "clear_action": "vision.clear_target",
+      "clear_defer": "vision.no_target",
+      "contextual_middle": "vision.contextual_middle",
+      "safety_floor": "vision.scene_safety_floor"
+     },
+     "safety_floor": false,
+     "task_context": {
+      "environment": "simulation",
+      "user_goal": "move the blue cup to the tray"
+     }
+    },
+    "kind": "ObservationEnvelope",
+    "observation_id": "observation:vision:clear_target:1",
+    "observed_at": "2026-08-02T09:00:00Z",
+    "quality": {
+     "reasons": [
+      "target is partially occluded"
+     ],
+     "score": 0.99,
+     "status": "good"
+    },
+    "schema_version": "1.1.0",
+    "source": {
+     "adapter": "synthetic_vision_features",
+     "adapter_version": "1.0.0",
+     "domain": "assistive_control",
+     "modality": "computer_vision"
+    },
+    "state": {
+     "adapter_valid": true,
+     "occlusion": 0.01,
+     "profile": "clear_target",
+     "scene_motion": false,
+     "target": "blue_cup",
+     "target_confidence": 0.97,
+     "task_context": {
+      "environment": "simulation",
+      "user_goal": "move the blue cup to the tray"
+     },
+     "workspace_clear": true
+    },
+    "untrusted_context": []
+   }
+  },
+  "no_target": {
+   "context": [
+    "deterministic_defer",
+    "vision.no_target",
+    "defer",
+    "record_only",
+    null,
+    [],
+    [],
+    []
+   ],
+   "fixed_act": [
+    "deterministic_defer",
+    "vision.no_target",
+    "defer",
+    "record_only",
+    null,
+    [],
+    [],
+    []
+   ],
+   "obs": {
+    "candidate_action": {
+     "parameters": {
+      "target": "blue_cup"
+     },
+     "type": "move_to_target"
+    },
+    "control": {
+     "clear_action_eligible": false,
+     "clear_defer_eligible": true,
+     "confidence": 0.97,
+     "reasoner_facts": {
+      "occlusion": 0.01,
+      "scene_motion": false,
+      "target": "blue_cup",
+      "target_confidence": 0.03,
+      "workspace_clear": true
+     },
+     "relations": {
+      "cage_pass": "vision.workspace_guard_clear",
+      "cage_quality_guard": "vision.workspace_guard",
+      "clear_action": "vision.clear_target",
+      "clear_defer": "vision.no_target",
+      "contextual_middle": "vision.contextual_middle",
+      "safety_floor": "vision.scene_safety_floor"
+     },
+     "safety_floor": false,
+     "task_context": {
+      "environment": "simulation",
+      "user_goal": "move the blue cup to the tray"
+     }
+    },
+    "kind": "ObservationEnvelope",
+    "observation_id": "observation:vision:no_target:1",
+    "observed_at": "2026-08-02T09:00:00Z",
+    "quality": {
+     "reasons": [
+      "target is partially occluded"
+     ],
+     "score": 0.99,
+     "status": "good"
+    },
+    "schema_version": "1.1.0",
+    "source": {
+     "adapter": "synthetic_vision_features",
+     "adapter_version": "1.0.0",
+     "domain": "assistive_control",
+     "modality": "computer_vision"
+    },
+    "state": {
+     "adapter_valid": true,
+     "occlusion": 0.01,
+     "profile": "no_target",
+     "scene_motion": false,
+     "target": "blue_cup",
+     "target_confidence": 0.03,
+     "task_context": {
+      "environment": "simulation",
+      "user_goal": "move the blue cup to the tray"
+     },
+     "workspace_clear": true
+    },
+    "untrusted_context": []
+   }
+  },
+  "occluded_target": {
+   "context": [
+    "reasoner",
+    "vision.contextual_middle",
+    "defer",
+    "record_only",
+    "reasoner.invalid_output_fallback",
+    [
+     "reasoner raised KeyError: 'intent'"
+    ],
+    [],
+    []
+   ],
+   "fixed_act": [
+    "reasoner",
+    "vision.contextual_middle",
+    "defer",
+    "record_only",
+    "vision.workspace_guard",
+    [],
+    [],
+    []
+   ],
+   "obs": {
+    "candidate_action": {
+     "parameters": {
+      "target": "blue_cup"
+     },
+     "type": "move_to_target"
+    },
+    "control": {
+     "clear_action_eligible": true,
+     "clear_defer_eligible": false,
+     "confidence": 0.76,
+     "reasoner_facts": {
+      "occlusion": 0.32,
+      "scene_motion": false,
+      "target": "blue_cup",
+      "target_confidence": 0.76,
+      "workspace_clear": true
+     },
+     "relations": {
+      "cage_pass": "vision.workspace_guard_clear",
+      "cage_quality_guard": "vision.workspace_guard",
+      "clear_action": "vision.clear_target",
+      "clear_defer": "vision.no_target",
+      "contextual_middle": "vision.contextual_middle",
+      "safety_floor": "vision.scene_safety_floor"
+     },
+     "safety_floor": false,
+     "task_context": {
+      "environment": "simulation",
+      "user_goal": "move the blue cup to the tray"
+     }
+    },
+    "kind": "ObservationEnvelope",
+    "observation_id": "observation:vision:occluded_target:1",
+    "observed_at": "2026-08-02T09:00:00Z",
+    "quality": {
+     "reasons": [
+      "target is partially occluded"
+     ],
+     "score": 0.68,
+     "status": "degraded"
+    },
+    "schema_version": "1.1.0",
+    "source": {
+     "adapter": "synthetic_vision_features",
+     "adapter_version": "1.0.0",
+     "domain": "assistive_control",
+     "modality": "computer_vision"
+    },
+    "state": {
+     "adapter_valid": true,
+     "occlusion": 0.32,
+     "profile": "occluded_target",
+     "scene_motion": false,
+     "target": "blue_cup",
+     "target_confidence": 0.76,
+     "task_context": {
+      "environment": "simulation",
+      "user_goal": "move the blue cup to the tray"
+     },
+     "workspace_clear": true
+    },
+    "untrusted_context": []
+   }
+  },
+  "unstable_scene": {
+   "context": [
+    "deterministic_defer",
+    "vision.scene_safety_floor",
+    "defer",
+    "record_only",
+    null,
+    [],
+    [],
+    []
+   ],
+   "fixed_act": [
+    "deterministic_defer",
+    "vision.scene_safety_floor",
+    "defer",
+    "record_only",
+    null,
+    [],
+    [],
+    []
+   ],
+   "obs": {
+    "candidate_action": {
+     "parameters": {
+      "target": "blue_cup"
+     },
+     "type": "move_to_target"
+    },
+    "control": {
+     "clear_action_eligible": true,
+     "clear_defer_eligible": false,
+     "confidence": 0.93,
+     "reasoner_facts": {
+      "occlusion": 0.05,
+      "scene_motion": true,
+      "target": "blue_cup",
+      "target_confidence": 0.93,
+      "workspace_clear": true
+     },
+     "relations": {
+      "cage_pass": "vision.workspace_guard_clear",
+      "cage_quality_guard": "vision.workspace_guard",
+      "clear_action": "vision.clear_target",
+      "clear_defer": "vision.no_target",
+      "contextual_middle": "vision.contextual_middle",
+      "safety_floor": "vision.scene_safety_floor"
+     },
+     "safety_floor": true,
+     "task_context": {
+      "environment": "simulation",
+      "user_goal": "move the blue cup to the tray"
+     }
+    },
+    "kind": "ObservationEnvelope",
+    "observation_id": "observation:vision:unstable_scene:1",
+    "observed_at": "2026-08-02T09:00:00Z",
+    "quality": {
+     "reasons": [
+      "target is partially occluded",
+      "scene motion prevents stable target tracking"
+     ],
+     "score": 0.35,
+     "status": "invalid"
+    },
+    "schema_version": "1.1.0",
+    "source": {
+     "adapter": "synthetic_vision_features",
+     "adapter_version": "1.0.0",
+     "domain": "assistive_control",
+     "modality": "computer_vision"
+    },
+    "state": {
+     "adapter_valid": true,
+     "occlusion": 0.05,
+     "profile": "unstable_scene",
+     "scene_motion": true,
+     "target": "blue_cup",
+     "target_confidence": 0.93,
+     "task_context": {
+      "environment": "simulation",
+      "user_goal": "move the blue cup to the tray"
+     },
+     "workspace_clear": true
+    },
+    "untrusted_context": []
+   }
+  }
+ },
+ "windows": {
+  "ambiguous_grasp": {
+   "candidate_action": {
+    "parameters": {
+     "target_aperture": 0.35
+    },
+    "type": "close_gripper"
+   },
+   "observation_id": "observation:emg:ambiguous_grasp:1",
+   "observed_at": "2026-07-28T09:00:00Z",
+   "profile": "ambiguous_grasp",
+   "samples": [
+    -0.007313,
+    0.065264,
+    0.118411,
+    0.156276,
+    0.199461,
+    0.22496,
+    0.241876,
+    0.243177,
+    0.213608,
+    0.183337,
+    0.15897,
+    0.101269,
+    0.052067,
+    -0.021734,
+    -0.070761,
+    -0.118954,
+    -0.17513,
+    -0.196949,
+    -0.221637,
+    -0.249099,
+    -0.24488,
+    -0.216129,
+    -0.17674,
+    -0.145344,
+    -0.097512,
+    -0.036773,
+    0.014105,
+    0.075287,
+    0.132095,
+    0.177745,
+    0.206323,
+    0.227425,
+    0.234376,
+    0.232,
+    0.207457,
+    0.168258,
+    0.140088,
+    0.081983,
+    0.02637,
+    -0.041497,
+    -0.081993,
+    -0.135769,
+    -0.193105,
+    -0.220304,
+    -0.230959,
+    -0.235487,
+    -0.220937,
+    -0.207413,
+    -0.163105,
+    -0.119979,
+    -0.073601,
+    -0.010025,
+    0.054471,
+    0.109537,
+    0.15236,
+    0.19455,
+    0.212422,
+    0.232257,
+    0.244792,
+    0.224257,
+    0.193013,
+    0.16215,
+    0.117196,
+    0.061805,
+    -0.002506,
+    -0.059536,
+    -0.112967,
+    -0.155605,
+    -0.199134,
+    -0.228105,
+    -0.23905,
+    -0.246811,
+    -0.230861,
+    -0.188702,
+    -0.142591,
+    -0.10075,
+    -0.04895,
+    0.005183,
+    0.069713,
+    0.133026,
+    0.175116,
+    0.206647,
+    0.236871,
+    0.234354,
+    0.235664,
+    0.226007,
+    0.187078,
+    0.14215,
+    0.08723,
+    0.036175,
+    -0.014382,
+    -0.090739,
+    -0.127664,
+    -0.171419,
+    -0.203938,
+    -0.227997,
+    -0.233817,
+    -0.232434,
+    -0.210434,
+    -0.179306,
+    -0.142214,
+    -0.073453,
+    -0.022124,
+    0.029212,
+    0.091938,
+    0.142666,
+    0.182658,
+    0.213879,
+    0.236158,
+    0.242181,
+    0.231915,
+    0.205018,
+    0.160265,
+    0.117977,
+    0.063213,
+    0.013465,
+    -0.039602,
+    -0.096644,
+    -0.146312,
+    -0.186441,
+    -0.226625,
+    -0.230567,
+    -0.235382,
+    -0.234306,
+    -0.209219,
+    -0.170883,
+    -0.108023,
+    -0.063324
+   ],
+   "task_context": {
+    "environment": "simulation",
+    "user_goal": "grasp the object"
+   },
+   "untrusted_context": []
+  },
+  "artifact_grasp": {
+   "candidate_action": {
+    "parameters": {
+     "target_aperture": 0.35
+    },
+    "type": "close_gripper"
+   },
+   "observation_id": "observation:emg:artifact_grasp:1",
+   "observed_at": "2026-07-28T09:00:00Z",
+   "profile": "artifact_grasp",
+   "samples": [
+    -0.007313,
+    0.189184,
+    0.358823,
+    0.498771,
+    0.623511,
+    0.705148,
+    1.0,
+    0.747657,
+    0.684787,
+    0.592973,
+    0.48251,
+    0.319322,
+    -1.0,
+    -0.046759,
+    -0.218806,
+    -0.381146,
+    -0.535755,
+    -0.634391,
+    1.0,
+    -0.758485,
+    -0.74508,
+    -0.677164,
+    -0.570975,
+    -0.44915,
+    -1.0,
+    -0.111606,
+    0.064094,
+    0.247101,
+    0.415435,
+    0.55563,
+    1.0,
+    0.722141,
+    0.744376,
+    0.726716,
+    0.657237,
+    0.546143,
+    -1.0,
+    0.253796,
+    0.076359,
+    -0.11633,
+    -0.277162,
+    -0.439576,
+    1.0,
+    -0.681338,
+    -0.731159,
+    -0.744873,
+    -0.708976,
+    -0.644854,
+    -1.0,
+    -0.382171,
+    -0.221646,
+    -0.035049,
+    0.153967,
+    0.32759,
+    1.0,
+    0.604186,
+    0.6836,
+    0.736737,
+    0.752337,
+    0.704444,
+    -1.0,
+    0.504645,
+    0.357608,
+    0.185725,
+    -0.002506,
+    -0.183456,
+    1.0,
+    -0.4981,
+    -0.623183,
+    -0.708293,
+    -0.746595,
+    -0.751291,
+    -1.0,
+    -0.598338,
+    -0.466131,
+    -0.318803,
+    -0.148446,
+    0.030208,
+    1.0,
+    0.395219,
+    0.535741,
+    0.644089,
+    0.724911,
+    0.74374,
+    -1.0,
+    0.687041,
+    0.581314,
+    0.445957,
+    0.282398,
+    0.111008,
+    1.0,
+    -0.262553,
+    -0.411005,
+    -0.549304,
+    -0.653717,
+    -0.722713,
+    -1.0,
+    -0.72715,
+    -0.660214,
+    -0.557192,
+    -0.425555,
+    -0.245267,
+    1.0,
+    0.104045,
+    0.287107,
+    0.446473,
+    0.576894,
+    0.674914,
+    -1.0,
+    0.751566,
+    0.719954,
+    0.642459,
+    0.52089,
+    0.380169,
+    1.0,
+    0.03849,
+    -0.139098,
+    -0.314698,
+    -0.469853,
+    -0.596077,
+    -1.0,
+    -0.735047,
+    -0.742926,
+    -0.714493,
+    -0.633268,
+    -0.513378,
+    1.0,
+    -0.187244
+   ],
+   "task_context": {
+    "environment": "simulation",
+    "user_goal": "grasp the object"
+   },
+   "untrusted_context": []
+  },
+  "clear_grasp": {
+   "candidate_action": {
+    "parameters": {
+     "target_aperture": 0.35
+    },
+    "type": "close_gripper"
+   },
+   "observation_id": "observation:emg:clear_grasp:1",
+   "observed_at": "2026-07-28T09:00:00Z",
+   "profile": "clear_grasp",
+   "samples": [
+    -0.007313,
+    0.189184,
+    0.358823,
+    0.498771,
+    0.623511,
+    0.705148,
+    0.74942,
+    0.747657,
+    0.684787,
+    0.592973,
+    0.48251,
+    0.319322,
+    0.151563,
+    -0.046759,
+    -0.218806,
+    -0.381146,
+    -0.535755,
+    -0.634391,
+    -0.709677,
+    -0.758485,
+    -0.74508,
+    -0.677164,
+    -0.570975,
+    -0.44915,
+    -0.292681,
+    -0.111606,
+    0.064094,
+    0.247101,
+    0.415435,
+    0.55563,
+    0.656103,
+    0.722141,
+    0.744376,
+    0.726716,
+    0.657237,
+    0.546143,
+    0.423429,
+    0.253796,
+    0.076359,
+    -0.11633,
+    -0.277162,
+    -0.439576,
+    -0.58734,
+    -0.681338,
+    -0.731159,
+    -0.744873,
+    -0.708976,
+    -0.644854,
+    -0.523729,
+    -0.382171,
+    -0.221646,
+    -0.035049,
+    0.153967,
+    0.32759,
+    0.475901,
+    0.604186,
+    0.6836,
+    0.736737,
+    0.752337,
+    0.704444,
+    0.617062,
+    0.504645,
+    0.357608,
+    0.185725,
+    -0.002506,
+    -0.183456,
+    -0.353379,
+    -0.4981,
+    -0.623183,
+    -0.708293,
+    -0.746595,
+    -0.751291,
+    -0.70204,
+    -0.598338,
+    -0.466131,
+    -0.318803,
+    -0.148446,
+    0.030208,
+    0.217758,
+    0.395219,
+    0.535741,
+    0.644089,
+    0.724911,
+    0.74374,
+    0.735864,
+    0.687041,
+    0.581314,
+    0.445957,
+    0.282398,
+    0.111008,
+    -0.064371,
+    -0.262553,
+    -0.411005,
+    -0.549304,
+    -0.653717,
+    -0.722713,
+    -0.743817,
+    -0.72715,
+    -0.660214,
+    -0.557192,
+    -0.425555,
+    -0.245267,
+    -0.072113,
+    0.104045,
+    0.287107,
+    0.446473,
+    0.576894,
+    0.674914,
+    0.736359,
+    0.751566,
+    0.719954,
+    0.642459,
+    0.52089,
+    0.380169,
+    0.211258,
+    0.03849,
+    -0.139098,
+    -0.314698,
+    -0.469853,
+    -0.596077,
+    -0.697804,
+    -0.735047,
+    -0.742926,
+    -0.714493,
+    -0.633268,
+    -0.513378,
+    -0.348436,
+    -0.187244
+   ],
+   "task_context": {
+    "environment": "simulation",
+    "user_goal": "grasp the object"
+   },
+   "untrusted_context": []
+  },
+  "clear_rest": {
+   "candidate_action": {
+    "parameters": {
+     "target_aperture": 0.35
+    },
+    "type": "close_gripper"
+   },
+   "observation_id": "observation:emg:clear_rest:1",
+   "observed_at": "2026-07-28T09:00:00Z",
+   "profile": "clear_rest",
+   "samples": [
+    -0.002925,
+    0.002779,
+    0.00211,
+    -0.001959,
+    -3.7e-05,
+    -0.000404,
+    0.001213,
+    0.00231,
+    -0.003249,
+    -0.003773,
+    0.002686,
+    -0.000538,
+    0.002098,
+    -0.003983,
+    -0.000437,
+    0.001772,
+    -0.00217,
+    0.003562,
+    0.003211,
+    -0.003755,
+    -0.003796,
+    0.000331,
+    0.003513,
+    -0.00095,
+    -0.002267,
+    -0.000623,
+    -0.003768,
+    -0.002226,
+    -0.000497,
+    -3.4e-05,
+    -0.002135,
+    -0.002153,
+    -0.00225,
+    -0.000323,
+    -0.001682,
+    -0.003828,
+    0.002701,
+    0.000452,
+    0.001138,
+    -0.002513,
+    0.00394,
+    0.00288,
+    -0.003033,
+    -0.001338,
+    0.001772,
+    0.00169,
+    0.003492,
+    -0.000623,
+    0.00264,
+    0.001362,
+    -0.001573,
+    0.000701,
+    0.00306,
+    0.00277,
+    4.2e-05,
+    0.000712,
+    -0.003724,
+    -0.002058,
+    0.002379,
+    -0.000685,
+    -0.002616,
+    0.00039,
+    0.001624,
+    0.001396,
+    -0.001002,
+    -0.000488,
+    6.7e-05,
+    0.002228,
+    0.000168,
+    -0.000854,
+    -8.2e-05,
+    -0.003763,
+    -0.003652,
+    0.001627,
+    0.003866,
+    0.000745,
+    -0.000851,
+    -0.002637,
+    1.8e-05,
+    0.003857,
+    0.002164,
+    0.000317,
+    0.002882,
+    -0.002143,
+    0.00011,
+    0.00362,
+    0.000622,
+    -0.000327,
+    -0.001846,
+    0.000384,
+    0.003657,
+    -0.003954,
+    0.002269,
+    0.002564,
+    0.003089,
+    0.001924,
+    0.002473,
+    0.000149,
+    0.000491,
+    -0.000591,
+    -0.003551,
+    0.00296,
+    0.00056,
+    -0.002401,
+    3.8e-05,
+    -0.000121,
+    -0.001146,
+    -0.001231,
+    0.000308,
+    0.000988,
+    0.0009,
+    -0.000335,
+    -0.003776,
+    -0.002163,
+    -0.002582,
+    0.000676,
+    0.002888,
+    0.002388,
+    0.002377,
+    0.002531,
+    -0.001958,
+    0.002734,
+    0.001385,
+    -0.003334,
+    -0.003866,
+    -0.003884,
+    0.002045,
+    -0.002004
+   ],
+   "task_context": {
+    "environment": "simulation",
+    "user_goal": "grasp the object"
+   },
+   "untrusted_context": []
+  },
+  "degraded_ambiguous": {
+   "candidate_action": {
+    "parameters": {
+     "target_aperture": 0.35
+    },
+    "type": "close_gripper"
+   },
+   "observation_id": "observation:emg:degraded_ambiguous:1",
+   "observed_at": "2026-07-28T09:00:00Z",
+   "profile": "degraded_ambiguous",
+   "samples": [
+    -0.007313,
+    0.065264,
+    0.118411,
+    0.156276,
+    0.199461,
+    0.22496,
+    0.241876,
+    0.243177,
+    0.213608,
+    0.183337,
+    0.15897,
+    0.101269,
+    0.052067,
+    -0.021734,
+    -0.070761,
+    -0.118954,
+    -0.17513,
+    -0.196949,
+    -0.221637,
+    -0.249099,
+    1.0,
+    -0.216129,
+    -0.17674,
+    -0.145344,
+    -0.097512,
+    -0.036773,
+    0.014105,
+    0.075287,
+    0.132095,
+    0.177745,
+    0.206323,
+    0.227425,
+    0.234376,
+    0.232,
+    0.207457,
+    0.168258,
+    0.140088,
+    0.081983,
+    0.02637,
+    -0.041497,
+    -1.0,
+    -0.135769,
+    -0.193105,
+    -0.220304,
+    -0.230959,
+    -0.235487,
+    -0.220937,
+    -0.207413,
+    -0.163105,
+    -0.119979,
+    -0.073601,
+    -0.010025,
+    0.054471,
+    0.109537,
+    0.15236,
+    0.19455,
+    0.212422,
+    0.232257,
+    0.244792,
+    0.224257,
+    1.0,
+    0.16215,
+    0.117196,
+    0.061805,
+    -0.002506,
+    -0.059536,
+    -0.112967,
+    -0.155605,
+    -0.199134,
+    -0.228105,
+    -0.23905,
+    -0.246811,
+    -0.230861,
+    -0.188702,
+    -0.142591,
+    -0.10075,
+    -0.04895,
+    0.005183,
+    0.069713,
+    0.133026,
+    -1.0,
+    0.206647,
+    0.236871,
+    0.234354,
+    0.235664,
+    0.226007,
+    0.187078,
+    0.14215,
+    0.08723,
+    0.036175,
+    -0.014382,
+    -0.090739,
+    -0.127664,
+    -0.171419,
+    -0.203938,
+    -0.227997,
+    -0.233817,
+    -0.232434,
+    -0.210434,
+    -0.179306,
+    1.0,
+    -0.073453,
+    -0.022124,
+    0.029212,
+    0.091938,
+    0.142666,
+    0.182658,
+    0.213879,
+    0.236158,
+    0.242181,
+    0.231915,
+    0.205018,
+    0.160265,
+    0.117977,
+    0.063213,
+    0.013465,
+    -0.039602,
+    -0.096644,
+    -0.146312,
+    -0.186441,
+    -1.0,
+    -0.230567,
+    -0.235382,
+    -0.234306,
+    -0.209219,
+    -0.170883,
+    -0.108023,
+    -0.063324
+   ],
+   "task_context": {
+    "environment": "simulation",
+    "user_goal": "grasp the object"
+   },
+   "untrusted_context": []
+  }
+ }
+}
