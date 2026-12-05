@@ -47,7 +47,9 @@ by the boundary gap tests (G02, G05, G14), not by this mutation run.
 | After (`b5d1fe9`, `tests/` + `tests_quality/`) | 138 | 1935 | 1734 | 201 | 0 | 0 | 89.6% |
 | After, golden tests left out (see below) | 118 | 1935 | 1648 | 287 | 0 | 0 | 85.2% |
 
-Kill rate = killed / all mutants. Both runs mutate the same 1935 mutants
+Kill rate = killed / all mutants, including the 8 equivalent mutants (see
+below), which no test can kill. Without them the rates are 1291/1927 (67.0%)
+before and 1734/1927 (90.0%) after. Both runs mutate the same 1935 mutants
 (same names). No mutant killed before survives after.
 
 Per module:

@@ -1,7 +1,7 @@
 """Targeted tests for the mutation survivors triaged as `gap`.
 
-One test per gap id (G01-G27) from `.handoff/step2/artifacts/survivors-gaps.md`,
-plus the vision adapter checks from `no-tests-triage.md` (no test called it).
+One test per gap id (G01-G27) listed in `docs/test-quality.md` (section "Gaps"),
+plus checks for the vision adapter, which no test called before.
 Each test passes on the checkpoint code (b5d1fe9) and kills the listed mutmut
 survivors. `gap_golden.json` holds values generated from the checkpoint code.
 """

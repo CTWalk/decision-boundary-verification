@@ -129,6 +129,18 @@ model in the reasoner slot.
   them as the code does and did not change the rule after seeing output.
 - **Temperature.** Google documents that sampling parameters are ignored on
   Gemini 3.8 Flash, so round 3 probably did not run at 0.2.
+- **Gemini schema arms may not differ.** OpenRouter does not document how it
+  passes `strict: false` versus `strict: true` to Google, so the two Gemini
+  arms may have reached Google as the same request (round-3 preregistration,
+  item 4). The Gemini arms are reported separately, as preregistered, but they
+  should not be read as two conditions.
+- **Gemini service tier.** The `google-ai-studio` pin should reach the
+  standard tier only; this was not verified by a call.
+- **Order of preregistration and run.** The proof that each preregistration
+  came before its run is the commit date and the `git_head` in every output
+  row. These commits were local, and they were re-authored before their first
+  push, so their ids changed ([commit map](../evidence/commit-map-2026-12-05.md)).
+  Dates and contents did not change, but the dates are set by the author.
 - **Two models, two developers.** 2 repeats per case in rounds 2 to 4. The
   goal labels and the four hypotheses are mine.
 - **The prompt still carries the task in Part B.** Rule 1 and rule 2 and the

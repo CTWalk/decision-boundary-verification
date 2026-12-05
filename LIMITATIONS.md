@@ -37,7 +37,8 @@ Every limit is stated here once. Other documents link here instead of repeating 
 - Gemini gave no valid decision on 53 of 320 calls, 47 of them in Part B, because its thinking counts inside the 2048-token limit. The valid replies may not be a random sample.
 - Round 4 reran Gemini's Part B with an 8192-token limit: all 208 replies valid, 0 `rest` calls proposed as act. It was chosen after seeing round 3, and it is a new sample, so it does not show what the truncated round-3 calls would have returned. Part A was not rerun.
 - The round-3 preregistration text and its scoring code differ on empty replies; the code was followed and the rule was not changed after output ([details](docs/model-runs.md#limits-of-these-runs)).
-- Gemini probably ignored temperature 0.2.
+- Gemini probably ignored temperature 0.2, and its two schema arms may have reached Google as the same request, so they are not two conditions.
+- The preregistrations were committed locally before each run and pushed later, with commit ids changed by a re-authoring ([commit map](evidence/commit-map-2026-12-05.md)); the order rests on author-set commit dates.
 
 ## Historical model evaluation
 

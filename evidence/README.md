@@ -1,6 +1,6 @@
 # Claim ledger
 
-This ledger identifies what a reviewer can inspect now, and what remains unverified. Historical recorded outcomes are not new execution results. Software checks (SW-01, SW-02) were rerun in CI run 47477109113 (Ubuntu 24.04, Python 3.14.5, commit `37a2fad`) and locally on macOS on 2026-12-05; see [VERIFICATION.md](../VERIFICATION.md). Model (EV) and EMG results are archive-only.
+This ledger identifies what a reviewer can inspect now, and what remains unverified. Historical recorded outcomes are not new execution results. Software checks (SW-01, SW-02) were rerun in CI run 47477109113 (Ubuntu 24.04, Python 3.14.5, commit `37a2fad`) and locally on macOS on 2026-12-05; see [VERIFICATION.md](../VERIFICATION.md). EMG results and the historical model evaluation (EV-01, EV-02) are archive-only; EV-04 and EV-05 are local runs on 2026-12-05.
 
 | ID | Bounded claim | Supporting material | Verification level |
 |---|---|---|---|

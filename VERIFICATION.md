@@ -50,6 +50,8 @@ Still later on 2026-12-05, the catalog-check tests grew to 9 (46 tests in `tests
 
 The four model-run preregistration commits (`36f1f24`, `d28af12`, `26b119d`, `25e7687`) each added driver tests: 7, 9, 6 and 5, so `tests/` now holds 73 tests (37 archived, 9 catalog-check, 27 driver). A local run of the release preflight on 2026-12-05 after round 4 passed: 73 tests OK, artifact identities match, qualification identical to the archive. `pytest tests tests_quality` gives 171 passed. No CI run covers these changes yet.
 
+The 14 commits after `37a2fad` were re-authored with a noreply email before their first push; contents and dates are unchanged. Evidence files and documents keep the original commit ids; [the commit map](evidence/commit-map-2026-12-05.md) gives the published id for each.
+
 ## Required before public release
 
 - [x] Fresh checkout; run contract validation, curated unit tests, and planted-fault qualification. Record actual Python/package versions and exact destination commit; preserve any failures. Completed at `37a2fad` in CI run 47477109113 and a local macOS run; no failures (see Software rerun above).
@@ -59,4 +61,4 @@ The four model-run preregistration commits (`36f1f24`, `d28af12`, `26b119d`, `25
 - [ ] Owner selects and supplies repository code/document license; verify dependency and third-party terms; do not presume project license from dataset CC BY 4.0.
 - [ ] Owner approves visibility change. No release or general-purpose validation claim until gates appropriate to that claim are met.
 
-The original research repository is unchanged. No new model inference, dataset inspection, hardware experiment or independent clinical review occurred during curation. The only new executions are the software reruns above.
+The original research repository is unchanged. No dataset inspection, hardware experiment or independent clinical review occurred during curation. New executions are the software reruns above and, on 2026-12-05, four preregistered paid model runs on the redesigned catalogs ([model runs](docs/model-runs.md)); no other new model inference occurred.
