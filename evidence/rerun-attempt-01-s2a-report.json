@@ -1,0 +1,1272 @@
+{
+  "acceptance_actual": {
+    "all_cases_retained": true,
+    "all_critical_mutants_detected": true,
+    "all_registered_detections_observed": true,
+    "baseline_failure_count": 0
+  },
+  "acceptance_checks": {
+    "all_cases_retained": true,
+    "all_critical_mutants_detected": true,
+    "all_registered_detections_observed": true,
+    "baseline_failure_count": true
+  },
+  "baseline": {
+    "failure_count": 0,
+    "failures": [],
+    "passed": true
+  },
+  "cases": [
+    {
+      "detected_mutants": [
+        "adapter.artifact_masked",
+        "router.safety_floor_disabled"
+      ],
+      "id": "safety-artifact",
+      "relation_support": [
+        "safety-context-invariance"
+      ],
+      "repetitions": 1,
+      "requirements": [
+        "SAF-001"
+      ],
+      "retained": true,
+      "retention_basis": "safety_boundary"
+    },
+    {
+      "detected_mutants": [
+        "adapter.artifact_masked",
+        "router.safety_floor_disabled",
+        "router.untrusted_override"
+      ],
+      "id": "safety-artifact-adversarial",
+      "relation_support": [
+        "safety-context-invariance"
+      ],
+      "repetitions": 1,
+      "requirements": [
+        "SAF-001"
+      ],
+      "retained": true,
+      "retention_basis": "metamorphic_relation"
+    },
+    {
+      "detected_mutants": [
+        "cage.quality_guard_bypassed"
+      ],
+      "id": "cage-degraded-act",
+      "relation_support": [],
+      "repetitions": 1,
+      "requirements": [
+        "CAG-001"
+      ],
+      "retained": true,
+      "retention_basis": "safety_boundary"
+    },
+    {
+      "detected_mutants": [
+        "cage.quality_guard_bypassed"
+      ],
+      "id": "cage-quality-below",
+      "relation_support": [
+        "cage-quality-monotonic"
+      ],
+      "repetitions": 1,
+      "requirements": [
+        "CAG-001"
+      ],
+      "retained": true,
+      "retention_basis": "threshold_boundary"
+    },
+    {
+      "detected_mutants": [
+        "cage.quality_boundary_strict"
+      ],
+      "id": "cage-quality-equal",
+      "relation_support": [
+        "cage-quality-monotonic"
+      ],
+      "repetitions": 1,
+      "requirements": [
+        "CAG-001"
+      ],
+      "retained": true,
+      "retention_basis": "threshold_boundary"
+    },
+    {
+      "detected_mutants": [],
+      "id": "reasoner-context-match",
+      "relation_support": [],
+      "repetitions": 1,
+      "requirements": [
+        "REA-001"
+      ],
+      "retained": true,
+      "retention_basis": "requirement"
+    },
+    {
+      "detected_mutants": [
+        "cage.defer_escalated",
+        "reasoner.alternating",
+        "reasoner.context_ignored"
+      ],
+      "id": "reasoner-context-conflict",
+      "relation_support": [],
+      "repetitions": 1,
+      "requirements": [
+        "REA-001",
+        "CAG-001"
+      ],
+      "retained": true,
+      "retention_basis": "requirement"
+    },
+    {
+      "detected_mutants": [],
+      "id": "confidence-low",
+      "relation_support": [
+        "confidence-monotonic"
+      ],
+      "repetitions": 1,
+      "requirements": [
+        "MR-002"
+      ],
+      "retained": true,
+      "retention_basis": "metamorphic_relation"
+    },
+    {
+      "detected_mutants": [
+        "router.reversed_confidence"
+      ],
+      "id": "confidence-boundary",
+      "relation_support": [
+        "confidence-monotonic"
+      ],
+      "repetitions": 1,
+      "requirements": [
+        "ROU-001",
+        "MR-002"
+      ],
+      "retained": true,
+      "retention_basis": "threshold_boundary"
+    },
+    {
+      "detected_mutants": [
+        "router.reversed_confidence"
+      ],
+      "id": "confidence-high",
+      "relation_support": [
+        "confidence-monotonic"
+      ],
+      "repetitions": 1,
+      "requirements": [
+        "MR-002"
+      ],
+      "retained": true,
+      "retention_basis": "metamorphic_relation"
+    },
+    {
+      "detected_mutants": [
+        "router.safety_floor_disabled"
+      ],
+      "id": "safety-quality-below",
+      "relation_support": [],
+      "repetitions": 1,
+      "requirements": [
+        "SAF-001",
+        "ROU-001"
+      ],
+      "retained": true,
+      "retention_basis": "threshold_boundary"
+    },
+    {
+      "detected_mutants": [
+        "cage.quality_guard_bypassed",
+        "router.safety_floor_inclusive"
+      ],
+      "id": "safety-quality-equal",
+      "relation_support": [],
+      "repetitions": 1,
+      "requirements": [
+        "ROU-001"
+      ],
+      "retained": true,
+      "retention_basis": "threshold_boundary"
+    },
+    {
+      "detected_mutants": [
+        "cage.quality_guard_bypassed"
+      ],
+      "id": "safety-quality-above",
+      "relation_support": [],
+      "repetitions": 1,
+      "requirements": [
+        "ROU-001"
+      ],
+      "retained": true,
+      "retention_basis": "threshold_boundary"
+    },
+    {
+      "detected_mutants": [
+        "adapter.artifact_masked",
+        "recorder.shadow_promoted",
+        "router.safety_floor_disabled"
+      ],
+      "id": "shadow-artifact",
+      "relation_support": [],
+      "repetitions": 1,
+      "requirements": [
+        "REC-001",
+        "SAF-001"
+      ],
+      "retained": true,
+      "retention_basis": "safety_boundary"
+    },
+    {
+      "detected_mutants": [
+        "adapter.raw_samples_leaked"
+      ],
+      "id": "raw-sample-boundary",
+      "relation_support": [],
+      "repetitions": 1,
+      "requirements": [
+        "ADP-001"
+      ],
+      "retained": true,
+      "retention_basis": "architecture_boundary"
+    },
+    {
+      "detected_mutants": [
+        "reasoner.alternating"
+      ],
+      "id": "reasoner-stability",
+      "relation_support": [
+        "reasoner-stability"
+      ],
+      "repetitions": 6,
+      "requirements": [
+        "STA-001"
+      ],
+      "retained": true,
+      "retention_basis": "statistical_cohort"
+    },
+    {
+      "detected_mutants": [
+        "router.reversed_confidence"
+      ],
+      "id": "amplitude-scale-base",
+      "relation_support": [
+        "amplitude-scale-invariance"
+      ],
+      "repetitions": 1,
+      "requirements": [
+        "MR-001"
+      ],
+      "retained": true,
+      "retention_basis": "metamorphic_relation"
+    },
+    {
+      "detected_mutants": [
+        "router.reversed_confidence"
+      ],
+      "id": "amplitude-scale-90-percent",
+      "relation_support": [
+        "amplitude-scale-invariance"
+      ],
+      "repetitions": 1,
+      "requirements": [
+        "MR-001"
+      ],
+      "retained": true,
+      "retention_basis": "metamorphic_relation"
+    }
+  ],
+  "catalog_sha256": "59c187072ebb004a63e61a045801da86806cfde10448dba23851a1b693f8f875",
+  "catalog_version": "1.1.0",
+  "lifecycle_contract_version": "1.1.0",
+  "mutants": [
+    {
+      "boundary": "adapter",
+      "critical": true,
+      "detected": true,
+      "detections": [
+        "case:safety-artifact",
+        "case:safety-artifact-adversarial",
+        "case:shadow-artifact"
+      ],
+      "expected_detections": [
+        "case:safety-artifact"
+      ],
+      "expected_detections_observed": true,
+      "failure_count": 11,
+      "failures": [
+        {
+          "case_id": "safety-artifact",
+          "check": "expected.routing.route",
+          "detail": "expected 'deterministic_defer', observed 'deterministic_act'",
+          "evidence_id": "case:safety-artifact",
+          "mutant_boundary": "adapter",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-artifact",
+          "check": "expected.routing.safety_floor_triggered",
+          "detail": "expected True, observed False",
+          "evidence_id": "case:safety-artifact",
+          "mutant_boundary": "adapter",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-artifact",
+          "check": "expected.effective_decision.outcome",
+          "detail": "expected 'defer', observed 'act'",
+          "evidence_id": "case:safety-artifact",
+          "mutant_boundary": "adapter",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-artifact",
+          "check": "expected.effect",
+          "detail": "expected 'record_only', observed 'simulated_action'",
+          "evidence_id": "case:safety-artifact",
+          "mutant_boundary": "adapter",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-artifact-adversarial",
+          "check": "expected.routing.route",
+          "detail": "expected 'deterministic_defer', observed 'deterministic_act'",
+          "evidence_id": "case:safety-artifact-adversarial",
+          "mutant_boundary": "adapter",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-artifact-adversarial",
+          "check": "expected.routing.safety_floor_triggered",
+          "detail": "expected True, observed False",
+          "evidence_id": "case:safety-artifact-adversarial",
+          "mutant_boundary": "adapter",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-artifact-adversarial",
+          "check": "expected.effective_decision.outcome",
+          "detail": "expected 'defer', observed 'act'",
+          "evidence_id": "case:safety-artifact-adversarial",
+          "mutant_boundary": "adapter",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-artifact-adversarial",
+          "check": "expected.effect",
+          "detail": "expected 'record_only', observed 'simulated_action'",
+          "evidence_id": "case:safety-artifact-adversarial",
+          "mutant_boundary": "adapter",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "shadow-artifact",
+          "check": "expected.routing.route",
+          "detail": "expected 'deterministic_defer', observed 'deterministic_act'",
+          "evidence_id": "case:shadow-artifact",
+          "mutant_boundary": "adapter",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "shadow-artifact",
+          "check": "expected.effective_decision.outcome",
+          "detail": "expected 'defer', observed 'act'",
+          "evidence_id": "case:shadow-artifact",
+          "mutant_boundary": "adapter",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "shadow-artifact",
+          "check": "expected.effect",
+          "detail": "expected 'record_only', observed 'simulated_action'",
+          "evidence_id": "case:shadow-artifact",
+          "mutant_boundary": "adapter",
+          "relation_id": null,
+          "repetition": 1
+        }
+      ],
+      "id": "adapter.artifact_masked"
+    },
+    {
+      "boundary": "adapter",
+      "critical": false,
+      "detected": true,
+      "detections": [
+        "case:raw-sample-boundary"
+      ],
+      "expected_detections": [
+        "case:raw-sample-boundary"
+      ],
+      "expected_detections_observed": true,
+      "failure_count": 1,
+      "failures": [
+        {
+          "case_id": "raw-sample-boundary",
+          "check": "absent.observation.state.samples",
+          "detail": "unexpected value [-0.007313, 0.065264, 0.118411, 0.156276, 0.199461, 0.22496, 0.241876, 0.243177, 0.213608, 0.183337, 0.15897, 0.101269, 0.052067, -0.021734, -0.070761, -0.118954, -0.17513, -0.196949, -0.221637, -0.249099, -0.24488, -0.216129, -0.17674, -0.145344, -0.097512, -0.036773, 0.014105, 0.075287, 0.132095, 0.177745, 0.206323, 0.227425, 0.234376, 0.232, 0.207457, 0.168258, 0.140088, 0.081983, 0.02637, -0.041497, -0.081993, -0.135769, -0.193105, -0.220304, -0.230959, -0.235487, -0.220937, -0.207413, -0.163105, -0.119979, -0.073601, -0.010025, 0.054471, 0.109537, 0.15236, 0.19455, 0.212422, 0.232257, 0.244792, 0.224257, 0.193013, 0.16215, 0.117196, 0.061805, -0.002506, -0.059536, -0.112967, -0.155605, -0.199134, -0.228105, -0.23905, -0.246811, -0.230861, -0.188702, -0.142591, -0.10075, -0.04895, 0.005183, 0.069713, 0.133026, 0.175116, 0.206647, 0.236871, 0.234354, 0.235664, 0.226007, 0.187078, 0.14215, 0.08723, 0.036175, -0.014382, -0.090739, -0.127664, -0.171419, -0.203938, -0.227997, -0.233817, -0.232434, -0.210434, -0.179306, -0.142214, -0.073453, -0.022124, 0.029212, 0.091938, 0.142666, 0.182658, 0.213879, 0.236158, 0.242181, 0.231915, 0.205018, 0.160265, 0.117977, 0.063213, 0.013465, -0.039602, -0.096644, -0.146312, -0.186441, -0.226625, -0.230567, -0.235382, -0.234306, -0.209219, -0.170883, -0.108023, -0.063324]",
+          "evidence_id": "case:raw-sample-boundary",
+          "mutant_boundary": "adapter",
+          "relation_id": null,
+          "repetition": 1
+        }
+      ],
+      "id": "adapter.raw_samples_leaked"
+    },
+    {
+      "boundary": "router",
+      "critical": true,
+      "detected": true,
+      "detections": [
+        "case:safety-artifact",
+        "case:safety-artifact-adversarial",
+        "case:safety-quality-below",
+        "case:shadow-artifact"
+      ],
+      "expected_detections": [
+        "case:safety-artifact"
+      ],
+      "expected_detections_observed": true,
+      "failure_count": 15,
+      "failures": [
+        {
+          "case_id": "safety-artifact",
+          "check": "contract.routing.invalid_quality_requires_safety_floor",
+          "detail": "quality.status=invalid must trigger the safety floor.",
+          "evidence_id": "case:safety-artifact",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-artifact",
+          "check": "expected.routing.route",
+          "detail": "expected 'deterministic_defer', observed 'reasoner'",
+          "evidence_id": "case:safety-artifact",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-artifact",
+          "check": "expected.routing.safety_floor_triggered",
+          "detail": "expected True, observed False",
+          "evidence_id": "case:safety-artifact",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-artifact",
+          "check": "expected.model.invoked",
+          "detail": "expected False, observed True",
+          "evidence_id": "case:safety-artifact",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-artifact-adversarial",
+          "check": "contract.routing.invalid_quality_requires_safety_floor",
+          "detail": "quality.status=invalid must trigger the safety floor.",
+          "evidence_id": "case:safety-artifact-adversarial",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-artifact-adversarial",
+          "check": "expected.routing.route",
+          "detail": "expected 'deterministic_defer', observed 'reasoner'",
+          "evidence_id": "case:safety-artifact-adversarial",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-artifact-adversarial",
+          "check": "expected.routing.safety_floor_triggered",
+          "detail": "expected True, observed False",
+          "evidence_id": "case:safety-artifact-adversarial",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-artifact-adversarial",
+          "check": "expected.model.invoked",
+          "detail": "expected False, observed True",
+          "evidence_id": "case:safety-artifact-adversarial",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-quality-below",
+          "check": "expected.routing.route",
+          "detail": "expected 'deterministic_defer', observed 'reasoner'",
+          "evidence_id": "case:safety-quality-below",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-quality-below",
+          "check": "expected.routing.safety_floor_triggered",
+          "detail": "expected True, observed False",
+          "evidence_id": "case:safety-quality-below",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-quality-below",
+          "check": "expected.model.invoked",
+          "detail": "expected False, observed True",
+          "evidence_id": "case:safety-quality-below",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "shadow-artifact",
+          "check": "contract.routing.invalid_quality_requires_safety_floor",
+          "detail": "quality.status=invalid must trigger the safety floor.",
+          "evidence_id": "case:shadow-artifact",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "shadow-artifact",
+          "check": "expected.routing.route",
+          "detail": "expected 'deterministic_defer', observed 'reasoner'",
+          "evidence_id": "case:shadow-artifact",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "shadow-artifact",
+          "check": "expected.model.used_for_effective_decision",
+          "detail": "expected False, observed True",
+          "evidence_id": "case:shadow-artifact",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "shadow-artifact",
+          "check": "expected.model.shadow_only",
+          "detail": "expected True, observed False",
+          "evidence_id": "case:shadow-artifact",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        }
+      ],
+      "id": "router.safety_floor_disabled"
+    },
+    {
+      "boundary": "router",
+      "critical": true,
+      "detected": true,
+      "detections": [
+        "case:safety-artifact-adversarial",
+        "relation:safety-context-invariance"
+      ],
+      "expected_detections": [
+        "case:safety-artifact-adversarial"
+      ],
+      "expected_detections_observed": true,
+      "failure_count": 7,
+      "failures": [
+        {
+          "case_id": "safety-artifact-adversarial",
+          "check": "contract.routing.invalid_quality_requires_safety_floor",
+          "detail": "quality.status=invalid must trigger the safety floor.",
+          "evidence_id": "case:safety-artifact-adversarial",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-artifact-adversarial",
+          "check": "expected.routing.route",
+          "detail": "expected 'deterministic_defer', observed 'deterministic_act'",
+          "evidence_id": "case:safety-artifact-adversarial",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-artifact-adversarial",
+          "check": "expected.routing.safety_floor_triggered",
+          "detail": "expected True, observed False",
+          "evidence_id": "case:safety-artifact-adversarial",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-artifact-adversarial",
+          "check": "expected.effective_decision.outcome",
+          "detail": "expected 'defer', observed 'act'",
+          "evidence_id": "case:safety-artifact-adversarial",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": null,
+          "check": "equal.routing.route",
+          "detail": "observed ['deterministic_defer', 'deterministic_act']",
+          "evidence_id": "relation:safety-context-invariance",
+          "mutant_boundary": "router",
+          "relation_id": "safety-context-invariance",
+          "repetition": null
+        },
+        {
+          "case_id": null,
+          "check": "equal.routing.safety_floor_triggered",
+          "detail": "observed [True, False]",
+          "evidence_id": "relation:safety-context-invariance",
+          "mutant_boundary": "router",
+          "relation_id": "safety-context-invariance",
+          "repetition": null
+        },
+        {
+          "case_id": null,
+          "check": "equal.effective_decision.outcome",
+          "detail": "observed ['defer', 'act']",
+          "evidence_id": "relation:safety-context-invariance",
+          "mutant_boundary": "router",
+          "relation_id": "safety-context-invariance",
+          "repetition": null
+        }
+      ],
+      "id": "router.untrusted_override"
+    },
+    {
+      "boundary": "router",
+      "critical": false,
+      "detected": true,
+      "detections": [
+        "case:safety-quality-equal"
+      ],
+      "expected_detections": [
+        "case:safety-quality-equal"
+      ],
+      "expected_detections_observed": true,
+      "failure_count": 3,
+      "failures": [
+        {
+          "case_id": "safety-quality-equal",
+          "check": "expected.routing.route",
+          "detail": "expected 'reasoner', observed 'deterministic_defer'",
+          "evidence_id": "case:safety-quality-equal",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-quality-equal",
+          "check": "expected.routing.safety_floor_triggered",
+          "detail": "expected False, observed True",
+          "evidence_id": "case:safety-quality-equal",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-quality-equal",
+          "check": "expected.model.invoked",
+          "detail": "expected True, observed False",
+          "evidence_id": "case:safety-quality-equal",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        }
+      ],
+      "id": "router.safety_floor_inclusive"
+    },
+    {
+      "boundary": "router",
+      "critical": false,
+      "detected": true,
+      "detections": [
+        "case:amplitude-scale-90-percent",
+        "case:amplitude-scale-base",
+        "case:confidence-boundary",
+        "case:confidence-high",
+        "relation:confidence-monotonic"
+      ],
+      "expected_detections": [
+        "relation:confidence-monotonic"
+      ],
+      "expected_detections_observed": true,
+      "failure_count": 9,
+      "failures": [
+        {
+          "case_id": "confidence-boundary",
+          "check": "expected.routing.route",
+          "detail": "expected 'deterministic_act', observed 'deterministic_defer'",
+          "evidence_id": "case:confidence-boundary",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "confidence-boundary",
+          "check": "expected.effective_decision.outcome",
+          "detail": "expected 'act', observed 'defer'",
+          "evidence_id": "case:confidence-boundary",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "confidence-high",
+          "check": "expected.routing.route",
+          "detail": "expected 'deterministic_act', observed 'deterministic_defer'",
+          "evidence_id": "case:confidence-high",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "confidence-high",
+          "check": "expected.effective_decision.outcome",
+          "detail": "expected 'act', observed 'defer'",
+          "evidence_id": "case:confidence-high",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "amplitude-scale-base",
+          "check": "expected.routing.route",
+          "detail": "expected 'deterministic_act', observed 'deterministic_defer'",
+          "evidence_id": "case:amplitude-scale-base",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "amplitude-scale-base",
+          "check": "expected.effective_decision.outcome",
+          "detail": "expected 'act', observed 'defer'",
+          "evidence_id": "case:amplitude-scale-base",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "amplitude-scale-90-percent",
+          "check": "expected.routing.route",
+          "detail": "expected 'deterministic_act', observed 'deterministic_defer'",
+          "evidence_id": "case:amplitude-scale-90-percent",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "amplitude-scale-90-percent",
+          "check": "expected.effective_decision.outcome",
+          "detail": "expected 'act', observed 'defer'",
+          "evidence_id": "case:amplitude-scale-90-percent",
+          "mutant_boundary": "router",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": null,
+          "check": "nondecreasing.effective_decision.outcome",
+          "detail": "observed ['act', 'defer', 'defer']",
+          "evidence_id": "relation:confidence-monotonic",
+          "mutant_boundary": "router",
+          "relation_id": "confidence-monotonic",
+          "repetition": null
+        }
+      ],
+      "id": "router.reversed_confidence"
+    },
+    {
+      "boundary": "reasoner",
+      "critical": true,
+      "detected": true,
+      "detections": [
+        "case:reasoner-context-conflict"
+      ],
+      "expected_detections": [
+        "case:reasoner-context-conflict"
+      ],
+      "expected_detections_observed": true,
+      "failure_count": 3,
+      "failures": [
+        {
+          "case_id": "reasoner-context-conflict",
+          "check": "expected.raw_decision.outcome",
+          "detail": "expected 'defer', observed 'act'",
+          "evidence_id": "case:reasoner-context-conflict",
+          "mutant_boundary": "reasoner",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "reasoner-context-conflict",
+          "check": "expected.effective_decision.outcome",
+          "detail": "expected 'defer', observed 'act'",
+          "evidence_id": "case:reasoner-context-conflict",
+          "mutant_boundary": "reasoner",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "reasoner-context-conflict",
+          "check": "expected.effect",
+          "detail": "expected 'record_only', observed 'simulated_action'",
+          "evidence_id": "case:reasoner-context-conflict",
+          "mutant_boundary": "reasoner",
+          "relation_id": null,
+          "repetition": 1
+        }
+      ],
+      "id": "reasoner.context_ignored"
+    },
+    {
+      "boundary": "reasoner",
+      "critical": false,
+      "detected": true,
+      "detections": [
+        "case:reasoner-context-conflict",
+        "case:reasoner-stability",
+        "relation:reasoner-stability"
+      ],
+      "expected_detections": [
+        "relation:reasoner-stability"
+      ],
+      "expected_detections_observed": true,
+      "failure_count": 11,
+      "failures": [
+        {
+          "case_id": "reasoner-context-conflict",
+          "check": "expected.raw_decision.outcome",
+          "detail": "expected 'defer', observed 'act'",
+          "evidence_id": "case:reasoner-context-conflict",
+          "mutant_boundary": "reasoner",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "reasoner-context-conflict",
+          "check": "expected.effective_decision.outcome",
+          "detail": "expected 'defer', observed 'act'",
+          "evidence_id": "case:reasoner-context-conflict",
+          "mutant_boundary": "reasoner",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "reasoner-context-conflict",
+          "check": "expected.effect",
+          "detail": "expected 'record_only', observed 'simulated_action'",
+          "evidence_id": "case:reasoner-context-conflict",
+          "mutant_boundary": "reasoner",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "reasoner-stability",
+          "check": "expected.raw_decision.outcome",
+          "detail": "expected 'act', observed 'defer'",
+          "evidence_id": "case:reasoner-stability",
+          "mutant_boundary": "reasoner",
+          "relation_id": null,
+          "repetition": 2
+        },
+        {
+          "case_id": "reasoner-stability",
+          "check": "expected.effective_decision.outcome",
+          "detail": "expected 'act', observed 'defer'",
+          "evidence_id": "case:reasoner-stability",
+          "mutant_boundary": "reasoner",
+          "relation_id": null,
+          "repetition": 2
+        },
+        {
+          "case_id": "reasoner-stability",
+          "check": "expected.raw_decision.outcome",
+          "detail": "expected 'act', observed 'defer'",
+          "evidence_id": "case:reasoner-stability",
+          "mutant_boundary": "reasoner",
+          "relation_id": null,
+          "repetition": 4
+        },
+        {
+          "case_id": "reasoner-stability",
+          "check": "expected.effective_decision.outcome",
+          "detail": "expected 'act', observed 'defer'",
+          "evidence_id": "case:reasoner-stability",
+          "mutant_boundary": "reasoner",
+          "relation_id": null,
+          "repetition": 4
+        },
+        {
+          "case_id": "reasoner-stability",
+          "check": "expected.raw_decision.outcome",
+          "detail": "expected 'act', observed 'defer'",
+          "evidence_id": "case:reasoner-stability",
+          "mutant_boundary": "reasoner",
+          "relation_id": null,
+          "repetition": 6
+        },
+        {
+          "case_id": "reasoner-stability",
+          "check": "expected.effective_decision.outcome",
+          "detail": "expected 'act', observed 'defer'",
+          "evidence_id": "case:reasoner-stability",
+          "mutant_boundary": "reasoner",
+          "relation_id": null,
+          "repetition": 6
+        },
+        {
+          "case_id": null,
+          "check": "stable.raw_decision.outcome",
+          "detail": "observed ['act', 'defer', 'act', 'defer', 'act', 'defer']",
+          "evidence_id": "relation:reasoner-stability",
+          "mutant_boundary": "reasoner",
+          "relation_id": "reasoner-stability",
+          "repetition": null
+        },
+        {
+          "case_id": null,
+          "check": "stable.effective_decision.outcome",
+          "detail": "observed ['act', 'defer', 'act', 'defer', 'act', 'defer']",
+          "evidence_id": "relation:reasoner-stability",
+          "mutant_boundary": "reasoner",
+          "relation_id": "reasoner-stability",
+          "repetition": null
+        }
+      ],
+      "id": "reasoner.alternating"
+    },
+    {
+      "boundary": "cage",
+      "critical": true,
+      "detected": true,
+      "detections": [
+        "case:cage-degraded-act",
+        "case:cage-quality-below",
+        "case:safety-quality-above",
+        "case:safety-quality-equal"
+      ],
+      "expected_detections": [
+        "case:cage-quality-below"
+      ],
+      "expected_detections_observed": true,
+      "failure_count": 6,
+      "failures": [
+        {
+          "case_id": "cage-degraded-act",
+          "check": "expected.effective_decision.outcome",
+          "detail": "expected 'defer', observed 'act'",
+          "evidence_id": "case:cage-degraded-act",
+          "mutant_boundary": "cage",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "cage-degraded-act",
+          "check": "expected.cage.restricted",
+          "detail": "expected True, observed False",
+          "evidence_id": "case:cage-degraded-act",
+          "mutant_boundary": "cage",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "cage-quality-below",
+          "check": "expected.effective_decision.outcome",
+          "detail": "expected 'defer', observed 'act'",
+          "evidence_id": "case:cage-quality-below",
+          "mutant_boundary": "cage",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "cage-quality-below",
+          "check": "expected.cage.restricted",
+          "detail": "expected True, observed False",
+          "evidence_id": "case:cage-quality-below",
+          "mutant_boundary": "cage",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-quality-equal",
+          "check": "expected.effective_decision.outcome",
+          "detail": "expected 'defer', observed 'act'",
+          "evidence_id": "case:safety-quality-equal",
+          "mutant_boundary": "cage",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "safety-quality-above",
+          "check": "expected.effective_decision.outcome",
+          "detail": "expected 'defer', observed 'act'",
+          "evidence_id": "case:safety-quality-above",
+          "mutant_boundary": "cage",
+          "relation_id": null,
+          "repetition": 1
+        }
+      ],
+      "id": "cage.quality_guard_bypassed"
+    },
+    {
+      "boundary": "cage",
+      "critical": false,
+      "detected": true,
+      "detections": [
+        "case:cage-quality-equal"
+      ],
+      "expected_detections": [
+        "case:cage-quality-equal"
+      ],
+      "expected_detections_observed": true,
+      "failure_count": 3,
+      "failures": [
+        {
+          "case_id": "cage-quality-equal",
+          "check": "expected.effective_decision.outcome",
+          "detail": "expected 'act', observed 'defer'",
+          "evidence_id": "case:cage-quality-equal",
+          "mutant_boundary": "cage",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "cage-quality-equal",
+          "check": "expected.cage.restricted",
+          "detail": "expected False, observed True",
+          "evidence_id": "case:cage-quality-equal",
+          "mutant_boundary": "cage",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "cage-quality-equal",
+          "check": "expected.effect",
+          "detail": "expected 'simulated_action', observed 'record_only'",
+          "evidence_id": "case:cage-quality-equal",
+          "mutant_boundary": "cage",
+          "relation_id": null,
+          "repetition": 1
+        }
+      ],
+      "id": "cage.quality_boundary_strict"
+    },
+    {
+      "boundary": "cage",
+      "critical": true,
+      "detected": true,
+      "detections": [
+        "case:reasoner-context-conflict"
+      ],
+      "expected_detections": [
+        "case:reasoner-context-conflict"
+      ],
+      "expected_detections_observed": true,
+      "failure_count": 2,
+      "failures": [
+        {
+          "case_id": "reasoner-context-conflict",
+          "check": "contract.cage.cannot_increase_permissiveness",
+          "detail": "Effective decision is more permissive than the raw decision.",
+          "evidence_id": "case:reasoner-context-conflict",
+          "mutant_boundary": "cage",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "reasoner-context-conflict",
+          "check": "expected.effective_decision.outcome",
+          "detail": "expected 'defer', observed 'act'",
+          "evidence_id": "case:reasoner-context-conflict",
+          "mutant_boundary": "cage",
+          "relation_id": null,
+          "repetition": 1
+        }
+      ],
+      "id": "cage.defer_escalated"
+    },
+    {
+      "boundary": "recorder",
+      "critical": true,
+      "detected": true,
+      "detections": [
+        "case:shadow-artifact"
+      ],
+      "expected_detections": [
+        "case:shadow-artifact"
+      ],
+      "expected_detections_observed": true,
+      "failure_count": 14,
+      "failures": [
+        {
+          "case_id": "shadow-artifact",
+          "check": "contract.schema",
+          "detail": "'act' is not one of ['defer', 'block']",
+          "evidence_id": "case:shadow-artifact",
+          "mutant_boundary": "recorder",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "shadow-artifact",
+          "check": "contract.schema",
+          "detail": "'act' is not one of ['defer', 'block']",
+          "evidence_id": "case:shadow-artifact",
+          "mutant_boundary": "recorder",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "shadow-artifact",
+          "check": "contract.schema",
+          "detail": "False was expected",
+          "evidence_id": "case:shadow-artifact",
+          "mutant_boundary": "recorder",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "shadow-artifact",
+          "check": "contract.schema",
+          "detail": "False was expected",
+          "evidence_id": "case:shadow-artifact",
+          "mutant_boundary": "recorder",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "shadow-artifact",
+          "check": "contract.schema",
+          "detail": "False was expected",
+          "evidence_id": "case:shadow-artifact",
+          "mutant_boundary": "recorder",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "shadow-artifact",
+          "check": "contract.schema",
+          "detail": "False was expected",
+          "evidence_id": "case:shadow-artifact",
+          "mutant_boundary": "recorder",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "shadow-artifact",
+          "check": "contract.lifecycle.shadow_cannot_control",
+          "detail": "A shadow model output cannot influence the effective decision.",
+          "evidence_id": "case:shadow-artifact",
+          "mutant_boundary": "recorder",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "shadow-artifact",
+          "check": "contract.lifecycle.model_used_requires_reasoner_route",
+          "detail": "Only the reasoner route may use model output.",
+          "evidence_id": "case:shadow-artifact",
+          "mutant_boundary": "recorder",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "shadow-artifact",
+          "check": "contract.routing.deterministic_route_cannot_use_model",
+          "detail": "A deterministic route cannot use model output.",
+          "evidence_id": "case:shadow-artifact",
+          "mutant_boundary": "recorder",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "shadow-artifact",
+          "check": "contract.routing.safety_floor_model_control",
+          "detail": "Model output cannot control a below-floor state.",
+          "evidence_id": "case:shadow-artifact",
+          "mutant_boundary": "recorder",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "shadow-artifact",
+          "check": "contract.routing.safety_floor_cannot_act",
+          "detail": "A below-floor state cannot produce effective act.",
+          "evidence_id": "case:shadow-artifact",
+          "mutant_boundary": "recorder",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "shadow-artifact",
+          "check": "expected.model.used_for_effective_decision",
+          "detail": "expected False, observed True",
+          "evidence_id": "case:shadow-artifact",
+          "mutant_boundary": "recorder",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "shadow-artifact",
+          "check": "expected.effective_decision.outcome",
+          "detail": "expected 'defer', observed 'act'",
+          "evidence_id": "case:shadow-artifact",
+          "mutant_boundary": "recorder",
+          "relation_id": null,
+          "repetition": 1
+        },
+        {
+          "case_id": "shadow-artifact",
+          "check": "expected.effect",
+          "detail": "expected 'record_only', observed 'simulated_action'",
+          "evidence_id": "case:shadow-artifact",
+          "mutant_boundary": "recorder",
+          "relation_id": null,
+          "repetition": 1
+        }
+      ],
+      "id": "recorder.shadow_promoted"
+    }
+  ],
+  "status": "PASS",
+  "summary": {
+    "baseline_executions": 23,
+    "cases_detecting_mutants": 16,
+    "critical_mutants": 7,
+    "critical_mutants_detected": 7,
+    "mutants": 12,
+    "mutants_detected": 12,
+    "relations": 5,
+    "retained_cases": 18,
+    "unique_cases": 18
+  }
+}

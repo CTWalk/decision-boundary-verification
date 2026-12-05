@@ -1,0 +1,412 @@
+{
+  "participant": 4,
+  "hashes": {
+    "amendment": "2f95031920bff2bacf7572033f343b367fa72b7fd23a0f8a19b039c006df5b83",
+    "confirmation_script": "24d967f08b17ffbb6431eaa8c2edae964a263d4743304c7185f2456d1e126f19",
+    "pilot_script": "0d44d6e19bba4065db575d851516f8fa2242049078ec8092dbd8bb010040ae2f",
+    "fit_json": "390aa308fb009b8a5924bbf39fc55e78a4af38281a97218b0b3cc200ef8c6162",
+    "inventory": "fa4284b56c54507cea255608bed094423426a78bc82962c40745dcecf275fe07"
+  },
+  "check1_complete_confirmation": true,
+  "counts": {
+    "s1/records_seen": 119,
+    "s1/windows": 357,
+    "s2/records_seen": 119,
+    "s2/windows": 357,
+    "s3/records_seen": 119,
+    "s3/windows": 357
+  },
+  "exclusions": [],
+  "zero_rms_group_windows": {
+    "s1/F": 0,
+    "s1/W": 0,
+    "s2/F": 0,
+    "s2/W": 0,
+    "s3/F": 0,
+    "s3/W": 0
+  },
+  "check2_cells_all_eligible": true,
+  "check2_cells": {
+    "excess/sine15/s1/F": {
+      "finite": true,
+      "dose_medians": [
+        2.576964384713194e-05,
+        0.12331172542071982,
+        0.5113360556906327,
+        2.0850097712543345
+      ],
+      "eligible": true
+    },
+    "excess/sine15/s1/W": {
+      "finite": true,
+      "dose_medians": [
+        0.0020126971193467694,
+        0.12972939372578307,
+        0.5245920236564604,
+        2.1063175983028413
+      ],
+      "eligible": true
+    },
+    "excess/sine15/s2/F": {
+      "finite": true,
+      "dose_medians": [
+        6.262765400533984e-05,
+        0.12560532102448504,
+        0.519795757425332,
+        2.0937724192930203
+      ],
+      "eligible": true
+    },
+    "excess/sine15/s2/W": {
+      "finite": true,
+      "dose_medians": [
+        0.002329492460485113,
+        0.13274645499489462,
+        0.5371399671746456,
+        2.124439403321868
+      ],
+      "eligible": true
+    },
+    "excess/sine15/s3/F": {
+      "finite": true,
+      "dose_medians": [
+        8.353254683354913e-05,
+        0.12782252804043803,
+        0.5216372339345772,
+        2.0906718054038147
+      ],
+      "eligible": true
+    },
+    "excess/sine15/s3/W": {
+      "finite": true,
+      "dose_medians": [
+        0.003272260429198491,
+        0.1331948992323716,
+        0.539586799666993,
+        2.1468771227804897
+      ],
+      "eligible": true
+    },
+    "plateau/clip/s1/F": {
+      "finite": true,
+      "dose_medians": [
+        0.0,
+        0.0377197265625,
+        0.2560882568359375,
+        0.5500030517578125
+      ],
+      "eligible": true
+    },
+    "plateau/clip/s1/W": {
+      "finite": true,
+      "dose_medians": [
+        0.0,
+        0.03662109375,
+        0.24409993489583334,
+        0.5338541666666666
+      ],
+      "eligible": true
+    },
+    "plateau/clip/s2/F": {
+      "finite": true,
+      "dose_medians": [
+        0.0,
+        0.038818359375,
+        0.259490966796875,
+        0.552459716796875
+      ],
+      "eligible": true
+    },
+    "plateau/clip/s2/W": {
+      "finite": true,
+      "dose_medians": [
+        0.0,
+        0.037251790364583336,
+        0.24003092447916666,
+        0.5267537434895834
+      ],
+      "eligible": true
+    },
+    "plateau/clip/s3/F": {
+      "finite": true,
+      "dose_medians": [
+        0.0,
+        0.0357208251953125,
+        0.24444580078125,
+        0.5331573486328125
+      ],
+      "eligible": true
+    },
+    "plateau/clip/s3/W": {
+      "finite": true,
+      "dose_medians": [
+        0.0,
+        0.03570556640625,
+        0.23529052734375,
+        0.5243937174479166
+      ],
+      "eligible": true
+    }
+  },
+  "check3_monotone_pass": true,
+  "check3_violations": {
+    "sine5": 74,
+    "sine15": 0,
+    "clip": 0
+  },
+  "check3_violation_examples": {
+    "sine5": [
+      {
+        "record": "Session1/session1_participant4/session1_participant4_gesture1_trial6",
+        "start": 3072,
+        "scores": [
+          0.9411676529208428,
+          0.9411676529208429,
+          0.9411676529208431,
+          0.9411676529208431
+        ]
+      },
+      {
+        "record": "Session1/session1_participant4/session1_participant4_gesture1_trial7",
+        "start": 1024,
+        "scores": [
+          0.9646675230430274,
+          0.9646675230430277,
+          0.9646675230430276,
+          0.9646675230430276
+        ]
+      },
+      {
+        "record": "Session1/session1_participant4/session1_participant4_gesture4_trial2",
+        "start": 3072,
+        "scores": [
+          0.9888347619971127,
+          0.9888347619971128,
+          0.9888347619971128,
+          0.9888347619971128
+        ]
+      },
+      {
+        "record": "Session1/session1_participant4/session1_participant4_gesture4_trial4",
+        "start": 5120,
+        "scores": [
+          0.7524255657034064,
+          0.7524255657034065,
+          0.7524255657034065,
+          0.7524255657034067
+        ]
+      },
+      {
+        "record": "Session1/session1_participant4/session1_participant4_gesture5_trial1",
+        "start": 1024,
+        "scores": [
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "record": "Session1/session1_participant4/session1_participant4_gesture7_trial1",
+        "start": 5120,
+        "scores": [
+          0.7422018268687599,
+          0.7422018268687599,
+          0.7422018268687601,
+          0.7422018268687601
+        ]
+      },
+      {
+        "record": "Session1/session1_participant4/session1_participant4_gesture7_trial2",
+        "start": 1024,
+        "scores": [
+          0.6680999984800045,
+          0.6680999984800046,
+          0.6680999984800046,
+          0.6680999984800045
+        ]
+      },
+      {
+        "record": "Session1/session1_participant4/session1_participant4_gesture7_trial4",
+        "start": 5120,
+        "scores": [
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "record": "Session1/session1_participant4/session1_participant4_gesture7_trial5",
+        "start": 1024,
+        "scores": [
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "record": "Session1/session1_participant4/session1_participant4_gesture7_trial6",
+        "start": 1024,
+        "scores": [
+          0.6955849938999953,
+          0.6955849938999954,
+          0.6955849938999954,
+          0.6955849938999955
+        ]
+      },
+      {
+        "record": "Session1/session1_participant4/session1_participant4_gesture10_trial2",
+        "start": 1024,
+        "scores": [
+          0.4687826494334913,
+          0.4687826494334911,
+          0.4687826494334911,
+          0.4687826494334913
+        ]
+      },
+      {
+        "record": "Session1/session1_participant4/session1_participant4_gesture10_trial7",
+        "start": 5120,
+        "scores": [
+          0.9692574397437923,
+          0.9692574397437923,
+          0.9692574397437926,
+          0.9692574397437926
+        ]
+      },
+      {
+        "record": "Session1/session1_participant4/session1_participant4_gesture12_trial1",
+        "start": 1024,
+        "scores": [
+          0.8681000257861657,
+          0.8681000257861659,
+          0.8681000257861657,
+          0.8681000257861656
+        ]
+      },
+      {
+        "record": "Session1/session1_participant4/session1_participant4_gesture12_trial2",
+        "start": 1024,
+        "scores": [
+          0.6960043507422975,
+          0.6960043507422975,
+          0.6960043507422975,
+          0.6960043507422976
+        ]
+      },
+      {
+        "record": "Session1/session1_participant4/session1_participant4_gesture12_trial5",
+        "start": 3072,
+        "scores": [
+          0.991534131570851,
+          0.9915341315708511,
+          0.9915341315708511,
+          0.991534131570851
+        ]
+      },
+      {
+        "record": "Session1/session1_participant4/session1_participant4_gesture13_trial2",
+        "start": 3072,
+        "scores": [
+          0.8012945779088434,
+          0.8012945779088432,
+          0.8012945779088431,
+          0.8012945779088432
+        ]
+      },
+      {
+        "record": "Session1/session1_participant4/session1_participant4_gesture13_trial2",
+        "start": 5120,
+        "scores": [
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "record": "Session1/session1_participant4/session1_participant4_gesture13_trial5",
+        "start": 5120,
+        "scores": [
+          0.9777719102667399,
+          0.9777719102667399,
+          0.9777719102667398,
+          0.9777719102667399
+        ]
+      },
+      {
+        "record": "Session1/session1_participant4/session1_participant4_gesture15_trial1",
+        "start": 1024,
+        "scores": [
+          0.8162611937061991,
+          0.8162611937061991,
+          0.8162611937061991,
+          0.8162611937061993
+        ]
+      },
+      {
+        "record": "Session1/session1_participant4/session1_participant4_gesture16_trial2",
+        "start": 1024,
+        "scores": [
+          0.0,
+          0.5863350763654296,
+          0.5863350763654296,
+          0.5863350763654297
+        ]
+      }
+    ],
+    "sine15": [],
+    "clip": []
+  },
+  "check3_uncomputable_sequences": {},
+  "sine5_reported_separately": {
+    "violations": 74
+  },
+  "check4_unmodified_status": {
+    "s1/good": 334,
+    "s1/invalid": 11,
+    "s1/degraded": 12,
+    "s2/good": 313,
+    "s2/degraded": 24,
+    "s2/invalid": 20,
+    "s3/good": 318,
+    "s3/invalid": 33,
+    "s3/degraded": 6
+  },
+  "check4_per_group": {
+    "s1/F/windows": 357,
+    "s1/F/plateau_veto": 1,
+    "s1/F/excess_undefined": 0,
+    "s1/F/excess_above_p95": 24,
+    "s1/F/excess_at_or_above_p99": 1,
+    "s1/W/windows": 357,
+    "s1/W/plateau_veto": 4,
+    "s1/W/excess_undefined": 0,
+    "s1/W/excess_above_p95": 11,
+    "s1/W/excess_at_or_above_p99": 3,
+    "s2/F/windows": 357,
+    "s2/F/plateau_veto": 6,
+    "s2/F/excess_undefined": 0,
+    "s2/F/excess_above_p95": 24,
+    "s2/F/excess_at_or_above_p99": 2,
+    "s2/W/windows": 357,
+    "s2/W/plateau_veto": 2,
+    "s2/W/excess_undefined": 0,
+    "s2/W/excess_above_p95": 27,
+    "s2/W/excess_at_or_above_p99": 3,
+    "s3/F/windows": 357,
+    "s3/F/plateau_veto": 3,
+    "s3/F/excess_undefined": 0,
+    "s3/F/excess_above_p95": 15,
+    "s3/F/excess_at_or_above_p99": 3,
+    "s3/W/windows": 357,
+    "s3/W/plateau_veto": 4,
+    "s3/W/excess_undefined": 0,
+    "s3/W/excess_above_p95": 30,
+    "s3/W/excess_at_or_above_p99": 24
+  },
+  "engineering_checks_pass": true,
+  "claim_limit": "Monotone response to declared injected corruptions only; no natural-artifact ground truth, no false-positive rate, no hardware-saturation claim, no automatic item-1 closure."
+}

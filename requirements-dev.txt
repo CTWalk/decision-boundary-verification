@@ -1,0 +1,14 @@
+# Install this file with its exact transitive constraints:
+#   python -m pip install -r requirements-dev.txt
+-c requirements-dev.lock
+
+jsonschema[format-nongpl]==4.26.0
+
+# Signal-analysis only, per plan-grabmyo-calibration.md "Before touching signal
+# data". Not imported by reference_loop/ or by any test. Provisional: pinned for
+# the 2026-08-11 feasibility sitting. requirements-dev.lock records the complete
+# Python 3.14.5 environment used; drop these if Decision 1 picks a source that is
+# not WFDB.
+wfdb==4.3.1
+scipy==1.18.0
+numpy==2.5.2

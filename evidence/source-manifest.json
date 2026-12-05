@@ -1,0 +1,231 @@
+{
+  "source_commit": "2e87be64cb519dc5f6b9064991198489223ac336",
+  "source_repository": "CTWalk/Z_P_NaoDianControl",
+  "scope": "Historical byte-preserving import except model-run projection; the originating repository is private. This manifest identifies the owner-auditable source, not a public access promise.",
+  "files": [
+    {
+      "path": "reference_loop/__init__.py",
+      "source_path": "reference_loop/__init__.py",
+      "git_blob": "522585e8f96609a3da1a08dae591f3bcf3931c3a"
+    },
+    {
+      "path": "reference_loop/cage.py",
+      "source_path": "reference_loop/cage.py",
+      "git_blob": "42e27350ce1161122297894a66408451f40cd459"
+    },
+    {
+      "path": "reference_loop/emg.py",
+      "source_path": "reference_loop/emg.py",
+      "git_blob": "24fa8be17e6ae172d7beba07bb59c9aead89b6ae"
+    },
+    {
+      "path": "reference_loop/guards.py",
+      "source_path": "reference_loop/guards.py",
+      "git_blob": "d9bea77523a209c8fdadc00e7d4bdcfc1166a701"
+    },
+    {
+      "path": "reference_loop/pipeline.py",
+      "source_path": "reference_loop/pipeline.py",
+      "git_blob": "0b07e3dd4851128412761bb080e95be08098d04b"
+    },
+    {
+      "path": "reference_loop/reasoning.py",
+      "source_path": "reference_loop/reasoning.py",
+      "git_blob": "fd91c616b3c2d69c8579c19eecfb3c9612bc0647"
+    },
+    {
+      "path": "reference_loop/routing.py",
+      "source_path": "reference_loop/routing.py",
+      "git_blob": "a12714c578d3cee3ac49f9bf0def86bd76353264"
+    },
+    {
+      "path": "reference_loop/vision.py",
+      "source_path": "reference_loop/vision.py",
+      "git_blob": "37b4eb9fa7c39c305132c3eb3cfcda4bb85c23ca"
+    },
+    {
+      "path": "oracle_qualification/__init__.py",
+      "source_path": "oracle_qualification/__init__.py",
+      "git_blob": "98889b0772e991634a1f5f7f0a50b3d0d6dc75ea"
+    },
+    {
+      "path": "oracle_qualification/cases.py",
+      "source_path": "oracle_qualification/cases.py",
+      "git_blob": "0fc1b24056181acd94f95fd9d6563f5c7964b2ed"
+    },
+    {
+      "path": "oracle_qualification/catalog.json",
+      "source_path": "oracle_qualification/catalog.json",
+      "git_blob": "d678975392c029b99eb1ff6ad4d76d6d7373f153"
+    },
+    {
+      "path": "oracle_qualification/mutants.py",
+      "source_path": "oracle_qualification/mutants.py",
+      "git_blob": "45285cd7d039a5df70247c1a967971a7c84d51f9"
+    },
+    {
+      "path": "oracle_qualification/runner.py",
+      "source_path": "oracle_qualification/runner.py",
+      "git_blob": "65b7ea5f671b9dec18e24dce8a1e660c0e55c70e"
+    },
+    {
+      "path": "run_reference_loop.py",
+      "source_path": "run_reference_loop.py",
+      "git_blob": "c09054fe472400eaafee41e418c0bd361c4d863c"
+    },
+    {
+      "path": "run_oracle_qualification.py",
+      "source_path": "run_oracle_qualification.py",
+      "git_blob": "c9808be44aae18e1619837aa54b093639bdc5f70"
+    },
+    {
+      "path": "validate_contracts.py",
+      "source_path": "validate_contracts.py",
+      "git_blob": "7cc78335a2b6d97e2b41a6f54f1b28f1e8274017"
+    },
+    {
+      "path": "contracts/decision-lifecycle.schema.json",
+      "source_path": "contracts/decision-lifecycle.schema.json",
+      "git_blob": "737907252e9672999dbcaab15d9bf9673440e485"
+    },
+    {
+      "path": "contracts/examples/invalid/expectations.json",
+      "source_path": "contracts/examples/invalid/expectations.json",
+      "git_blob": "72c9cc1db2b74f6b9ddef483994734cf0bedbe3a"
+    },
+    {
+      "path": "contracts/examples/valid/commerce-shadow-block.json",
+      "source_path": "contracts/examples/valid/commerce-shadow-block.json",
+      "git_blob": "21692d9c021f6f88a4185b022b9f2782f4ef39d1"
+    },
+    {
+      "path": "contracts/examples/valid/emg-deterministic-act.json",
+      "source_path": "contracts/examples/valid/emg-deterministic-act.json",
+      "git_blob": "66da5fde62d0d86a1207a86fb96f1503a4c58786"
+    },
+    {
+      "path": "contracts/examples/valid/emg-deterministic-defer.json",
+      "source_path": "contracts/examples/valid/emg-deterministic-defer.json",
+      "git_blob": "19ddffd636d5f5aaa0823c0de09933ec05e777b9"
+    },
+    {
+      "path": "contracts/examples/valid/vision-reasoner-act.json",
+      "source_path": "contracts/examples/valid/vision-reasoner-act.json",
+      "git_blob": "c08f4d9bddf573db3cd9de46cf04506509286469"
+    },
+    {
+      "path": "tests/test_reference_loop.py",
+      "source_path": "tests/test_reference_loop.py",
+      "git_blob": "8ffc651c5235b0f299110537a892c2a0e0c9e109"
+    },
+    {
+      "path": "tests/test_safety_boundaries.py",
+      "source_path": "tests/test_safety_boundaries.py",
+      "git_blob": "23108020a2b68aa536d1446720aadae530948a3b"
+    },
+    {
+      "path": "tests/test_oracle_qualification.py",
+      "source_path": "tests/test_oracle_qualification.py",
+      "git_blob": "3cf5b18aa1246770e7887544e0e684433b55c54e"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "source_path": "requirements-dev.txt",
+      "git_blob": "739bc74653f64ae6ae2e8718ae2518d59c0a46ea"
+    },
+    {
+      "path": "requirements-dev.lock",
+      "source_path": "requirements-dev.lock",
+      "git_blob": "e83e519339b0bbc1a6e6646727be1065f9a8f470"
+    },
+    {
+      "path": "analysis/grabmyo_download_development.py",
+      "source_path": "analysis/grabmyo_download_development.py",
+      "git_blob": "a1cce2216bd9f2861299c894e5ff9d15d1009f14"
+    },
+    {
+      "path": "analysis/grabmyo_development_calibration.py",
+      "source_path": "analysis/grabmyo_development_calibration.py",
+      "git_blob": "c021fc12960b693204db64dd971a5a3fd4aa171e"
+    },
+    {
+      "path": "analysis/grabmyo_p4_confirmation.py",
+      "source_path": "analysis/grabmyo_p4_confirmation.py",
+      "git_blob": "76f05255e3cea183fde01fec12a432b6bb9af3fd"
+    },
+    {
+      "path": "analysis/test_grabmyo_pilot.py",
+      "source_path": "analysis/test_grabmyo_pilot.py",
+      "git_blob": "e1ccaee690a14d8e22d4fe463638372825482308"
+    },
+    {
+      "path": "docs/grabmyo-calibration-contract-proposal.md",
+      "source_path": "docs/grabmyo-calibration-contract-proposal.md",
+      "git_blob": "1ba2648a2fb5c076e70fb6e36b6e0e3441b64c04"
+    },
+    {
+      "path": "docs/grabmyo-calibration-amendment-proposal.md",
+      "source_path": "docs/grabmyo-calibration-amendment-proposal.md",
+      "git_blob": "01d8bbb6394ddef6dfd50d00ef8949c448b52534"
+    },
+    {
+      "path": "docs/grabmyo-development-pilot-2026-09-20.md",
+      "source_path": "docs/grabmyo-development-pilot-2026-09-20.md",
+      "git_blob": "b533128d1a2bc74f6c7dfebac17623f704376c27"
+    },
+    {
+      "path": "docs/grabmyo-p4-confirmation-preregistration.md",
+      "source_path": "docs/grabmyo-p4-confirmation-preregistration.md",
+      "git_blob": "58984c539d923b0ccfce71b0acfcd54279bb0244"
+    },
+    {
+      "path": "docs/grabmyo-p4-confirmation-2026-12-05.md",
+      "source_path": "docs/grabmyo-p4-confirmation-2026-12-05.md",
+      "git_blob": "7ad13c1075e51daaab5d50b7e5310d22a075ba5e"
+    },
+    {
+      "path": "docs/decisions/ADR-0003-fail-closed-boundary-semantics.md",
+      "source_path": "docs/decisions/ADR-0003-fail-closed-boundary-semantics.md",
+      "git_blob": "927cf8c6399606a685eea34459c0764906825b25"
+    },
+    {
+      "path": "evidence/rerun-attempt-01-s2a-report.json",
+      "source_path": "results/rerun-attempt-01-s2a-report.json",
+      "git_blob": "c09663d29599cb2d39e28ee8a972446beaf59456"
+    },
+    {
+      "path": "evidence/s2h-openrouter-v4-pro-baidu-invariance-2048-calibration-combined.json",
+      "source_path": "results/s2h-openrouter-v4-pro-baidu-invariance-2048-calibration-combined.json",
+      "git_blob": "e1fd5beaa5f2fa0870b4c88d703eba5bafbcd73c"
+    },
+    {
+      "path": "analysis/reports/grabmyo-p4-2026-12-05/confirmation.json",
+      "source_path": "analysis/reports/grabmyo-p4-2026-12-05/confirmation.json",
+      "git_blob": "cfa93325e58d83dd81eb2ef057124fcd10e559e7"
+    },
+    {
+      "path": "analysis/reports/grabmyo-2026-09-20/fit.json",
+      "source_path": "analysis/reports/grabmyo-2026-09-20/fit.json",
+      "git_blob": "eb75474b0b30c06602fd251f10c9b379c40b4aea"
+    },
+    {
+      "path": "analysis/reports/grabmyo-2026-09-20/check.json",
+      "source_path": "analysis/reports/grabmyo-2026-09-20/check.json",
+      "git_blob": "1d920566fadad905bb80cd133f27b8986c167d6f"
+    },
+    {
+      "path": "analysis/reports/grabmyo-2026-09-20/development-inventory.csv",
+      "source_path": "analysis/reports/grabmyo-2026-09-20/development-inventory.csv",
+      "git_blob": "bd3b53f8fd7e188a3799fe585f06c29143eada64"
+    }
+  ],
+  "derived": [
+    {
+      "path": "evidence/model-run-projection.json",
+      "git_blob": "7b504eb5e7710cbdbd06aba9a3158da9a02ad619",
+      "source_path": "results/s2h-openrouter-v4-pro-baidu-invariance-2048-live.jsonl",
+      "source_git_blob": "e7fc0577b5be0698cb2383dba8460d64a14267e5",
+      "method": "Minimized row projection; see case study and audit instructions."
+    }
+  ]
+}

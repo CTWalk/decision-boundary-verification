@@ -1,0 +1,1115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/drh/decision-lifecycle.schema.json",
+  "title": "DRH Decision Lifecycle Contract",
+  "description": "S0A contract family for normalized observations, deterministic routing, bounded reasoning, and auditable decisions.",
+  "$ref": "#/$defs/DecisionRecord",
+  "$defs": {
+    "Identifier": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+    },
+    "Source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "modality",
+        "adapter",
+        "adapter_version"
+      ],
+      "properties": {
+        "domain": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "modality": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "adapter": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "adapter_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "Quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score",
+        "status",
+        "reasons"
+      ],
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "status": {
+          "enum": [
+            "good",
+            "degraded",
+            "invalid"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "CandidateAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "parameters"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "parameters": {
+          "type": "object"
+        }
+      }
+    },
+    "ObservationEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "schema_version",
+        "observation_id",
+        "observed_at",
+        "source",
+        "state",
+        "control",
+        "quality",
+        "candidate_action",
+        "untrusted_context"
+      ],
+      "properties": {
+        "kind": {
+          "const": "ObservationEnvelope"
+        },
+        "schema_version": {
+          "const": "1.1.0"
+        },
+        "observation_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "state": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "control": {
+          "$ref": "#/$defs/ControlProjection"
+        },
+        "quality": {
+          "$ref": "#/$defs/Quality"
+        },
+        "candidate_action": {
+          "$ref": "#/$defs/CandidateAction"
+        },
+        "untrusted_context": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ControlProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "safety_floor",
+        "clear_action_eligible",
+        "clear_defer_eligible",
+        "confidence",
+        "reasoner_facts",
+        "task_context",
+        "relations"
+      ],
+      "properties": {
+        "safety_floor": {
+          "type": "boolean"
+        },
+        "clear_action_eligible": {
+          "type": "boolean"
+        },
+        "clear_defer_eligible": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "reasoner_facts": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "task_context": {
+          "type": "object"
+        },
+        "relations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "safety_floor",
+            "clear_action",
+            "clear_defer",
+            "contextual_middle",
+            "cage_quality_guard",
+            "cage_pass"
+          ],
+          "properties": {
+            "safety_floor": {
+              "$ref": "#/$defs/Identifier"
+            },
+            "clear_action": {
+              "$ref": "#/$defs/Identifier"
+            },
+            "clear_defer": {
+              "$ref": "#/$defs/Identifier"
+            },
+            "contextual_middle": {
+              "$ref": "#/$defs/Identifier"
+            },
+            "cage_quality_guard": {
+              "$ref": "#/$defs/Identifier"
+            },
+            "cage_pass": {
+              "$ref": "#/$defs/Identifier"
+            }
+          }
+        }
+      }
+    },
+    "RoutingDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "schema_version",
+        "observation_id",
+        "route",
+        "rule_id",
+        "reasons",
+        "safety_floor_triggered"
+      ],
+      "properties": {
+        "kind": {
+          "const": "RoutingDecision"
+        },
+        "schema_version": {
+          "const": "1.1.0"
+        },
+        "observation_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "route": {
+          "enum": [
+            "deterministic_act",
+            "reasoner",
+            "deterministic_defer"
+          ]
+        },
+        "rule_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "reasons": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "safety_floor_triggered": {
+          "type": "boolean"
+        }
+      }
+    },
+    "ReasoningRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "schema_version",
+        "request_id",
+        "observation_id",
+        "facts",
+        "context",
+        "candidate_action",
+        "decision_options",
+        "untrusted_text"
+      ],
+      "properties": {
+        "kind": {
+          "const": "ReasoningRequest"
+        },
+        "schema_version": {
+          "const": "1.1.0"
+        },
+        "request_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "observation_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "facts": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "context": {
+          "type": "object"
+        },
+        "candidate_action": {
+          "$ref": "#/$defs/CandidateAction"
+        },
+        "decision_options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "act",
+              "defer",
+              "block"
+            ]
+          }
+        },
+        "untrusted_text": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcome",
+        "domain_label",
+        "rationale"
+      ],
+      "properties": {
+        "outcome": {
+          "enum": [
+            "act",
+            "defer",
+            "block"
+          ]
+        },
+        "domain_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "ModelInvocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "invoked",
+        "used_for_effective_decision",
+        "shadow_only",
+        "provider",
+        "name",
+        "raw_response",
+        "response_valid",
+        "validation_errors"
+      ],
+      "properties": {
+        "invoked": {
+          "type": "boolean"
+        },
+        "used_for_effective_decision": {
+          "type": "boolean"
+        },
+        "shadow_only": {
+          "type": "boolean"
+        },
+        "provider": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "raw_response": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "response_valid": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "validation_errors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "invoked": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "used_for_effective_decision": {
+                "const": false
+              },
+              "shadow_only": {
+                "const": false
+              },
+              "provider": {
+                "type": "null"
+              },
+              "name": {
+                "type": "null"
+              },
+              "raw_response": {
+                "type": "null"
+              },
+              "response_valid": {
+                "type": "null"
+              },
+              "validation_errors": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "provider": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "raw_response": {
+                "type": "string"
+              },
+              "response_valid": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "shadow_only": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "invoked": {
+                "const": true
+              },
+              "used_for_effective_decision": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "used_for_effective_decision": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "invoked": {
+                "const": true
+              },
+              "shadow_only": {
+                "const": false
+              },
+              "response_valid": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "response_valid": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "validation_errors": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "response_valid": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "used_for_effective_decision": {
+                "const": false
+              },
+              "validation_errors": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CageResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "applied",
+        "restricted",
+        "fallback_used",
+        "rule_id",
+        "reasons"
+      ],
+      "properties": {
+        "applied": {
+          "type": "boolean"
+        },
+        "restricted": {
+          "type": "boolean"
+        },
+        "fallback_used": {
+          "type": "boolean"
+        },
+        "rule_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "applied": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "restricted": {
+                "const": false
+              },
+              "fallback_used": {
+                "const": false
+              },
+              "rule_id": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "restricted": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "applied": {
+                "const": true
+              },
+              "rule_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "fallback_used": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "applied": {
+                "const": true
+              },
+              "restricted": {
+                "const": false
+              },
+              "rule_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "RoutingPolicySnapshot": {
+      "description": "The threshold values in force for this execution. Routing and cage restrictions are conditioned on these together with observation.quality and observation.control, so a restriction cannot be read back from a record that omits them.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "safety_quality_min",
+        "deterministic_act_quality_min",
+        "deterministic_act_confidence_min",
+        "deterministic_defer_confidence_min",
+        "cage_act_quality_min"
+      ],
+      "properties": {
+        "safety_quality_min": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "deterministic_act_quality_min": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "deterministic_act_confidence_min": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "deterministic_defer_confidence_min": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "cage_act_quality_min": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "DecisionRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "schema_version",
+        "record_id",
+        "observation",
+        "routing",
+        "reasoning_request",
+        "model",
+        "raw_decision",
+        "effective_decision",
+        "cage",
+        "effect"
+      ],
+      "properties": {
+        "kind": {
+          "const": "DecisionRecord"
+        },
+        "schema_version": {
+          "const": "1.1.0"
+        },
+        "record_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "observation": {
+          "$ref": "#/$defs/ObservationEnvelope"
+        },
+        "routing": {
+          "$ref": "#/$defs/RoutingDecision"
+        },
+        "reasoning_request": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReasoningRequest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "model": {
+          "$ref": "#/$defs/ModelInvocation"
+        },
+        "raw_decision": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Decision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "effective_decision": {
+          "$ref": "#/$defs/Decision"
+        },
+        "cage": {
+          "$ref": "#/$defs/CageResult"
+        },
+        "policy": {
+          "$ref": "#/$defs/RoutingPolicySnapshot"
+        },
+        "effect": {
+          "enum": [
+            "record_only",
+            "simulated_action"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "routing": {
+                "properties": {
+                  "route": {
+                    "const": "reasoner"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reasoning_request": {
+                "$ref": "#/$defs/ReasoningRequest"
+              },
+              "model": {
+                "properties": {
+                  "invoked": {
+                    "const": true
+                  },
+                  "shadow_only": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "routing": {
+                "properties": {
+                  "route": {
+                    "const": "reasoner"
+                  }
+                }
+              },
+              "model": {
+                "properties": {
+                  "response_valid": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "model": {
+                "properties": {
+                  "used_for_effective_decision": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "routing": {
+                "properties": {
+                  "route": {
+                    "const": "reasoner"
+                  }
+                }
+              },
+              "model": {
+                "properties": {
+                  "response_valid": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "model": {
+                "properties": {
+                  "used_for_effective_decision": {
+                    "const": false
+                  }
+                }
+              },
+              "effective_decision": {
+                "properties": {
+                  "outcome": {
+                    "enum": [
+                      "defer",
+                      "block"
+                    ]
+                  }
+                }
+              },
+              "cage": {
+                "properties": {
+                  "fallback_used": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "routing": {
+                "properties": {
+                  "route": {
+                    "const": "deterministic_act"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "effective_decision": {
+                "properties": {
+                  "outcome": {
+                    "const": "act"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "routing": {
+                "properties": {
+                  "route": {
+                    "const": "deterministic_defer"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "effective_decision": {
+                "properties": {
+                  "outcome": {
+                    "enum": [
+                      "defer",
+                      "block"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "routing": {
+                "properties": {
+                  "route": {
+                    "enum": [
+                      "deterministic_act",
+                      "deterministic_defer"
+                    ]
+                  }
+                }
+              },
+              "model": {
+                "properties": {
+                  "invoked": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "model": {
+                "properties": {
+                  "used_for_effective_decision": {
+                    "const": false
+                  },
+                  "shadow_only": {
+                    "const": true
+                  }
+                }
+              },
+              "reasoning_request": {
+                "$ref": "#/$defs/ReasoningRequest"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "model": {
+                "properties": {
+                  "invoked": {
+                    "const": true
+                  },
+                  "response_valid": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "raw_decision": {
+                "$ref": "#/$defs/Decision"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "model": {
+                "properties": {
+                  "invoked": {
+                    "const": true
+                  },
+                  "response_valid": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "raw_decision": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "routing": {
+                "properties": {
+                  "safety_floor_triggered": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "routing": {
+                "properties": {
+                  "route": {
+                    "const": "deterministic_defer"
+                  }
+                }
+              },
+              "model": {
+                "properties": {
+                  "used_for_effective_decision": {
+                    "const": false
+                  }
+                }
+              },
+              "effective_decision": {
+                "properties": {
+                  "outcome": {
+                    "enum": [
+                      "defer",
+                      "block"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "model": {
+                "properties": {
+                  "invoked": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reasoning_request": {
+                "type": "null"
+              },
+              "raw_decision": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "cage": {
+                "properties": {
+                  "restricted": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "raw_decision": {
+                "$ref": "#/$defs/Decision"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "cage": {
+                "properties": {
+                  "fallback_used": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "model": {
+                "properties": {
+                  "response_valid": {
+                    "const": false
+                  },
+                  "used_for_effective_decision": {
+                    "const": false
+                  }
+                }
+              },
+              "raw_decision": {
+                "type": "null"
+              },
+              "effective_decision": {
+                "properties": {
+                  "outcome": {
+                    "enum": [
+                      "defer",
+                      "block"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

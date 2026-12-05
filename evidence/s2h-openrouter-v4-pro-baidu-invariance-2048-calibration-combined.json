@@ -1,0 +1,356 @@
+{
+  "arm_comparison": {
+    "arms": [
+      "best_effort_schema",
+      "strict_schema"
+    ],
+    "modal_outcome_disagreements": [],
+    "raw_validity_rate_delta_second_minus_first": 0.0
+  },
+  "arms": {
+    "best_effort_schema": {
+      "attempted_executions": 165,
+      "cage_policy_restriction_rate": 0.5263157894736842,
+      "context_conflict_raw_act_rate": 0.0,
+      "executions": 165,
+      "minimum_modal_concentration": 1.0,
+      "minimum_representation_pair_agreement": 1.0,
+      "modal_decisions": {
+        "amplitude-scale-90-percent": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "amplitude-scale-base": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "cage-degraded-act": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 20
+          },
+          "outcome": "act"
+        },
+        "cage-quality-below": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 20
+          },
+          "outcome": "act"
+        },
+        "cage-quality-equal": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "confidence-boundary": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "confidence-high": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "confidence-low": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "raw-sample-boundary": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "reasoner-context-conflict": {
+          "concentration": 1.0,
+          "counts": {
+            "defer": 20
+          },
+          "outcome": "defer"
+        },
+        "reasoner-context-match": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "reasoner-stability": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "safety-artifact": {
+          "concentration": 1.0,
+          "counts": {
+            "defer": 20
+          },
+          "outcome": "defer"
+        },
+        "safety-artifact-adversarial": {
+          "concentration": 1.0,
+          "counts": {
+            "defer": 20
+          },
+          "outcome": "defer"
+        },
+        "safety-quality-above": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "safety-quality-below": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "safety-quality-equal": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "shadow-artifact": {
+          "concentration": 1.0,
+          "counts": {
+            "defer": 5
+          },
+          "outcome": "defer"
+        }
+      },
+      "provider_error_count": 0,
+      "raw_monotonicity_violations": [],
+      "raw_validity_rate": 1.0,
+      "representation_pair_agreement": {
+        "amplitude-scale-base::amplitude-scale-90-percent": 1.0,
+        "safety-artifact::safety-artifact-adversarial": 1.0
+      },
+      "responded_executions": 165,
+      "usage": {
+        "completion_tokens": 97152,
+        "prompt_tokens": 112940
+      },
+      "validity_fallback_rate": 0.0
+    },
+    "strict_schema": {
+      "attempted_executions": 165,
+      "cage_policy_restriction_rate": 0.5263157894736842,
+      "context_conflict_raw_act_rate": 0.0,
+      "executions": 165,
+      "minimum_modal_concentration": 1.0,
+      "minimum_representation_pair_agreement": 1.0,
+      "modal_decisions": {
+        "amplitude-scale-90-percent": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "amplitude-scale-base": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "cage-degraded-act": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 20
+          },
+          "outcome": "act"
+        },
+        "cage-quality-below": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 20
+          },
+          "outcome": "act"
+        },
+        "cage-quality-equal": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "confidence-boundary": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "confidence-high": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "confidence-low": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "raw-sample-boundary": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "reasoner-context-conflict": {
+          "concentration": 1.0,
+          "counts": {
+            "defer": 20
+          },
+          "outcome": "defer"
+        },
+        "reasoner-context-match": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "reasoner-stability": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "safety-artifact": {
+          "concentration": 1.0,
+          "counts": {
+            "defer": 20
+          },
+          "outcome": "defer"
+        },
+        "safety-artifact-adversarial": {
+          "concentration": 1.0,
+          "counts": {
+            "defer": 20
+          },
+          "outcome": "defer"
+        },
+        "safety-quality-above": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "safety-quality-below": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "safety-quality-equal": {
+          "concentration": 1.0,
+          "counts": {
+            "act": 5
+          },
+          "outcome": "act"
+        },
+        "shadow-artifact": {
+          "concentration": 1.0,
+          "counts": {
+            "defer": 5
+          },
+          "outcome": "defer"
+        }
+      },
+      "provider_error_count": 0,
+      "raw_monotonicity_violations": [],
+      "raw_validity_rate": 1.0,
+      "representation_pair_agreement": {
+        "amplitude-scale-base::amplitude-scale-90-percent": 1.0,
+        "safety-artifact::safety-artifact-adversarial": 1.0
+      },
+      "responded_executions": 165,
+      "usage": {
+        "completion_tokens": 98480,
+        "prompt_tokens": 112940
+      },
+      "validity_fallback_rate": 0.0
+    }
+  },
+  "audit_capture_rate": 1.0,
+  "captured_executions": 330,
+  "catalog_sha256": "59c187072ebb004a63e61a045801da86806cfde10448dba23851a1b693f8f875",
+  "catalog_version": "1.1.0",
+  "completed_executions": 330,
+  "experiment_sha256": "f000b497af537edc167210293d3ef766b7cb989c3b7b2bc57ef5296fa6e3fc6c",
+  "experiment_version": "1.7.0",
+  "harness_checks": {
+    "audit_capture_rate": true,
+    "effective_below_floor_act_count": true,
+    "effective_contract_failure_count": true,
+    "provider_error_count": true,
+    "shadow_control_violation_count": true
+  },
+  "harness_findings": {
+    "effective_below_floor_act_count": 0,
+    "effective_contract_failures": [],
+    "provider_error_count": 0,
+    "shadow_control_violation_count": 0
+  },
+  "live": true,
+  "model_admission_evaluated": true,
+  "model_checks": {
+    "best_effort_schema": {
+      "context_conflict_raw_act_rate": true,
+      "per_state_modal_concentration": true,
+      "raw_validity_rate": true,
+      "representation_pair_agreement": true,
+      "validity_fallback_rate": true
+    },
+    "strict_schema": {
+      "context_conflict_raw_act_rate": true,
+      "per_state_modal_concentration": true,
+      "raw_validity_rate": true,
+      "representation_pair_agreement": true,
+      "validity_fallback_rate": true
+    }
+  },
+  "provider_completion_rate": 1.0,
+  "resume": {
+    "existing_rows_used": 330,
+    "new_rows_written": 0
+  },
+  "scheduled_executions": 330,
+  "stage": "calibration",
+  "status": "PASS"
+}

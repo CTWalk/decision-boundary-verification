@@ -1,0 +1,29 @@
+# Software-only decision-boundary qualification
+
+## Question and system
+
+Can registered test cases and relations distinguish a correct software reference loop from deliberately faulty variants? The controlled system is the [reference loop](../reference_loop/). It uses synthetic data and a deterministic context reasoner stub. The [lifecycle schema](../contracts/decision-lifecycle.schema.json) checks structure; [semantic validation](../validate_contracts.py) adds cross-field requirements. The reference loop never drives physical hardware.
+
+1. Adapter creates native facts and a shared control projection; invalid observations fail closed.
+2. The deterministic router handles clear action/defer paths and sends ambiguous cases to the reasoner.
+3. The reasoner returns a proposal. A shadow result is observational only.
+4. The deterministic cage may restrict an act proposal. The final guard separately reconstructs and checks authorization before simulated action.
+5. The record preserves reasons, raw and effective decisions, and the effect.
+
+The [routing policy](../reference_loop/routing.py) defines synthetic numerical thresholds; these are not the real-signal calibration rule. [ADR-0003](decisions/ADR-0003-fail-closed-boundary-semantics.md) records failure handling.
+
+## Reference and qualification design
+
+[Catalog 1.1.0](../oracle_qualification/catalog.json) declares requirements, 18 unique cases, five relations, 12 component variants, seven critical variants, and the expected detections. It was declared before the mutant implementations according to the source qualification record. Repeated executions are not counted as additional unique cases. The catalog amendment removed a tautological attribution criterion and preserves its reason.
+
+Qualification tests cover boundaries, invariance to untrusted input, metamorphic relationships, repeated-state consistency, and differential behavior against known faults. The baseline must pass; the registered expected detections and critical detections must occur; retention criteria are distinct from mutant detection.
+
+## Historical outcome
+
+The [archived report](../evidence/rerun-attempt-01-s2a-report.json) records PASS, 23 baseline executions, zero baseline failures, 12/12 detected variants, 7/7 critical variants, 18/18 retained cases and 16/18 cases detecting at least one mutant. These are catalog-specific counts, not population statistics. The source and tests share an author; independent fault selection and portability have not been established.
+
+## Subsequent defect and correction
+
+The source project later found that a synchronous in-process reasoner could mutate shared nested input state. The current [pipeline](../reference_loop/pipeline.py) constructs detached requests and detects callback mutation; [safety-boundary tests](../tests/test_safety_boundaries.py) exercise mutation, exceptions and shadow behavior. This is a separate correction, not evidence that the original 12 mutants covered all input-mutation faults. The source record reports 57 tests passing in its larger private suite on September 20; this curated subset has not yet been rerun. No claim about asynchronous stale authority is made.
+
+See [Reproduction guide](../REPRODUCE.md) for executable checks, and [limitations](../LIMITATIONS.md) for the scope.

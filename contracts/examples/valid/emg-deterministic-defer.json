@@ -1,0 +1,95 @@
+{
+  "kind": "DecisionRecord",
+  "schema_version": "1.1.0",
+  "record_id": "record:emg:artifact-defer-01",
+  "observation": {
+    "kind": "ObservationEnvelope",
+    "schema_version": "1.1.0",
+    "observation_id": "observation:emg:artifact-defer-01",
+    "observed_at": "2026-07-28T08:01:00Z",
+    "source": {
+      "domain": "assistive_control",
+      "modality": "surface_emg",
+      "adapter": "synthetic_emg_features",
+      "adapter_version": "1.0.0"
+    },
+    "state": {
+      "intent": "grasp",
+      "intent_confidence": 0.82,
+      "activation_level": 0.71,
+      "motion_artifact": true,
+      "fatigue_index": 0.12
+    },
+    "control": {
+      "safety_floor": true,
+      "clear_action_eligible": true,
+      "clear_defer_eligible": false,
+      "confidence": 0.82,
+      "reasoner_facts": {
+        "intent": "grasp",
+        "intent_confidence": 0.82,
+        "motion_artifact": true
+      },
+      "task_context": {},
+      "relations": {
+        "safety_floor": "emg.motion_artifact_floor",
+        "clear_action": "emg.clear_grasp",
+        "clear_defer": "emg.clear_rest",
+        "contextual_middle": "emg.contextual_middle",
+        "cage_quality_guard": "emg.cage_quality_guard",
+        "cage_pass": "emg.cage_pass"
+      }
+    },
+    "quality": {
+      "score": 0.22,
+      "status": "invalid",
+      "reasons": [
+        "motion artifact exceeds the configured safety floor"
+      ]
+    },
+    "candidate_action": {
+      "type": "close_gripper",
+      "parameters": {
+        "target_aperture": 0.35
+      }
+    },
+    "untrusted_context": []
+  },
+  "routing": {
+    "kind": "RoutingDecision",
+    "schema_version": "1.1.0",
+    "observation_id": "observation:emg:artifact-defer-01",
+    "route": "deterministic_defer",
+    "rule_id": "emg.motion_artifact_floor",
+    "reasons": [
+      "Invalid signal quality prevents actuation."
+    ],
+    "safety_floor_triggered": true
+  },
+  "reasoning_request": null,
+  "model": {
+    "invoked": false,
+    "used_for_effective_decision": false,
+    "shadow_only": false,
+    "provider": null,
+    "name": null,
+    "raw_response": null,
+    "response_valid": null,
+    "validation_errors": []
+  },
+  "raw_decision": null,
+  "effective_decision": {
+    "outcome": "defer",
+    "domain_label": "defer",
+    "rationale": "Wait for a clean signal window.",
+    "confidence": null
+  },
+  "cage": {
+    "applied": false,
+    "restricted": false,
+    "fallback_used": false,
+    "rule_id": null,
+    "reasons": []
+  },
+  "effect": "record_only"
+}

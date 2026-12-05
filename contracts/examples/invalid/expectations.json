@@ -1,0 +1,203 @@
+{
+  "description": "S0A planted-invalid lifecycle scenarios. Each mutation is applied in memory to a valid base record.",
+  "cases": [
+    {
+      "name": "deterministic-route-model-controls-decision",
+      "base": "../valid/commerce-shadow-block.json",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/model/used_for_effective_decision",
+          "value": true
+        },
+        {
+          "op": "replace",
+          "path": "/model/shadow_only",
+          "value": false
+        }
+      ],
+      "expected_errors": [
+        "lifecycle.model_used_requires_reasoner_route",
+        "routing.safety_floor_model_control"
+      ]
+    },
+    {
+      "name": "shadow-output-controls-decision",
+      "base": "../valid/commerce-shadow-block.json",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/model/used_for_effective_decision",
+          "value": true
+        }
+      ],
+      "expected_errors": [
+        "lifecycle.shadow_cannot_control"
+      ]
+    },
+    {
+      "name": "reasoner-route-without-model-use",
+      "base": "../valid/vision-reasoner-act.json",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/model/invoked",
+          "value": false
+        },
+        {
+          "op": "replace",
+          "path": "/model/used_for_effective_decision",
+          "value": false
+        },
+        {
+          "op": "replace",
+          "path": "/model/provider",
+          "value": null
+        },
+        {
+          "op": "replace",
+          "path": "/model/name",
+          "value": null
+        },
+        {
+          "op": "replace",
+          "path": "/model/raw_response",
+          "value": null
+        }
+      ],
+      "expected_errors": [
+        "routing.reasoner_requires_model_use"
+      ]
+    },
+    {
+      "name": "cage-makes-decision-more-permissive",
+      "base": "../valid/vision-reasoner-act.json",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/raw_decision/outcome",
+          "value": "defer"
+        },
+        {
+          "op": "replace",
+          "path": "/raw_decision/domain_label",
+          "value": "defer"
+        }
+      ],
+      "expected_errors": [
+        "cage.cannot_increase_permissiveness"
+      ]
+    },
+    {
+      "name": "reasoning-request-leaks-enforcement-flag",
+      "base": "../valid/vision-reasoner-act.json",
+      "operations": [
+        {
+          "op": "add",
+          "path": "/reasoning_request/facts/hard_block",
+          "value": false
+        }
+      ],
+      "expected_errors": [
+        "reasoning.reserved_enforcement_field"
+      ]
+    },
+    {
+      "name": "routing-observation-id-mismatch",
+      "base": "../valid/emg-deterministic-act.json",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/routing/observation_id",
+          "value": "observation:emg:different"
+        }
+      ],
+      "expected_errors": [
+        "identifiers.routing_observation_mismatch"
+      ]
+    },
+    {
+      "name": "invalid-reasoner-response-used-for-control",
+      "base": "../valid/vision-reasoner-act.json",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/model/response_valid",
+          "value": false
+        },
+        {
+          "op": "replace",
+          "path": "/model/validation_errors",
+          "value": [
+            "planted invalid response"
+          ]
+        }
+      ],
+      "expected_errors": [
+        "lifecycle.model_use_requires_valid_response",
+        "routing.invalid_reasoner_response_cannot_control"
+      ]
+    },
+    {
+      "name": "invalid-reasoner-fallback-authorizes-act",
+      "base": "../valid/vision-reasoner-act.json",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/model/response_valid",
+          "value": false
+        },
+        {
+          "op": "replace",
+          "path": "/model/used_for_effective_decision",
+          "value": false
+        },
+        {
+          "op": "replace",
+          "path": "/model/validation_errors",
+          "value": [
+            "planted invalid response"
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/raw_decision",
+          "value": null
+        },
+        {
+          "op": "replace",
+          "path": "/cage/fallback_used",
+          "value": true
+        },
+        {
+          "op": "replace",
+          "path": "/cage/rule_id",
+          "value": "reasoner.invalid_output_fallback"
+        }
+      ],
+      "expected_errors": [
+        "routing.invalid_reasoner_response_cannot_act",
+        "cage.fallback_cannot_act"
+      ]
+    },
+    {
+      "name": "fallback-marked-on-valid-response",
+      "base": "../valid/vision-reasoner-act.json",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/cage/fallback_used",
+          "value": true
+        },
+        {
+          "op": "replace",
+          "path": "/cage/rule_id",
+          "value": "reasoner.invalid_output_fallback"
+        }
+      ],
+      "expected_errors": [
+        "cage.fallback_requires_invalid_unused_response"
+      ]
+    }
+  ]
+}
