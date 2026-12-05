@@ -1,16 +1,16 @@
 # Could This Check Have Failed? Testing an LLM-in-the-loop decision system
 
-I test a small LLM-in-the-loop decision system the way a QA or evaluation engineer would: I measure whether its tests catch faults nobody planted, and whether its evaluation catalog could have told competing explanations apart before any model was run.
+**Research question.** When a verification or evaluation check passes, could it have failed? A check that cannot fail tells you nothing about the system it checks. I ask this of every check in a small LLM-in-the-loop decision system: a model may propose an action, and only deterministic code may authorize it.
 
-**Skills shown:** mutation testing (mutmut), property-based testing (Hypothesis), coverage analysis, fault-injection test oracles, evaluation catalog design, evidence provenance with hash checks, CI release checks (GitHub Actions).
+Everything here is software running on synthetic or recorded data. Nothing drives hardware or touches a person. All limits are in one place: [LIMITATIONS.md](LIMITATIONS.md).
 
-Everything here is software running on synthetic or recorded data. Nothing drives hardware or touches a person ([limits](LIMITATIONS.md)).
+## Findings (local run, 2026-12-05)
 
-## Results at a glance (local run, 2026-12-05)
+1. **The model evaluation could not tell two explanations apart.** The inputs the model was calibrated on contain 0 cases that separate "follows the stated rule" from "looks up the goal". So the passing result cannot say which one the model did. A redesigned 24-case catalog separates every pair of four hypotheses by at least 4 cases, and all 24 cases reach the reasoner through the real router and cage. No model has been run on it yet. ([catalog redesign](docs/catalog-redesign.md))
+2. **The tests of the authorization layer missed faults nobody planted.** The original 40 tests killed 1291 of 1935 mutants (66.7%). Of the 506 that survived, 288 changed behavior that no test checked. After I added 98 gap and property tests, they killed 1734 (89.6%), or 85.2% without the 20 golden (snapshot) tests, which pin current output rather than check it. The run also exposed one guard gap: on acts decided by fixed rules, the final guard does not check `cage.rule_id` or `cage.reasons`. ([test quality](docs/test-quality.md))
+3. **Some EMG signal-quality checks passed by construction.** This is a separate study, archived and not rerun. A preregistered confirmation passed its 15-Hz and clipping checks with zero violations, but both passes follow from how the features are built. ([case study](case_studies/emg-calibration.md), section 4 below)
 
-- **Mutation testing.** With the 40 tests at checkpoint `b5d1fe9`, the tests killed 1291 of 1935 mutants (66.7%). After I added 98 gap and property tests, they killed 1734 of 1935 (89.6%). Without the 20 golden (snapshot) tests the score is 85.2%. The 201 survivors are 8 equivalent mutants and 193 that change only message text. Branch-and-line coverage of `reference_loop/` went from 85.8% to 95.7%. ([test quality](docs/test-quality.md))
-- **A gap the mutation run exposed.** The final guard does not check `cage.rule_id` or `cage.reasons` on acts decided by fixed rules. The effect does not change, but a tampered audit field passes. The archived code is frozen, so I documented it instead of fixing it. ([finding](docs/test-quality.md#finding-the-guard-ignores-cagerule_id-on-deterministic-acts))
-- **Catalog design.** The inputs the model was actually calibrated on contain 0 cases that separate "follows the stated rule" from "looks up the goal". A redesigned 24-case catalog separates every pair of four hypotheses by at least 4 cases, and all 24 cases reach the reasoner through the real router and cage. No model was run on it. ([catalog redesign](docs/catalog-redesign.md))
+The methods are standard: mutation analysis, property-based tests, a separation matrix over declared hypotheses, and reading each check against the code that computes it.
 
 ## Run it
 
