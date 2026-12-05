@@ -2,7 +2,8 @@ name: Release preflight (software only)
 
 on:
   push:
-    branches: [verification/release-preflight]
+    branches: [main, verification/release-preflight]
+  pull_request:
   workflow_dispatch:
 
 permissions:

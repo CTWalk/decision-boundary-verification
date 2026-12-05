@@ -10,7 +10,7 @@ Can registered test cases and relations distinguish a correct software reference
 4. The deterministic cage may restrict an act proposal. The final guard separately reconstructs and checks authorization before simulated action.
 5. The record preserves reasons, raw and effective decisions, and the effect.
 
-The [routing policy](../reference_loop/routing.py) defines synthetic numerical thresholds; these are not the real-signal calibration rule. [ADR-0003](decisions/ADR-0003-fail-closed-boundary-semantics.md) records failure handling.
+The final guard recomputes routing and the cage with the same functions (`reference_loop/guards.py:283,385`). It therefore detects a tampered or inconsistent record, not a defect inside those functions. [ADR-0003](decisions/ADR-0003-fail-closed-boundary-semantics.md) (archived) calls the boundary "un-bypassable" and failures "prevented by construction"; read that as a design intent backed by the 12 planted faults and the tests, not as a proof. The [routing policy](../reference_loop/routing.py) defines synthetic numerical thresholds; these are not the real-signal calibration rule. [ADR-0003](decisions/ADR-0003-fail-closed-boundary-semantics.md) records failure handling.
 
 ## Reference and qualification design
 
@@ -20,10 +20,10 @@ Qualification tests cover boundaries, invariance to untrusted input, metamorphic
 
 ## Historical outcome
 
-The [archived report](../evidence/rerun-attempt-01-s2a-report.json) records PASS, 23 baseline executions, zero baseline failures, 12/12 detected variants, 7/7 critical variants, 18/18 retained cases and 16/18 cases detecting at least one mutant. These are catalog-specific counts, not population statistics. The source and tests share an author; independent fault selection and portability have not been established.
+The [archived report](../evidence/rerun-attempt-01-s2a-report.json) records PASS, 23 baseline executions, zero baseline failures, 12/12 detected variants, 7/7 critical variants, 18/18 retained cases and 16/18 cases detecting at least one mutant. One author wrote the system, the faults and the tests, so 12/12 shows the harness works as designed, not that it finds faults nobody anticipated.
 
 ## Subsequent defect and correction
 
-The source project later found that a synchronous in-process reasoner could mutate shared nested input state. The current [pipeline](../reference_loop/pipeline.py) constructs detached requests and detects callback mutation; [safety-boundary tests](../tests/test_safety_boundaries.py) exercise mutation, exceptions and shadow behavior. This is a separate correction, not evidence that the original 12 mutants covered all input-mutation faults. The source record reports 57 tests passing in its larger private suite on September 20; this curated subset has not yet been rerun. No claim about asynchronous stale authority is made.
+The source project later found that a synchronous in-process reasoner could mutate shared nested input state. The current [pipeline](../reference_loop/pipeline.py) constructs detached requests and detects callback mutation; [safety-boundary tests](../tests/test_safety_boundaries.py) exercise mutation, exceptions and shadow behavior. None of the original 12 planted faults covered this defect. The 37 tests in the CI rerun passed; 3 catalog-check tests added since then pass locally ([record](../VERIFICATION.md)). Asynchronous reasoners were not tested.
 
 See [Reproduction guide](../REPRODUCE.md) for executable checks, and [limitations](../LIMITATIONS.md) for the scope.

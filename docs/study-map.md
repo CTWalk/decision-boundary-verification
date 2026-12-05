@@ -19,10 +19,11 @@
 | Fail closed | Refuse or defer rather than permit a new action when relevant evidence is invalid; no claim about physical stop behavior |
 | sEMG | Surface electromyography, a measurement of electrical muscle activity |
 | Quality score | Engineering diagnostic of specified signal features; not a clinical endpoint |
+| S0A, S0B, S1, S2A, S3 | Stage labels from the source project that remain in archived code and file names: S0A lifecycle contract, S0B reference loop, S1 fail-closed guards, S2A planted-fault qualification, S3 synthetic vision front-end. `s2h-…` files are the historical model calibration run |
 | Held-out confirmation | One participant reserved before the unchanged rule was applied; not population-level validation |
 
 ## Read the evidence at the right level
 
-A window is not an independent person. A repetition is not a new unique case. A detected planted fault is not an estimate of the probability of clinical harm. An observed lack of software violations does not establish that all failures have been covered.
+Count at the right unit: windows come from a few people, repeated runs are not new cases, and caught planted faults say nothing about faults nobody planted.
 
 The two studies share an interest in testing specified boundaries, but are not an end-to-end validated biomedical system. See [claim ledger](../evidence/README.md) and [limitations](../LIMITATIONS.md).

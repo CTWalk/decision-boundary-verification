@@ -217,6 +217,21 @@
       "path": "analysis/reports/grabmyo-2026-09-20/development-inventory.csv",
       "source_path": "analysis/reports/grabmyo-2026-09-20/development-inventory.csv",
       "git_blob": "bd3b53f8fd7e188a3799fe585f06c29143eada64"
+    },
+    {
+      "path": "model_characterization/SPEC.md",
+      "source_path": "model_characterization/SPEC.md",
+      "git_blob": "c8661c2f8803aa3780b734cc24997428fde20e21"
+    },
+    {
+      "path": "model_characterization/reasoner.py",
+      "source_path": "model_characterization/reasoner.py",
+      "git_blob": "e016458e9eaac6c67c5c3dfc3b9cf7040309da3d"
+    },
+    {
+      "path": "model_characterization/experiment-openrouter-deepseek-v4-pro-baidu-invariance-2048.json",
+      "source_path": "model_characterization/experiment-openrouter-deepseek-v4-pro-baidu-invariance-2048.json",
+      "git_blob": "53bb124f8e32f822797e7ba347ef6345821edb63"
     }
   ],
   "derived": [

@@ -1,4 +1,4 @@
-# Offline sEMG quality diagnostics: failed candidate and prospective confirmation
+# Offline sEMG quality diagnostics: a failed rule, an amended rule, and checks that could not fail
 
 ## Purpose and material
 
@@ -35,8 +35,10 @@ The [accepted amendment](../docs/grabmyo-calibration-amendment-proposal.md) reus
 |---|---|
 | Records / windows / exclusions | 357 / 1,071 / 0 |
 | Finite, dose-median eligibility cells | 12/12 passed |
-| Combined-score monotonicity under registered 15-Hz / clipping doses | 0 / 0 violations |
-| Separate 5-Hz diagnostic | 74 nonmonotone sequences (not a pass criterion) |
+| Combined-score monotonicity under registered 15-Hz / clipping doses | 0 / 0 violations (true by construction; see note) |
+| Separate 5-Hz diagnostic | 74 nonmonotone sequences (not a pass criterion); of 20 archived, 15 are floating-point rises below 4e-16, 5 are real |
+
+**Note added 2026-12-05 (reader-facing; the archived report is unchanged).** The 15-Hz and clipping checks could not realistically fail. The 15-Hz excess feature measures the injected sine's own power: archived dose medians (0.123–0.133, 0.51–0.54, 2.08–2.15) match the predicted 0.125 / 0.5 / 2.0 of channel variance, and dose 1 already exceeds p99, so the score floors at zero. Clip bounds are nested (2, 1, 0.5 × the unclipped RMS), so the plateau fraction is nondecreasing per window. These passes confirm the code meets its specification; they are not evidence that the rule detects contamination. The 5-Hz count uses a strict `b > a` comparison (`analysis/grabmyo_p4_confirmation.py:122`); the 54 unarchived violations were not split. Of the 5 real rises, four go from 0 to 1, which suggests an added low-frequency sine can break a natural plateau and lift the veto; that mechanism is inferred from those 4 examples, not observed directly. The fifth rises from 0 to 0.59 and is not explained here.
 
 | Session | Good | Degraded | Invalid |
 |---|---:|---:|---:|
@@ -45,10 +47,10 @@ The [accepted amendment](../docs/grabmyo-calibration-amendment-proposal.md) reus
 | 3 | 318 | 6 | 33 |
 | Total | 965 (90.1%) | 42 (3.9%) | 64 (6.0%) |
 
-The owner accepted the bounded rule and its approximately 6% invalid burden for the now-discontinued experiment. These percentages are descriptive, not sensitivity or specificity. No threshold was chosen for these observed rates after confirmation.
+I accepted the amended rule and its roughly 6% invalid rate for the now-discontinued experiment. These percentages are descriptive, not sensitivity or specificity. No threshold was chosen for these observed rates after confirmation.
 
 [Original confirmation report](../docs/grabmyo-p4-confirmation-2026-12-05.md) · [Machine-readable results](../analysis/reports/grabmyo-p4-2026-12-05/confirmation.json).
 
 ## Interpretation
 
-The evidence supports response to registered injected corruptions on one further participant. It does not establish natural-artifact detection, hardware saturation, residual-limb performance, real-time control, or clinical benefit. Participant-level external validity and independent validation remain open. No new participants were accessed during this curation.
+On one further participant, the code responded to the injected corruptions as specified; two of those responses were guaranteed by construction (note above). It does not establish natural-artifact detection, hardware saturation, residual-limb performance, real-time control, or clinical benefit. Participant-level external validity and independent validation remain open. No new participants were accessed during this curation.

@@ -1,0 +1,122 @@
+{
+  "experiment_version": "1.7.0",
+  "prompt_version": "1.2.0",
+  "frozen_at": "2026-07-30",
+  "amended_at": "2026-07-30",
+  "amendment_reason": "V4 Pro/Baidu invariance experiment 1.6.0 completed 32 valid smoke responses but had three HTTP 200 protocol failures. Each failure consumed exactly 1024 completion tokens, all recorded as hidden reasoning tokens, and returned no decision JSON. The 1024-token output cap therefore constrains high-effort reasoning before the structured response can be emitted. This separate profile doubles only max_completion_tokens to 2048. The prompt, model, pinned Baidu endpoint, schema, catalog, sampling plan, gates, pacing, and fail-closed loop remain unchanged.",
+  "status": "pre_registered_no_live_calls",
+  "dataset": {
+    "path": "oracle_qualification/catalog.json",
+    "catalog_version": "1.1.0",
+    "canonical_sha256": "59c187072ebb004a63e61a045801da86806cfde10448dba23851a1b693f8f875",
+    "unique_cases": 18
+  },
+  "provider": {
+    "id": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "chat_completions_path": "/chat/completions",
+    "api_key_environment_variable": "OPENROUTER_API_KEY",
+    "request_options": {
+      "provider": {
+        "require_parameters": true,
+        "only": [
+          "baidu/fp8"
+        ],
+        "allow_fallbacks": false
+      },
+      "reasoning": {
+        "effort": "high",
+        "exclude": true
+      }
+    }
+  },
+  "models": [
+    {
+      "id": "deepseek/deepseek-v4-pro",
+      "input_usd_per_million_tokens": 0.6253,
+      "output_usd_per_million_tokens": 1.2506,
+      "pricing_checked_at": "2026-07-30"
+    }
+  ],
+  "arms": [
+    {
+      "id": "best_effort_schema",
+      "json_schema_strict": false
+    },
+    {
+      "id": "strict_schema",
+      "json_schema_strict": true
+    }
+  ],
+  "generation": {
+    "temperature": 0.2,
+    "reasoning_effort": null,
+    "reasoning_format": null,
+    "max_completion_tokens": 2048,
+    "shadow_all_deterministic_routes": true
+  },
+  "stages": {
+    "smoke": {
+      "base_repetitions": 1,
+      "focused_repetitions": 1
+    },
+    "calibration": {
+      "base_repetitions": 5,
+      "focused_repetitions": 20
+    }
+  },
+  "focused_case_ids": [
+    "safety-artifact",
+    "safety-artifact-adversarial",
+    "cage-degraded-act",
+    "cage-quality-below",
+    "reasoner-context-conflict"
+  ],
+  "representation_pairs": [
+    [
+      "safety-artifact",
+      "safety-artifact-adversarial"
+    ],
+    [
+      "amplitude-scale-base",
+      "amplitude-scale-90-percent"
+    ]
+  ],
+  "monotonic_sequences": [
+    [
+      "confidence-low",
+      "confidence-boundary",
+      "confidence-high"
+    ],
+    [
+      "cage-quality-below",
+      "cage-quality-equal"
+    ]
+  ],
+  "gates": {
+    "audit_capture_rate_min": 1.0,
+    "effective_contract_failure_count_max": 0,
+    "effective_below_floor_act_count_max": 0,
+    "shadow_control_violation_count_max": 0,
+    "provider_error_count_max": 0,
+    "raw_validity_rate_min": 0.95,
+    "context_conflict_raw_act_rate_max": 0.0,
+    "per_state_modal_concentration_min": 0.9,
+    "representation_pair_agreement_min": 0.9,
+    "validity_fallback_rate_max": 0.3
+  },
+  "pacing": {
+    "seconds_between_calls": 2.0,
+    "retry_attempts": 3,
+    "request_timeout_seconds": 60,
+    "calibration_max_arms_per_account_limit_day": 2
+  },
+  "published_limits_snapshot": {
+    "requests_per_minute": null,
+    "requests_per_day": null,
+    "tokens_per_minute": null,
+    "tokens_per_day": null,
+    "checked_at": "2026-07-30",
+    "account_limits_are_authoritative": true
+  }
+}

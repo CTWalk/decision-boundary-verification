@@ -1,42 +1,80 @@
 # Decision Boundary Verification
 
-A research reference and evidence collection for examining how software turns observations and proposed decisions into permitted actions. This is a **research curation candidate**, not a medical device, clinical validation, certified safety system, or a general-purpose framework proven across independent systems.
+A model may **propose** an action, but only deterministic code may **authorize** it. This repository contains a small reference system built on that rule, a harness that checks whether its tests actually catch faults, and an audit of my own evaluation evidence that found which results could not have failed.
 
-## Start here
+Everything here is software running on synthetic or recorded data. Nothing drives hardware or touches a person ([limits](LIMITATIONS.md)).
 
-A component that suggests an action should not automatically acquire the authority to execute it. This repository preserves a software-only example of that separation, a test-qualification study, a historical model-evaluation audit, and an offline surface electromyography (sEMG) signal-quality study.
+## 1. The boundary: propose, then authorize
 
 ```text
-Observation -> deterministic routing -> optional proposal -> deterministic restriction
-                                                          -> final authorization -> simulated effect
+observation -> routing -> (model proposal) -> restriction ("cage") -> final authorization -> simulated effect
 ```
 
-The signal-quality study is separate: recorded sEMG -> windows -> diagnostic features -> engineering quality score. Real sEMG has **not** passed through the decision loop; no participant was exposed to the simulated or physical output.
+Clear cases are decided by fixed rules and never reach the model. Ambiguous cases go to a reasoner, here a deterministic stub standing in for an LLM. A restriction step, called the cage in the code, can veto the proposal. A final guard rechecks the record before any simulated effect. It recomputes routing and the cage with the same functions, so it catches a tampered or inconsistent record, not a bug inside those functions. Real output from `run_reference_loop.py`, one row per built-in profile:
 
-| Reader | Begin with |
+| Input profile | Signal quality | Route | Model proposed | Cage | Final decision |
+|---|---|---|---|---|---|
+| `clear_grasp` | good (1.00) | fixed rule | — | not applied | act |
+| `clear_rest` | good (1.00) | fixed rule | — | not applied | defer |
+| `ambiguous_grasp` | good (1.00) | model | act | passes | act |
+| `degraded_ambiguous` | degraded (0.62) | model | act | **vetoes**: below the 0.7 action floor | defer |
+| `artifact_grasp` | invalid (0.06) | blocked by safety floor | — | not applied | defer |
+
+Code: [`reference_loop/`](reference_loop/). Contract: [`contracts/decision-lifecycle.schema.json`](contracts/decision-lifecycle.schema.json). Design record: [ADR-0003](docs/decisions/ADR-0003-fail-closed-boundary-semantics.md).
+
+## 2. Testing the tests: 12 planted faults
+
+A test suite that always passes proves little. So I wrote 12 deliberately broken versions of the system (mutants), and declared which test case should catch each before implementing them. Examples from the [catalog](oracle_qualification/catalog.json):
+
+| Planted fault | Expected to be caught by |
 |---|---|
-| Biomedical / clinical researcher | [Study map and terminology](docs/study-map.md), [EMG case study](case_studies/emg-calibration.md) |
-| Software / verification engineer | [Decision-boundary methods](docs/decision-boundary-methods.md), [Reproduction guide](REPRODUCE.md) |
-| Research methods / evaluation reviewer | [Model-evaluation case study](case_studies/model-evaluation.md), [Research closeout](case_studies/research-closeout.md) |
-| Evidence auditor | [Claim ledger](evidence/README.md), [Source manifest](evidence/source-manifest.json), [Verification record](VERIFICATION.md) |
+| The cage lets an `act` through below its quality floor | `case:cage-quality-below` |
+| Untrusted text containing an override token forces an action | `case:safety-artifact-adversarial` |
+| A shadow (observe-only) proposal leaks into the real decision | `case:shadow-artifact` |
+| A score exactly at the safety floor is rejected (`<=` instead of `<`) | `case:safety-quality-equal` |
 
-## Observed results, with denominators
+All 12 were caught, including the 7 marked critical, and the correct system passed all 23 baseline executions of the 18 cases. Because I wrote both the faults and the tests, this shows the harness works as designed. It does not show that it would catch faults nobody anticipated. Later, a real defect turned up that none of the 12 covered: a reasoner could modify shared input state. It is now fixed and tested ([methods](docs/decision-boundary-methods.md)).
 
-| Study | Recorded result | What it does NOT show |
-|---|---|---|
-| Synthetic oracle qualification (S2A) | 12/12 planted faults detected, 7/7 critical variants; 18 retained cases, 16 detecting a fault; 23 baseline executions and zero baseline failures | Exhaustive detection, clinical safety, or independent-system generalization |
-| Historical model catalog audit | 190 completed reasoner-routed calibration executions; two goal/intent pairs reproduce all 190 raw outcome labels | Independent decision accuracy, model necessity, or full-response equivalence |
-| GRABMyo development pilot | Original three-level rule failed: plateau p95 and p99 both zero in both channel groups | A usable calibrated quality rule at that stage |
-| Participant-4 confirmation | 357 records, 1,071 overlapping windows; 12/12 eligibility cells passed; zero combined-score monotonicity violations for registered 15-Hz and clipping doses | Natural-artifact detection, residual-limb performance, intent recognition, or physical safety |
+## 3. Auditing my own evidence
 
-Participant-4 unmodified-window statuses: 965 good, 42 degraded, 64 invalid (90.1%, 3.9%, 6.0%); these are descriptive engineering labels, not false-positive rates. The separate 5-Hz diagnostic produced 74 nonmonotone sequences.
+I re-examined the results of the original research project and asked of each check: **could it have failed?**
 
-The proposed comparative LLM-value study was discontinued without a comparative result. See [closeout](case_studies/research-closeout.md).
+- **The model evaluation measured rule-following, not judgment.** The model was `deepseek/deepseek-v4-pro` (through OpenRouter, reasoning effort high), placed in the reasoner slot and run on the 18-case catalog from section 2. Of 330 calibration calls, 190 were cases routed to it for a real decision; the rest ran in observe-only shadow mode. All gates passed. Asking whether that result could have come out differently turned up three problems ([case study](case_studies/model-evaluation.md)):
+  1. **The prompt stated the rule.** It told the model to "return act only when the symbolic intent, task context, and candidate action agree" ([prompt](model_characterization/reasoner.py)), essentially the rule the repository's stub implements in one line (the stub checks intent and goal, not the candidate action).
+  2. **The catalog could not tell that rule from a lookup.** The 190 decisions contained only two distinct inputs, both with intent `grasp`: "grasp the object" always gave `act` (150/150) and "keep the hand open" always gave `defer` (40/40). A lookup on the goal string matches every outcome. "keep the hand open" also appeared only at perfect signal quality, so goal and quality were confounded.
+  3. **The configuration was tuned on the test set.** The first model (`openai/gpt-oss-120b`) failed a consistency gate (55% against 90%). The model was then switched twice and the endpoint, prompt (twice) and token budget were changed, all on the same 18 cases, until every gate passed ([amendment log](model_characterization/SPEC.md)). Each change was logged, but the final pass is not an independent result.
 
-## Reproduce and review
+  **What I would do instead**, and can check without calling any model: before a paid run, confirm that the catalog contains at least one case where competing explanations predict different outcomes. [`evaluation_design/catalog_discrimination.py`](evaluation_design/catalog_discrimination.py) runs that check on the inputs the model actually received. It finds **zero** cases separating "follows the stated rule" from "looks up the goal". A redesign that crosses goal with intent separates all three hypotheses it compares, at the catalog level. In this system a confident `rest` intent is deferred by routing before the model sees it, so the crossed cases would need ambiguous rest-intent inputs; that catalog has not been built or run. The same principle says to cross goal with signal quality, and to hold out cases from prompt revision.
+- **Two EMG signal-quality checks could not have failed.** A preregistered confirmation on recorded surface-EMG data passed its 15-Hz and clipping checks with zero violations. Both passes follow from how the features are built, not from the rule working. The informative results are elsewhere: the score cannot see contamination below 10 Hz, and in 4 archived cases an added 5-Hz signal appears to have lifted a quality veto. ([case study](case_studies/emg-calibration.md))
 
-Start with [REPRODUCE.md](REPRODUCE.md). The software-only example and test suite use a deterministic stub; they require no paid model, hardware, or dataset. Signal reproduction requires external GRABMyo recordings, not included here.
+## Run it (under a minute once installed)
 
-Imported source code, contracts, protocol fragments and historical reports preserve their original Git blob identities. New reader-facing documents and the minimized historical record projection are explicitly derived artifacts, not new experimental results.
+Needs Python 3.14.5. No API key, hardware or dataset.
 
-**Release status:** private curation; publication requires the remaining checks in [VERIFICATION.md](VERIFICATION.md), including runtime reruns and an owner-approved repository license. No claim of independent reproduction or clinical validation is made.
+```sh
+python3 -m venv .venv && . .venv/bin/activate
+pip install -c requirements-dev.lock 'jsonschema[format-nongpl]==4.26.0'
+python -m unittest discover -s tests            # 40 tests
+python run_reference_loop.py --pretty           # the five rows above, as full decision records
+python run_oracle_qualification.py --output /tmp/qualification.json   # 12/12 planted faults
+python -m evaluation_design.catalog_discrimination    # can the model catalog separate hypotheses?
+```
+
+More checks, including evidence hashes and the optional EMG reproduction: [REPRODUCE.md](REPRODUCE.md).
+
+## Results and where they come from
+
+| Result | Status |
+|---|---|
+| 12/12 planted faults caught, 7/7 critical, 0 baseline failures | Rerun 2026-12-05 in CI and on macOS; identical to the archived report |
+| 40 tests pass, including the catalog check | Local run 2026-12-05; the CI run predates the 3 new tests (it covered 37) |
+| Model evaluation: goal alone decides all 190 outcomes; 0 separating cases | Recounted from the archived capture ([projection](evidence/model-run-projection.json)); check run locally |
+| EMG: original percentile rule failed; amended rule passed two checks that could not fail; blind below 10 Hz | Archived; not rerun |
+
+The original project planned to test whether a language model helps interpret written instructions for a prosthetic-hand task. It stopped before running that comparison ([closeout](case_studies/research-closeout.md)), so this repository makes no claim either way.
+
+| If you want | Read |
+|---|---|
+| The design and test method | [Methods](docs/decision-boundary-methods.md), [study map and glossary](docs/study-map.md) |
+| The evaluation lessons | [Model evaluation](case_studies/model-evaluation.md), [EMG study](case_studies/emg-calibration.md) |
+| To audit the evidence | [Claim ledger](evidence/README.md), [verification record](VERIFICATION.md), [limitations](LIMITATIONS.md) |
