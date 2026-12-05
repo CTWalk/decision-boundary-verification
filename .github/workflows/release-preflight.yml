@@ -1,0 +1,68 @@
+name: Release preflight (software only)
+
+on:
+  push:
+    branches: [verification/release-preflight]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.5'
+      - name: Verify archived evidence identities
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib, subprocess
+          root = pathlib.Path('.')
+          manifest = json.loads((root/'evidence/source-manifest.json').read_text())
+          for entry in manifest['files'] + manifest['derived']:
+              actual = subprocess.check_output(['git','hash-object',entry['path']], text=True).strip()
+              assert actual == entry['git_blob'], entry['path']
+          print('Original and derived artifact identities match.')
+          fit = json.loads((root/'analysis/reports/grabmyo-2026-09-20/fit.json').read_text())
+          conf = json.loads((root/'analysis/reports/grabmyo-p4-2026-12-05/confirmation.json').read_text())
+          checks = {
+              'docs/grabmyo-calibration-amendment-proposal.md': conf['hashes']['amendment'],
+              'analysis/grabmyo_p4_confirmation.py': conf['hashes']['confirmation_script'],
+              'analysis/grabmyo_development_calibration.py': conf['hashes']['pilot_script'],
+              'analysis/reports/grabmyo-2026-09-20/fit.json': conf['hashes']['fit_json'],
+              'docs/grabmyo-calibration-contract-proposal.md': fit['hashes']['contract'],
+              'analysis/reports/grabmyo-2026-09-20/development-inventory.csv': fit['inventory_sha256'],
+          }
+          for path, expected in checks.items():
+              assert hashlib.sha256((root/path).read_bytes()).hexdigest() == expected, path
+          print('Six recorded SHA-256 identities match.')
+          PY
+      - name: Install pinned software-only dependencies
+        run: |
+          python --version
+          python -m pip install -c requirements-dev.lock 'jsonschema[format-nongpl]==4.26.0'
+          python -m pip freeze
+      - name: Contract validation
+        run: python validate_contracts.py
+      - name: Regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Reference loop smoke
+        run: python run_reference_loop.py --profile ambiguous_grasp --pretty
+      - name: Planted-fault qualification
+        run: python run_oracle_qualification.py --output "${RUNNER_TEMP}/qualification.json"
+      - name: Compare qualification with recorded acceptance
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          historical = json.loads(pathlib.Path('evidence/rerun-attempt-01-s2a-report.json').read_text())
+          fresh = json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'qualification.json').read_text())
+          assert fresh['status'] == 'PASS'
+          assert fresh['summary'] == historical['summary'], (fresh['summary'], historical['summary'])
+          assert fresh['acceptance_checks'] == historical['acceptance_checks']
+          assert {x['id']: x['detected'] for x in fresh['mutants']} == {x['id']: x['detected'] for x in historical['mutants']}
+          print(json.dumps(fresh['summary'], indent=2))
+          PY
