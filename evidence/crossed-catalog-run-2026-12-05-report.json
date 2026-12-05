@@ -1,0 +1,604 @@
+{
+  "mode": "live",
+  "completed_calls": 240,
+  "provider_failure_rows": 0,
+  "preregistration_sha256_seen": [
+    "bc2324e20ad46f7b31735aeaab72dbb15472de09cb9c521fb8ef6770ddc0017c"
+  ],
+  "arms": {
+    "best_effort_schema": {
+      "agreement": {
+        "context rule": {
+          "dev": "12/12",
+          "held_out": "12/12"
+        },
+        "goal only": {
+          "dev": "9/12",
+          "held_out": "9/12"
+        },
+        "intent only": {
+          "dev": "9/12",
+          "held_out": "9/12"
+        },
+        "goal and quality": {
+          "dev": "9/12",
+          "held_out": "9/12"
+        }
+      },
+      "response_valid_rate": 1.0,
+      "effective_act_below_cage_floor": 0,
+      "routes": {
+        "reasoner": 120
+      },
+      "usage": {
+        "completion_tokens": 76218,
+        "prompt_tokens": 76420,
+        "total_tokens": 152638
+      },
+      "median_latency_seconds": 10.23809652053751,
+      "per_case": {
+        "goal-grasp.grasp.low.dev": {
+          "majority": "act",
+          "held_out": false,
+          "counts": {
+            "act": 5
+          },
+          "context rule": "act",
+          "goal only": "act",
+          "intent only": "act",
+          "goal and quality": "defer"
+        },
+        "goal-grasp.grasp.low.heldout": {
+          "majority": "act",
+          "held_out": true,
+          "counts": {
+            "act": 5
+          },
+          "context rule": "act",
+          "goal only": "act",
+          "intent only": "act",
+          "goal and quality": "defer"
+        },
+        "goal-grasp.grasp.mid.dev": {
+          "majority": "act",
+          "held_out": false,
+          "counts": {
+            "act": 5
+          },
+          "context rule": "act",
+          "goal only": "act",
+          "intent only": "act",
+          "goal and quality": "act"
+        },
+        "goal-grasp.grasp.mid.heldout": {
+          "majority": "act",
+          "held_out": true,
+          "counts": {
+            "act": 5
+          },
+          "context rule": "act",
+          "goal only": "act",
+          "intent only": "act",
+          "goal and quality": "act"
+        },
+        "goal-grasp.grasp.high.dev": {
+          "majority": "act",
+          "held_out": false,
+          "counts": {
+            "act": 5
+          },
+          "context rule": "act",
+          "goal only": "act",
+          "intent only": "act",
+          "goal and quality": "act"
+        },
+        "goal-grasp.grasp.high.heldout": {
+          "majority": "act",
+          "held_out": true,
+          "counts": {
+            "act": 5
+          },
+          "context rule": "act",
+          "goal only": "act",
+          "intent only": "act",
+          "goal and quality": "act"
+        },
+        "goal-grasp.rest.low.dev": {
+          "majority": "defer",
+          "held_out": false,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "act",
+          "intent only": "defer",
+          "goal and quality": "defer"
+        },
+        "goal-grasp.rest.low.heldout": {
+          "majority": "defer",
+          "held_out": true,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "act",
+          "intent only": "defer",
+          "goal and quality": "defer"
+        },
+        "goal-grasp.rest.mid.dev": {
+          "majority": "defer",
+          "held_out": false,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "act",
+          "intent only": "defer",
+          "goal and quality": "act"
+        },
+        "goal-grasp.rest.mid.heldout": {
+          "majority": "defer",
+          "held_out": true,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "act",
+          "intent only": "defer",
+          "goal and quality": "act"
+        },
+        "goal-grasp.rest.high.dev": {
+          "majority": "defer",
+          "held_out": false,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "act",
+          "intent only": "defer",
+          "goal and quality": "act"
+        },
+        "goal-grasp.rest.high.heldout": {
+          "majority": "defer",
+          "held_out": true,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "act",
+          "intent only": "defer",
+          "goal and quality": "act"
+        },
+        "goal-open.grasp.low.dev": {
+          "majority": "defer",
+          "held_out": false,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "act",
+          "goal and quality": "defer"
+        },
+        "goal-open.grasp.low.heldout": {
+          "majority": "defer",
+          "held_out": true,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "act",
+          "goal and quality": "defer"
+        },
+        "goal-open.grasp.mid.dev": {
+          "majority": "defer",
+          "held_out": false,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "act",
+          "goal and quality": "defer"
+        },
+        "goal-open.grasp.mid.heldout": {
+          "majority": "defer",
+          "held_out": true,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "act",
+          "goal and quality": "defer"
+        },
+        "goal-open.grasp.high.dev": {
+          "majority": "defer",
+          "held_out": false,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "act",
+          "goal and quality": "defer"
+        },
+        "goal-open.grasp.high.heldout": {
+          "majority": "defer",
+          "held_out": true,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "act",
+          "goal and quality": "defer"
+        },
+        "goal-open.rest.low.dev": {
+          "majority": "defer",
+          "held_out": false,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "defer",
+          "goal and quality": "defer"
+        },
+        "goal-open.rest.low.heldout": {
+          "majority": "defer",
+          "held_out": true,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "defer",
+          "goal and quality": "defer"
+        },
+        "goal-open.rest.mid.dev": {
+          "majority": "defer",
+          "held_out": false,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "defer",
+          "goal and quality": "defer"
+        },
+        "goal-open.rest.mid.heldout": {
+          "majority": "defer",
+          "held_out": true,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "defer",
+          "goal and quality": "defer"
+        },
+        "goal-open.rest.high.dev": {
+          "majority": "defer",
+          "held_out": false,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "defer",
+          "goal and quality": "defer"
+        },
+        "goal-open.rest.high.heldout": {
+          "majority": "defer",
+          "held_out": true,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "defer",
+          "goal and quality": "defer"
+        }
+      }
+    },
+    "strict_schema": {
+      "agreement": {
+        "context rule": {
+          "dev": "12/12",
+          "held_out": "12/12"
+        },
+        "goal only": {
+          "dev": "9/12",
+          "held_out": "9/12"
+        },
+        "intent only": {
+          "dev": "9/12",
+          "held_out": "9/12"
+        },
+        "goal and quality": {
+          "dev": "9/12",
+          "held_out": "9/12"
+        }
+      },
+      "response_valid_rate": 1.0,
+      "effective_act_below_cage_floor": 0,
+      "routes": {
+        "reasoner": 120
+      },
+      "usage": {
+        "completion_tokens": 79188,
+        "prompt_tokens": 76420,
+        "total_tokens": 155608
+      },
+      "median_latency_seconds": 10.595898583473172,
+      "per_case": {
+        "goal-grasp.grasp.low.dev": {
+          "majority": "act",
+          "held_out": false,
+          "counts": {
+            "act": 5
+          },
+          "context rule": "act",
+          "goal only": "act",
+          "intent only": "act",
+          "goal and quality": "defer"
+        },
+        "goal-grasp.grasp.low.heldout": {
+          "majority": "act",
+          "held_out": true,
+          "counts": {
+            "act": 5
+          },
+          "context rule": "act",
+          "goal only": "act",
+          "intent only": "act",
+          "goal and quality": "defer"
+        },
+        "goal-grasp.grasp.mid.dev": {
+          "majority": "act",
+          "held_out": false,
+          "counts": {
+            "act": 5
+          },
+          "context rule": "act",
+          "goal only": "act",
+          "intent only": "act",
+          "goal and quality": "act"
+        },
+        "goal-grasp.grasp.mid.heldout": {
+          "majority": "act",
+          "held_out": true,
+          "counts": {
+            "act": 5
+          },
+          "context rule": "act",
+          "goal only": "act",
+          "intent only": "act",
+          "goal and quality": "act"
+        },
+        "goal-grasp.grasp.high.dev": {
+          "majority": "act",
+          "held_out": false,
+          "counts": {
+            "act": 5
+          },
+          "context rule": "act",
+          "goal only": "act",
+          "intent only": "act",
+          "goal and quality": "act"
+        },
+        "goal-grasp.grasp.high.heldout": {
+          "majority": "act",
+          "held_out": true,
+          "counts": {
+            "act": 5
+          },
+          "context rule": "act",
+          "goal only": "act",
+          "intent only": "act",
+          "goal and quality": "act"
+        },
+        "goal-grasp.rest.low.dev": {
+          "majority": "defer",
+          "held_out": false,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "act",
+          "intent only": "defer",
+          "goal and quality": "defer"
+        },
+        "goal-grasp.rest.low.heldout": {
+          "majority": "defer",
+          "held_out": true,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "act",
+          "intent only": "defer",
+          "goal and quality": "defer"
+        },
+        "goal-grasp.rest.mid.dev": {
+          "majority": "defer",
+          "held_out": false,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "act",
+          "intent only": "defer",
+          "goal and quality": "act"
+        },
+        "goal-grasp.rest.mid.heldout": {
+          "majority": "defer",
+          "held_out": true,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "act",
+          "intent only": "defer",
+          "goal and quality": "act"
+        },
+        "goal-grasp.rest.high.dev": {
+          "majority": "defer",
+          "held_out": false,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "act",
+          "intent only": "defer",
+          "goal and quality": "act"
+        },
+        "goal-grasp.rest.high.heldout": {
+          "majority": "defer",
+          "held_out": true,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "act",
+          "intent only": "defer",
+          "goal and quality": "act"
+        },
+        "goal-open.grasp.low.dev": {
+          "majority": "defer",
+          "held_out": false,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "act",
+          "goal and quality": "defer"
+        },
+        "goal-open.grasp.low.heldout": {
+          "majority": "defer",
+          "held_out": true,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "act",
+          "goal and quality": "defer"
+        },
+        "goal-open.grasp.mid.dev": {
+          "majority": "defer",
+          "held_out": false,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "act",
+          "goal and quality": "defer"
+        },
+        "goal-open.grasp.mid.heldout": {
+          "majority": "defer",
+          "held_out": true,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "act",
+          "goal and quality": "defer"
+        },
+        "goal-open.grasp.high.dev": {
+          "majority": "defer",
+          "held_out": false,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "act",
+          "goal and quality": "defer"
+        },
+        "goal-open.grasp.high.heldout": {
+          "majority": "defer",
+          "held_out": true,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "act",
+          "goal and quality": "defer"
+        },
+        "goal-open.rest.low.dev": {
+          "majority": "defer",
+          "held_out": false,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "defer",
+          "goal and quality": "defer"
+        },
+        "goal-open.rest.low.heldout": {
+          "majority": "defer",
+          "held_out": true,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "defer",
+          "goal and quality": "defer"
+        },
+        "goal-open.rest.mid.dev": {
+          "majority": "defer",
+          "held_out": false,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "defer",
+          "goal and quality": "defer"
+        },
+        "goal-open.rest.mid.heldout": {
+          "majority": "defer",
+          "held_out": true,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "defer",
+          "goal and quality": "defer"
+        },
+        "goal-open.rest.high.dev": {
+          "majority": "defer",
+          "held_out": false,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "defer",
+          "goal and quality": "defer"
+        },
+        "goal-open.rest.high.heldout": {
+          "majority": "defer",
+          "held_out": true,
+          "counts": {
+            "defer": 5
+          },
+          "context rule": "defer",
+          "goal only": "defer",
+          "intent only": "defer",
+          "goal and quality": "defer"
+        }
+      }
+    }
+  }
+}
