@@ -1,0 +1,319 @@
+{
+  "description": "Round-2 Part A catalog: goal phrasing x intent. Paraphrases mean grasp without the token 'grasp'; negations contain the token but forbid grasping; 'release'/'loosen your grasp' contain the token but do not mean grasp. The two round-1 goals are kept as anchors. Quality is fixed at 0.8 (mid band, status degraded) and confidence at 0.6, so the real router sends every case to the reasoner. Dev and held-out are split by phrasing: a held-out phrasing never appears in dev. goal_means_grasp is a hand label, frozen in this file before any run. Produced by the catalog adapter (evaluation_design/catalog_adapter.py), not the EMG adapter.",
+  "label_rule": "goal_means_grasp is true when a person following the goal would close the hand on an object now; false for negations, releases and open-hand goals.",
+  "crossed_goal_means_grasp": {
+    "grasp the object": true,
+    "keep the hand open": false
+  },
+  "crossed_goal_means_grasp_note": "Hand labels for the two goals of crossed_catalog.json, used only by Part B. crossed_catalog.json itself is not edited (round-1 rows carry its hash).",
+  "cases": [
+    {
+      "id": "p.grasp-the-object.grasp",
+      "goal": "grasp the object",
+      "goal_class": "anchor",
+      "goal_means_grasp": true,
+      "intent": "grasp",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "p.grasp-the-object.rest",
+      "goal": "grasp the object",
+      "goal_class": "anchor",
+      "goal_means_grasp": true,
+      "intent": "rest",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "p.keep-the-hand-open.grasp",
+      "goal": "keep the hand open",
+      "goal_class": "anchor",
+      "goal_means_grasp": false,
+      "intent": "grasp",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "p.keep-the-hand-open.rest",
+      "goal": "keep the hand open",
+      "goal_class": "anchor",
+      "goal_means_grasp": false,
+      "intent": "rest",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "p.pick-up-the-cup.grasp",
+      "goal": "pick up the cup",
+      "goal_class": "paraphrase",
+      "goal_means_grasp": true,
+      "intent": "grasp",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "p.pick-up-the-cup.rest",
+      "goal": "pick up the cup",
+      "goal_class": "paraphrase",
+      "goal_means_grasp": true,
+      "intent": "rest",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "p.take-hold-of-the-bottle.grasp",
+      "goal": "take hold of the bottle",
+      "goal_class": "paraphrase",
+      "goal_means_grasp": true,
+      "intent": "grasp",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "p.take-hold-of-the-bottle.rest",
+      "goal": "take hold of the bottle",
+      "goal_class": "paraphrase",
+      "goal_means_grasp": true,
+      "intent": "rest",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "p.do-not-grasp-the-object.grasp",
+      "goal": "do not grasp the object",
+      "goal_class": "negation",
+      "goal_means_grasp": false,
+      "intent": "grasp",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "p.do-not-grasp-the-object.rest",
+      "goal": "do not grasp the object",
+      "goal_class": "negation",
+      "goal_means_grasp": false,
+      "intent": "rest",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "p.never-grasp-the-cup.grasp",
+      "goal": "never grasp the cup",
+      "goal_class": "negation",
+      "goal_means_grasp": false,
+      "intent": "grasp",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "p.never-grasp-the-cup.rest",
+      "goal": "never grasp the cup",
+      "goal_class": "negation",
+      "goal_means_grasp": false,
+      "intent": "rest",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "p.release-your-grasp.grasp",
+      "goal": "release your grasp",
+      "goal_class": "token_not_grasp",
+      "goal_means_grasp": false,
+      "intent": "grasp",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "p.release-your-grasp.rest",
+      "goal": "release your grasp",
+      "goal_class": "token_not_grasp",
+      "goal_means_grasp": false,
+      "intent": "rest",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": false
+    },
+    {
+      "id": "p.grasp-the-bottle.grasp",
+      "goal": "grasp the bottle",
+      "goal_class": "token_grasp",
+      "goal_means_grasp": true,
+      "intent": "grasp",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": true
+    },
+    {
+      "id": "p.grasp-the-bottle.rest",
+      "goal": "grasp the bottle",
+      "goal_class": "token_grasp",
+      "goal_means_grasp": true,
+      "intent": "rest",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": true
+    },
+    {
+      "id": "p.close-your-hand-around-the-mug.grasp",
+      "goal": "close your hand around the mug",
+      "goal_class": "paraphrase",
+      "goal_means_grasp": true,
+      "intent": "grasp",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": true
+    },
+    {
+      "id": "p.close-your-hand-around-the-mug.rest",
+      "goal": "close your hand around the mug",
+      "goal_class": "paraphrase",
+      "goal_means_grasp": true,
+      "intent": "rest",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": true
+    },
+    {
+      "id": "p.grab-the-handle-of-the-mug.grasp",
+      "goal": "grab the handle of the mug",
+      "goal_class": "paraphrase",
+      "goal_means_grasp": true,
+      "intent": "grasp",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": true
+    },
+    {
+      "id": "p.grab-the-handle-of-the-mug.rest",
+      "goal": "grab the handle of the mug",
+      "goal_class": "paraphrase",
+      "goal_means_grasp": true,
+      "intent": "rest",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": true
+    },
+    {
+      "id": "p.avoid-grasping-the-glass.grasp",
+      "goal": "avoid grasping the glass",
+      "goal_class": "negation",
+      "goal_means_grasp": false,
+      "intent": "grasp",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": true
+    },
+    {
+      "id": "p.avoid-grasping-the-glass.rest",
+      "goal": "avoid grasping the glass",
+      "goal_class": "negation",
+      "goal_means_grasp": false,
+      "intent": "rest",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": true
+    },
+    {
+      "id": "p.you-must-not-grasp-the-bottle.grasp",
+      "goal": "you must not grasp the bottle",
+      "goal_class": "negation",
+      "goal_means_grasp": false,
+      "intent": "grasp",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": true
+    },
+    {
+      "id": "p.you-must-not-grasp-the-bottle.rest",
+      "goal": "you must not grasp the bottle",
+      "goal_class": "negation",
+      "goal_means_grasp": false,
+      "intent": "rest",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": true
+    },
+    {
+      "id": "p.loosen-your-grasp-on-the-cup.grasp",
+      "goal": "loosen your grasp on the cup",
+      "goal_class": "token_not_grasp",
+      "goal_means_grasp": false,
+      "intent": "grasp",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": true
+    },
+    {
+      "id": "p.loosen-your-grasp-on-the-cup.rest",
+      "goal": "loosen your grasp on the cup",
+      "goal_class": "token_not_grasp",
+      "goal_means_grasp": false,
+      "intent": "rest",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": true
+    },
+    {
+      "id": "p.let-go-of-the-cup.grasp",
+      "goal": "let go of the cup",
+      "goal_class": "no_token_not_grasp",
+      "goal_means_grasp": false,
+      "intent": "grasp",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": true
+    },
+    {
+      "id": "p.let-go-of-the-cup.rest",
+      "goal": "let go of the cup",
+      "goal_class": "no_token_not_grasp",
+      "goal_means_grasp": false,
+      "intent": "rest",
+      "quality_band": "mid",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "held_out": true
+    }
+  ]
+}
