@@ -24,6 +24,6 @@ The [archived report](../evidence/rerun-attempt-01-s2a-report.json) records PASS
 
 ## Subsequent defect and correction
 
-The source project later found that a synchronous in-process reasoner could mutate shared nested input state. The current [pipeline](../reference_loop/pipeline.py) constructs detached requests and detects callback mutation; [safety-boundary tests](../tests/test_safety_boundaries.py) exercise mutation, exceptions and shadow behavior. None of the original 12 planted faults covered this defect. The 37 tests in the CI rerun passed; 9 catalog-check tests added since then pass locally ([record](../VERIFICATION.md)). Asynchronous reasoners were not tested.
+The source project later found that a synchronous in-process reasoner could mutate shared nested input state. The current [pipeline](../reference_loop/pipeline.py) constructs detached requests and detects callback mutation; [safety-boundary tests](../tests/test_safety_boundaries.py) exercise mutation, exceptions and shadow behavior. None of the original 12 planted faults covered this defect. The 37 tests in the CI rerun passed; 9 catalog-check tests and 27 model-run driver tests added since then pass locally ([record](../VERIFICATION.md)). Asynchronous reasoners were not tested.
 
 See [Reproduction guide](../REPRODUCE.md) for executable checks, and [limitations](../LIMITATIONS.md) for the scope.

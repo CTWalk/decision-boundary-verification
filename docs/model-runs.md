@@ -160,3 +160,9 @@ python -m evaluation_design.run_model_round4 --live --report --output evidence/r
 
 The scoring code for rounds 2 to 4 is `score` in
 [`run_model_round2.py`](../evaluation_design/run_model_round2.py).
+The round 3 vs round 4 comparison and the round-4 hypothesis counts can be
+recounted without the drivers' scoring code:
+
+```
+python -I evaluation_design/recount_round3_vs_round4.py .
+```

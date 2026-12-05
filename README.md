@@ -24,7 +24,7 @@ pip install -r requirements-quality.lock
 Then three commands, each under a few seconds:
 
 ```sh
-python -m pytest tests tests_quality -q                            # 144 tests: 46 in tests/, 98 in tests_quality/
+python -m pytest tests tests_quality -q                            # 171 tests: 73 in tests/, 98 in tests_quality/
 python run_oracle_qualification.py --output /tmp/qualification.json  # 12/12 planted faults caught
 python -m evaluation_design.catalog_discrimination                  # separation matrices, historical and redesigned catalog
 ```
@@ -83,7 +83,7 @@ The model was `deepseek/deepseek-v4-pro` (through OpenRouter, reasoning effort h
 | Result | Status |
 |---|---|
 | 12/12 planted faults caught, 7/7 critical, 0 baseline failures | Rerun 2026-12-05 in CI run 47477109113 and on macOS; identical to the archived report |
-| 46 tests in `tests/` pass: the 37 archived tests and 9 catalog-check tests | Local run 2026-12-05; CI run 47477109113 covered only the 37 |
+| 73 tests in `tests/` pass: the 37 archived tests, 9 catalog-check tests and 27 model-run driver tests | Local run 2026-12-05; CI run 47477109113 covered only the 37 |
 | 98 tests in `tests_quality/` pass; mutation kill rate 66.7% to 89.6%; coverage 85.8% to 95.7% | Local run 2026-12-05 ([test quality](docs/test-quality.md)) |
 | Redesigned 24-case catalog separates every hypothesis pair; all cases reach the reasoner | Local run 2026-12-05 ([catalog redesign](docs/catalog-redesign.md)) |
 | Model runs: stated rule followed on the goal's meaning; without it, DeepSeek authorized 44/104 `rest` calls, Gemini 0/104 (53 invalid replies at 2048 tokens; 0 invalid at 8192) | Four preregistered local runs 2026-12-05, recounted independently ([model runs](docs/model-runs.md)) |

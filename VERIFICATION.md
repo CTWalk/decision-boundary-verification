@@ -48,6 +48,8 @@ Later on 2026-12-05, three source files were imported byte-for-byte (`model_char
 
 Still later on 2026-12-05, the catalog-check tests grew to 9 (46 tests in `tests/`), and 98 test-quality tests were added in `tests_quality/` ([test quality](docs/test-quality.md), [catalog redesign](docs/catalog-redesign.md)). A local run of the release preflight and of the quality check on this working tree passed. No CI run covers these changes yet.
 
+The four model-run preregistration commits (`36f1f24`, `d28af12`, `26b119d`, `25e7687`) each added driver tests: 7, 9, 6 and 5, so `tests/` now holds 73 tests (37 archived, 9 catalog-check, 27 driver). A local run of the release preflight on 2026-12-05 after round 4 passed: 73 tests OK, artifact identities match, qualification identical to the archive. `pytest tests tests_quality` gives 171 passed. No CI run covers these changes yet.
+
 ## Required before public release
 
 - [x] Fresh checkout; run contract validation, curated unit tests, and planted-fault qualification. Record actual Python/package versions and exact destination commit; preserve any failures. Completed at `37a2fad` in CI run 47477109113 and a local macOS run; no failures (see Software rerun above).
