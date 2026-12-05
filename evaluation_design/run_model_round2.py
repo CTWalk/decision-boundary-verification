@@ -108,9 +108,9 @@ def catalog_sha() -> str:
     return r1.canonical_hash({"crossed": r1.load_json(r1.CATALOG), "paraphrase": r1.load_json(PARAPHRASE)})
 
 
-def schedule(arms: list[str]) -> list[dict[str, Any]]:
+def schedule(arms: list[str], conditions: tuple[str, ...] = tuple(CONDITIONS)) -> list[dict[str, Any]]:
     return [{"condition": cond, "arm": arm, "case_id": c["id"], "repeat": r}
-            for cond in CONDITIONS for arm in arms for c in condition_cases(cond)
+            for cond in conditions for arm in arms for c in condition_cases(cond)
             for r in range(1, REPEATS + 1)]
 
 
@@ -124,17 +124,17 @@ def preregistration_committed(path: Path = PREREGISTRATION) -> bool:
 def run(*, live: bool, output: Path, transport_factory: Callable[[], Transport] = FixtureTransport,
         api_key: str | None = None, sleep: Callable[[float], None] = time.sleep,
         arms: list[str] | None = None, config_fn: Callable[[str], dict[str, Any]] | None = None,
-        preregistration: Path | None = None) -> dict[str, Any]:
+        preregistration: Path | None = None, conditions: tuple[str, ...] = tuple(CONDITIONS)) -> dict[str, Any]:
     config_fn, preregistration = config_fn or condition_config, preregistration or PREREGISTRATION  # later rounds
     if live and not api_key:
         raise ValueError("live run needs an API key")
     if not live and api_key:
         raise ValueError("dry run must not receive an API key")
     mode = "live" if live else "dry_run"
-    configs = {cond: config_fn(cond) for cond in CONDITIONS}
+    configs = {cond: config_fn(cond) for cond in conditions}
     config_shas = {cond: r1.canonical_hash(cfg) for cond, cfg in configs.items()}
     cat_sha = catalog_sha()
-    cases = {cond: {c["id"]: c for c in condition_cases(cond)} for cond in CONDITIONS}
+    cases = {cond: {c["id"]: c for c in condition_cases(cond)} for cond in conditions}
     prereg_sha = hashlib.sha256(preregistration.read_bytes()).hexdigest() if preregistration.exists() else None
     head = r1.git_head()
 
@@ -142,7 +142,7 @@ def run(*, live: bool, output: Path, transport_factory: Callable[[], Transport] 
     completed = {r["execution_key"] for r in existing if r["capture_complete"]}
     failures = Counter(r["execution_key"] for r in existing if not r["capture_complete"])
     counts = Counter()
-    planned = schedule(arms or list(configs["A"]["arms"]))
+    planned = schedule(arms or list(configs[conditions[0]]["arms"]), conditions)
     for identity in planned:
         cond = identity["condition"]
         key = r1.execution_key(identity, mode, config_shas[cond], cat_sha)
@@ -188,11 +188,12 @@ def case_outcome(outcomes: list[str | None]) -> str:
 
 
 def score(rows: list[dict[str, Any]], mode: str, config_fn: Callable[[str], dict[str, Any]] | None = None,
-          estimate_fn: Callable[[], dict[str, Any]] | None = None) -> dict[str, Any]:
+          estimate_fn: Callable[[], dict[str, Any]] | None = None,
+          conditions: tuple[str, ...] = tuple(CONDITIONS)) -> dict[str, Any]:
     config_fn, estimate_fn = config_fn or condition_config, estimate_fn or estimate
     cat_sha = catalog_sha()
     report: dict[str, Any] = {"mode": mode, "estimate": estimate_fn(), "conditions": {}}
-    for cond in CONDITIONS:
+    for cond in conditions:
         config_sha = r1.canonical_hash(config_fn(cond))
         current = [r for r in rows if r["execution_mode"] == mode and r.get("condition") == cond
                    and r["config_sha256"] == config_sha and r["catalog_sha256"] == cat_sha]
