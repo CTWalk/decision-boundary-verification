@@ -18,7 +18,7 @@ Every limit is stated here once. Other documents link here instead of repeating 
 - Rerun on 2026-12-05 in CI and on macOS ([record](VERIFICATION.md)).
 - The cage checks only signal quality (floor 0.7) and the safety floor, not intent or goal ([`cage.py:23-35`](reference_loop/cage.py)). Its recorded requirement, CAG-001 in the [catalog](oracle_qualification/catalog.json), asks only for the action-quality floor. Respecting the task context is the reasoner's requirement (REA-001).
 - So, under the default routing policy, a `rest` reading with confidence below 0.9 goes to the reasoner ([`routing.py:60-70`](reference_loop/routing.py)). If the reasoner proposes act and quality is at least 0.7, the act is authorized. The [catalog redesign](docs/catalog-redesign.md) shows this with a reasoner that always proposes act (local run).
-- The model run never saw a `rest` case: all 190 runs routed to the model had intent `grasp` ([projection](evidence/model-run-projection.json)).
+- The historical model run never saw a `rest` case: all 190 runs routed to the model had intent `grasp` ([projection](evidence/model-run-projection.json)). The 2026-12-05 runs did: without the stated rule, DeepSeek V4 Pro proposed act on 51 of 104 `rest` calls and the cage authorized 44 ([model runs](docs/model-runs.md)).
 - Signal quality cannot stand in for intent. In the decision loop, the EMG quality score comes only from clipped samples (|x| ≥ 0.99) and large jumps between samples (≥ 0.65) ([`emg.py:154-168`](reference_loop/emg.py)). Neither says which movement was meant. A clean signal from the wrong movement gets full quality, so the cage's quality floor does not reduce the intent risk above. The quality rule in the separate EMG study is no different: it scores low-frequency spectral excess and runs of three or more equal samples ([`features()`](analysis/grabmyo_development_calibration.py), line 32), with no information about the gesture.
 - The intent thresholds only make sense on the synthetic signal. The generator makes one unitless channel: a sine plus uniform noise, clamped to [-1, 1] ([`emg.py:68-80`](reference_loop/emg.py)). `rest` means mean absolute value below 0.06, and grasp confidence grows as (value − 0.06) / 0.30 ([`emg.py:158-163`](reference_loop/emg.py)). 0.06 sits between the built-in profiles: `clear_rest` has a mean absolute value of about 0.002 and `ambiguous_grasp` about 0.15 (local run, default seed). It does not come from muscle physiology or electrode gain, and nothing maps it to real sEMG in millivolts. So intent confidences, and the router's 0.9 cutoff applied to them, mean something only on this synthetic scale.
 
@@ -27,7 +27,16 @@ Every limit is stated here once. Other documents link here instead of repeating 
 - One local run on 2026-12-05. No CI run covers it yet.
 - Mutation scores depend on mutmut's mutation operators. 86 of the 443 new kills depend on golden tests, which pin current output rather than check it is right.
 - 300 generated examples per property is a sample, not a proof.
-- No model was run on the redesigned catalog. It shows which of four chosen hypotheses the catalog could tell apart, not which one a model follows.
+- The catalog matrix alone shows which of four chosen hypotheses the catalog could tell apart, not which one a model follows. The model runs below address that for two models.
+
+## Model runs on the redesigned catalogs (2026-12-05)
+
+- Three local runs, two models (DeepSeek V4 Pro, Gemini 3.8 Flash), one configuration each, 2 repeats per case in rounds 2 and 3. No independent party has run them.
+- The goal labels and the four hypotheses are the author's. A model could follow a rule not on the list.
+- Part B (no stated rule) is descriptive, not an ablation: the rest of the prompt still carries the task.
+- Gemini gave no valid decision on 53 of 320 calls, 47 of them in Part B, because its thinking counts inside the 2048-token limit. The valid replies may not be a random sample.
+- The round-3 preregistration text and its scoring code differ on empty replies; the code was followed and the rule was not changed after output ([details](docs/model-runs.md#limits-of-these-runs)).
+- Gemini probably ignored temperature 0.2.
 
 ## Historical model evaluation
 

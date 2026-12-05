@@ -3,8 +3,9 @@
 I ran the historical model calibration on inputs that could not tell two
 explanations of the model's behavior apart. This page shows that check, a
 redesigned catalog that fixes it, and the catalog run through the real router
-and cage. No model was run for any of this. All results here are from a local
-run on 2026-12-05.
+and cage. No model was run for any of this; the later model runs are in
+[model runs](model-runs.md). All results here are from a local run on
+2026-12-05.
 
 ## The question
 
