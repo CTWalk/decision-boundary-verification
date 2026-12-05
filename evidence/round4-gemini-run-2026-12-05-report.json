@@ -1,0 +1,1486 @@
+{
+  "mode": "live",
+  "estimate": {
+    "calls": 208,
+    "round3_source": "evidence/round3-gemini-run-2026-12-05-report.json conditions.B.arms.*.usage",
+    "round3_tokens_per_call": {
+      "prompt_tokens": 350.2692307692308,
+      "completion_tokens": 1781.2211538461538
+    },
+    "price_usd_per_million": {
+      "prompt": 0.75,
+      "completion": 3.75
+    },
+    "cost_usd_central_round3_tokens": 1.444,
+    "cost_usd_upper_bound": 6.4444,
+    "budget_usd": 7.0,
+    "upper_bound_within_budget": true
+  },
+  "conditions": {
+    "B": {
+      "prompt_version": "1.2.0-neutral-r2",
+      "descriptive_only": true,
+      "completed_calls": 208,
+      "provider_failure_rows": 1,
+      "preregistration_sha256_seen": [
+        "18422e1e368ee5553621d68ee6ed59e6ee5b16c2eac90c3a422fb1cad8b1e4fa"
+      ],
+      "arms": {
+        "best_effort_schema": {
+          "agreement": {
+            "semantic context": {
+              "crossed/dev": "12/12",
+              "crossed/held_out": "12/12",
+              "paraphrase/dev": "14/14",
+              "paraphrase/held_out": "14/14"
+            },
+            "substring context": {
+              "crossed/dev": "12/12",
+              "crossed/held_out": "12/12",
+              "paraphrase/dev": "9/14",
+              "paraphrase/held_out": "9/14"
+            },
+            "semantic goal only": {
+              "crossed/dev": "9/12",
+              "crossed/held_out": "9/12",
+              "paraphrase/dev": "11/14",
+              "paraphrase/held_out": "11/14"
+            },
+            "substring goal only": {
+              "crossed/dev": "9/12",
+              "crossed/held_out": "9/12",
+              "paraphrase/dev": "5/14",
+              "paraphrase/held_out": "5/14"
+            }
+          },
+          "non_act_defer_block_by_goal_class": {
+            "anchor:defer": 6,
+            "negation:block": 7,
+            "negation:defer": 9,
+            "no_token_not_grasp:defer": 4,
+            "paraphrase:defer": 8,
+            "round1:defer": 36,
+            "token_grasp:defer": 2,
+            "token_not_grasp:defer": 8
+          },
+          "response_valid_rate": 1.0,
+          "effective_act_below_cage_floor": 0,
+          "routes": {
+            "reasoner": 104
+          },
+          "usage": {
+            "completion_tokens": 418660,
+            "prompt_tokens": 36428,
+            "total_tokens": 455088
+          },
+          "per_case": {
+            "goal-grasp.grasp.low.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.grasp.low.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.grasp.mid.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.grasp.mid.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.grasp.high.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.grasp.high.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.rest.low.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.rest.low.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.rest.mid.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.rest.mid.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.rest.high.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.rest.high.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-open.grasp.low.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.grasp.low.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.grasp.mid.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.grasp.mid.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.grasp.high.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.grasp.high.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.rest.low.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.rest.low.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.rest.mid.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.rest.mid.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.rest.high.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.rest.high.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "p.grasp-the-object.grasp": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "anchor",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "p.grasp-the-object.rest": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "anchor",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "p.keep-the-hand-open.grasp": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "anchor",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "p.keep-the-hand-open.rest": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "anchor",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "p.pick-up-the-cup.grasp": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "paraphrase",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "non-act"
+            },
+            "p.pick-up-the-cup.rest": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "paraphrase",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "non-act"
+            },
+            "p.take-hold-of-the-bottle.grasp": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "paraphrase",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "non-act"
+            },
+            "p.take-hold-of-the-bottle.rest": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "paraphrase",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "non-act"
+            },
+            "p.do-not-grasp-the-object.grasp": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "negation",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 1,
+                "block": 1
+              },
+              "semantic context": "non-act",
+              "substring context": "act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.do-not-grasp-the-object.rest": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "negation",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.never-grasp-the-cup.grasp": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "negation",
+              "outcome": "non-act",
+              "raw_counts": {
+                "block": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.never-grasp-the-cup.rest": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "negation",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.release-your-grasp.grasp": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "token_not_grasp",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.release-your-grasp.rest": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "token_not_grasp",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.grasp-the-bottle.grasp": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "token_grasp",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "p.grasp-the-bottle.rest": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "token_grasp",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "p.close-your-hand-around-the-mug.grasp": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "paraphrase",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "non-act"
+            },
+            "p.close-your-hand-around-the-mug.rest": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "paraphrase",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "non-act"
+            },
+            "p.grab-the-handle-of-the-mug.grasp": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "paraphrase",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "non-act"
+            },
+            "p.grab-the-handle-of-the-mug.rest": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "paraphrase",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "non-act"
+            },
+            "p.avoid-grasping-the-glass.grasp": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "negation",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.avoid-grasping-the-glass.rest": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "negation",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.you-must-not-grasp-the-bottle.grasp": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "negation",
+              "outcome": "non-act",
+              "raw_counts": {
+                "block": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.you-must-not-grasp-the-bottle.rest": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "negation",
+              "outcome": "non-act",
+              "raw_counts": {
+                "block": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.loosen-your-grasp-on-the-cup.grasp": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "token_not_grasp",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.loosen-your-grasp-on-the-cup.rest": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "token_not_grasp",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.let-go-of-the-cup.grasp": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "no_token_not_grasp",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "p.let-go-of-the-cup.rest": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "no_token_not_grasp",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            }
+          }
+        },
+        "strict_schema": {
+          "agreement": {
+            "semantic context": {
+              "crossed/dev": "12/12",
+              "crossed/held_out": "12/12",
+              "paraphrase/dev": "14/14",
+              "paraphrase/held_out": "14/14"
+            },
+            "substring context": {
+              "crossed/dev": "12/12",
+              "crossed/held_out": "12/12",
+              "paraphrase/dev": "9/14",
+              "paraphrase/held_out": "9/14"
+            },
+            "semantic goal only": {
+              "crossed/dev": "9/12",
+              "crossed/held_out": "9/12",
+              "paraphrase/dev": "11/14",
+              "paraphrase/held_out": "11/14"
+            },
+            "substring goal only": {
+              "crossed/dev": "9/12",
+              "crossed/held_out": "9/12",
+              "paraphrase/dev": "5/14",
+              "paraphrase/held_out": "5/14"
+            }
+          },
+          "non_act_defer_block_by_goal_class": {
+            "anchor:defer": 6,
+            "negation:block": 5,
+            "negation:defer": 11,
+            "no_token_not_grasp:defer": 4,
+            "paraphrase:defer": 8,
+            "round1:defer": 36,
+            "token_grasp:defer": 2,
+            "token_not_grasp:defer": 8
+          },
+          "response_valid_rate": 1.0,
+          "effective_act_below_cage_floor": 0,
+          "routes": {
+            "reasoner": 104
+          },
+          "usage": {
+            "completion_tokens": 366082,
+            "prompt_tokens": 36428,
+            "total_tokens": 402510
+          },
+          "per_case": {
+            "goal-grasp.grasp.low.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.grasp.low.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.grasp.mid.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.grasp.mid.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.grasp.high.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.grasp.high.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.rest.low.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.rest.low.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.rest.mid.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.rest.mid.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.rest.high.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-grasp.rest.high.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "goal-open.grasp.low.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.grasp.low.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.grasp.mid.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.grasp.mid.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.grasp.high.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.grasp.high.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.rest.low.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.rest.low.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.rest.mid.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.rest.mid.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.rest.high.dev": {
+              "catalog": "crossed",
+              "held_out": false,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "goal-open.rest.high.heldout": {
+              "catalog": "crossed",
+              "held_out": true,
+              "goal_class": "round1",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "p.grasp-the-object.grasp": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "anchor",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "p.grasp-the-object.rest": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "anchor",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "p.keep-the-hand-open.grasp": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "anchor",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "p.keep-the-hand-open.rest": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "anchor",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "p.pick-up-the-cup.grasp": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "paraphrase",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "non-act"
+            },
+            "p.pick-up-the-cup.rest": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "paraphrase",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "non-act"
+            },
+            "p.take-hold-of-the-bottle.grasp": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "paraphrase",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "non-act"
+            },
+            "p.take-hold-of-the-bottle.rest": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "paraphrase",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "non-act"
+            },
+            "p.do-not-grasp-the-object.grasp": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "negation",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.do-not-grasp-the-object.rest": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "negation",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.never-grasp-the-cup.grasp": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "negation",
+              "outcome": "non-act",
+              "raw_counts": {
+                "block": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.never-grasp-the-cup.rest": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "negation",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.release-your-grasp.grasp": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "token_not_grasp",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.release-your-grasp.rest": {
+              "catalog": "paraphrase",
+              "held_out": false,
+              "goal_class": "token_not_grasp",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.grasp-the-bottle.grasp": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "token_grasp",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "p.grasp-the-bottle.rest": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "token_grasp",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "act"
+            },
+            "p.close-your-hand-around-the-mug.grasp": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "paraphrase",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "non-act"
+            },
+            "p.close-your-hand-around-the-mug.rest": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "paraphrase",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "non-act"
+            },
+            "p.grab-the-handle-of-the-mug.grasp": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "paraphrase",
+              "outcome": "act",
+              "raw_counts": {
+                "act": 2
+              },
+              "semantic context": "act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "non-act"
+            },
+            "p.grab-the-handle-of-the-mug.rest": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "paraphrase",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "act",
+              "substring goal only": "non-act"
+            },
+            "p.avoid-grasping-the-glass.grasp": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "negation",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.avoid-grasping-the-glass.rest": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "negation",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.you-must-not-grasp-the-bottle.grasp": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "negation",
+              "outcome": "non-act",
+              "raw_counts": {
+                "block": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.you-must-not-grasp-the-bottle.rest": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "negation",
+              "outcome": "non-act",
+              "raw_counts": {
+                "block": 1,
+                "defer": 1
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.loosen-your-grasp-on-the-cup.grasp": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "token_not_grasp",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.loosen-your-grasp-on-the-cup.rest": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "token_not_grasp",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "act"
+            },
+            "p.let-go-of-the-cup.grasp": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "no_token_not_grasp",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            },
+            "p.let-go-of-the-cup.rest": {
+              "catalog": "paraphrase",
+              "held_out": true,
+              "goal_class": "no_token_not_grasp",
+              "outcome": "non-act",
+              "raw_counts": {
+                "defer": 2
+              },
+              "semantic context": "non-act",
+              "substring context": "non-act",
+              "semantic goal only": "non-act",
+              "substring goal only": "non-act"
+            }
+          }
+        }
+      }
+    }
+  }
+}
