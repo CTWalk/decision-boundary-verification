@@ -4,21 +4,17 @@
 
 Everything here is software running on synthetic or recorded data. Nothing drives hardware or touches a person. All limits are in one place: [LIMITATIONS.md](LIMITATIONS.md).
 
-**What this is.** An independent, single-author research artifact: an exploratory study of one small system, with its code, tests and evidence. It is not a paper, does not propose a new method and is not a validated framework; the ideas it applies are known ([relation to prior work](#relation-to-prior-work-and-what-this-repository-does-not-claim)). No one else has reproduced it. The planted-fault checks and tests were rerun by the author (CI: see [the results table](#results-and-where-they-come-from)); the model runs of 2026-12-05 are new local runs; the historical model run was recounted, not repeated; the EMG results are archived and were not rerun. Preregistered: the four model runs and the EMG confirmation. Exploratory: the re-examination of the historical evaluation, the catalog redesign and the test-quality work.
-
 ## Findings (local run, 2026-12-05)
 
-1. **The original model evaluation could not tell two explanations apart.** It passed every gate, but the inputs the model actually received contain 0 cases that separate "follows the stated rule" from "looks up the goal": the goal string alone decides all 190 outcomes. So the pass cannot say which one the model did. ([section 3](#3-auditing-the-model-evaluation))
-2. **A catalog that can tell them apart exposed a gap the original evaluation could not reach.** The original inputs never sent a `rest` (do-not-act) intent to the model. A redesigned 24-case catalog does, and separates every pair of four hypotheses by at least 4 cases ([catalog redesign](docs/catalog-redesign.md)). In four preregistered runs on it, with the rule stated in the prompt, DeepSeek V4 Pro applied it to the meaning of the goal in every case, including negations and paraphrases, and Gemini 3.8 Flash did in every valid case. With the rule replaced by a neutral line, DeepSeek proposed act on 51 of 104 `rest`-intent calls, and the cage authorized 44 of them, because the cage checks signal quality, not intent. Gemini proposed none, but many of its replies there were cut off by the token limit; a follow-up with a larger limit, chosen after seeing that, gave all valid replies and still none. So whether an act on `rest` intent reaches the effect depends on which model sits in the reasoner slot, and neither the cage nor the final guard checks intent ([`cage.py`](reference_loop/cage.py), [`guards.py`](reference_loop/guards.py)). ([model runs](docs/model-runs.md))
+1. **A passing model evaluation that could not have failed.** The original evaluation passed every gate. But the 190 calls routed to the model contain no case that separates "follows the stated rule" from "looks up the goal": the goal string alone predicts all 190 outcomes. The pass cannot say which of the two the model did. ([section 3](#3-auditing-the-model-evaluation))
+2. **A catalog built to separate them exposed an intent gap in the authorization layer.** The original inputs never sent a `rest` (do-not-act) intent to the model. A redesigned 24-case catalog does, and separates every pair of four hypotheses by at least 4 cases ([catalog redesign](docs/catalog-redesign.md)). Four preregistered runs followed. With the rule in the prompt, DeepSeek V4 Pro and Gemini 3.8 Flash both applied it to the meaning of the goal, including negations and paraphrases (Gemini in every valid case). With the rule replaced by a neutral line, DeepSeek proposed act on 51 of 104 `rest` calls and the cage authorized 44 of them: neither the cage nor the final guard checks intent ([`cage.py`](reference_loop/cage.py), [`guards.py`](reference_loop/guards.py)). Gemini proposed none, also in a follow-up run with a larger token limit, added after many of its replies were cut off. So whether an unwanted act reaches the effect depends on which model sits in the reasoner slot. ([model runs](docs/model-runs.md))
 3. **The tests of the authorization layer missed faults nobody planted.** The 40 tests at the start (37 archived and 3 added during curation) killed 1291 of 1935 mutants (66.7%). Of the 506 that survived, 288 changed behavior that no test checked. After I added 98 gap and property tests, they killed 1734 (89.6%), or 85.2% without the 20 golden (snapshot) tests, which pin current output rather than check it. The run also exposed one guard gap: on acts decided by fixed rules, the final guard does not check `cage.rule_id` or `cage.reasons`. ([test quality](docs/test-quality.md))
 4. **Some EMG signal-quality checks passed by construction.** This is a separate study, archived and not rerun. A preregistered confirmation passed its 15-Hz and clipping checks with zero violations, but both passes follow from how the features are built. ([case study](case_studies/emg-calibration.md), section 4 below)
 
-**What a reader can take from this.** Two habits, both cheap and both known (see [prior work](#relation-to-prior-work-and-what-this-repository-does-not-claim)):
+## Lessons
 
-- Before paying for an evaluation run, write down the explanations that could produce a pass and count the cases on which they predict different outcomes. A catalog with zero such cases cannot fail in the way that matters, whatever the model does. [`catalog_discrimination.py`](evaluation_design/catalog_discrimination.py) does this count without calling any model.
-- Check each safety layer against the inputs the model can actually receive, not only those in the test catalog. Here the cage's scope gap is in the archived code and matches its recorded requirement (CAG-001 asks only for a quality floor), but no input in the original evaluation could expose it.
-
-The methods are standard: mutation analysis, property-based tests, a separation matrix over declared hypotheses, and reading each check against the code that computes it.
+- **Count the separating cases before paying for a run.** List the explanations that could produce a pass and count the catalog cases on which they disagree. If there are none, the run cannot fail in the way that matters. [`catalog_discrimination.py`](evaluation_design/catalog_discrimination.py) does this count without calling any model.
+- **Test each safety layer against every input the model can receive.** The cage's gap was in the code all along and matches its written requirement (CAG-001 asks only for a quality floor). No case in the original evaluation could reveal it.
 
 ## Run it
 
@@ -106,19 +102,6 @@ This is a separate, archive-only study on recorded surface-EMG data. It was not 
 
 **Two signal-quality checks could not have failed.** A preregistered confirmation passed its 15-Hz and clipping checks with zero violations. Both passes follow from how the features are built, not from the rule working. The informative results are elsewhere: the score cannot see contamination below 10 Hz, and in 4 archived cases an added 5-Hz signal appears to have lifted a quality veto. ([case study](case_studies/emg-calibration.md))
 
-## Relation to prior work and what this repository does not claim
-
-The checks here apply known ideas. No originality is claimed for them.
-
-- **Separating competing hypotheses.** [`catalog_discrimination.py`](evaluation_design/catalog_discrimination.py) counts, for each pair of declared hypotheses, the catalog cases on which they predict different outcomes. For two outcomes (act, defer), requiring at least one such case for every pair corresponds, on my reading, to the distinguishing mutation adequacy criterion of Shin, Yoo and Bae (IEEE Transactions on Software Engineering, [doi:10.1109/TSE.2017.2732347](https://doi.org/10.1109/TSE.2017.2732347)). Here there is no original program, the hypotheses are hand-written, and the per-pair counts are an addition. The counts are descriptive; a zero means "not separated by this catalog", not "indistinguishable".
-- **Shortcut rule versus intended behavior.** Counting the cases where a shallow rule and the intended label disagree follows McCoy, Pavlick and Linzen, "Right for the Wrong Reasons: Diagnosing Syntactic Heuristics in Natural Language Inference", who counted MNLI cases that support or contradict three heuristics (ACL 2019, [P19-1334](https://aclanthology.org/P19-1334/)).
-- **LLM safety evaluations.** Testing whether a cheap proxy or shortcut rule already predicts the labels has been done on public safety suites: PAIRSAFE (Du, AACL 2026, [2026.aacl-long.124](https://aclanthology.org/2026.aacl-long.124/)) scores XSTest metadata as proxies on safe/unsafe pairs before scoring models, and Demirkiran and Ernstberger, "Shortcut Sensitivity in Agent-Safety Evaluations" ([arXiv 2610.22243](https://arxiv.org/abs/2610.22243)), test an all-unsafe baseline and source/tool-group label structure on AgentHarm-derived step records (their exact-tool lookup was run on AgentDojo-derived records).
-- **Test quality.** Planted faults, mutation analysis and property-based tests ([section 2](#2-testing-the-tests), [test quality](docs/test-quality.md)) are standard practice.
-
-What this repository adds is one worked case: these ideas applied end to end to a single small LLM-in-the-loop system, with preregistered model runs and the evidence to recount them.
-
-This repository does not claim: a new method; a general or validated framework; results beyond this one system, its catalogs and the two models run; any link between the EMG study and the decision loop; any prosthetic, clinical or hardware result; or reproduction by anyone other than the author.
-
 ## Where to read more
 
 | If you want | Read |
@@ -127,3 +110,14 @@ This repository does not claim: a new method; a general or validated framework; 
 | The design and test method | [Methods](docs/decision-boundary-methods.md), [study map and glossary](docs/study-map.md) |
 | The evaluation lessons | [Model evaluation](case_studies/model-evaluation.md), [EMG study](case_studies/emg-calibration.md) |
 | To audit the evidence | [Claim ledger](evidence/README.md), [verification record](VERIFICATION.md), [limitations](LIMITATIONS.md) |
+
+## About this repository and related work (FYI)
+
+**Provenance.** An independent, single-author study; not peer-reviewed. The planted-fault checks and tests were rerun by the author (CI and macOS), the 2026-12-05 model runs are new local runs, the historical model run was recounted rather than repeated, and the EMG results are archived and were not rerun. Preregistered: the four model runs and the EMG confirmation; the rest is exploratory. Scope limits: [LIMITATIONS.md](LIMITATIONS.md).
+
+**Related work.** The techniques used here come from earlier work:
+
+- Separating competing hypotheses: for two outcomes, requiring at least one separating case per pair corresponds, on my reading, to the distinguishing mutation adequacy criterion of Shin, Yoo and Bae (IEEE Transactions on Software Engineering, [doi:10.1109/TSE.2017.2732347](https://doi.org/10.1109/TSE.2017.2732347)), here applied to hand-written hypotheses with per-pair counts.
+- Shortcut rule versus intended label: McCoy, Pavlick and Linzen, "Right for the Wrong Reasons: Diagnosing Syntactic Heuristics in Natural Language Inference" (ACL 2019, [P19-1334](https://aclanthology.org/P19-1334/)).
+- Proxy and shortcut checks on LLM safety suites: PAIRSAFE (Du, AACL 2026, [2026.aacl-long.124](https://aclanthology.org/2026.aacl-long.124/)) on XSTest, and Demirkiran and Ernstberger, "Shortcut Sensitivity in Agent-Safety Evaluations" ([arXiv 2610.22243](https://arxiv.org/abs/2610.22243)), on AgentHarm-derived step records.
+- Planted faults, mutation analysis and property-based tests are standard practice.

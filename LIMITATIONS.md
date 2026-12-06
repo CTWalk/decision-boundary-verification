@@ -5,7 +5,7 @@ Every limit is stated here once. Other documents link here instead of repeating 
 ## Whole repository
 
 - This is a curated research record. It is not a medical device, a certified safety system, or a general framework shown to work on other systems.
-- It is a single-author exploratory study, not peer-reviewed. No originality is claimed for its methods; related work is listed in the [README](README.md#relation-to-prior-work-and-what-this-repository-does-not-claim).
+- It is a single-author exploratory study, not peer-reviewed. No originality is claimed for its methods; related work is listed in the [README](README.md#about-this-repository-and-related-work-fyi).
 - The project is closed. No further experiments are planned; open questions stay open.
 - It makes no clinical, regulatory, patient-safety or physical-actuation claim. Nothing here is approved for use on a person, and no participant was exposed to any simulated or physical output.
 - The software study and the EMG study are separate. Real sEMG never passed through the decision loop.
