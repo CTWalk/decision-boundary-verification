@@ -121,3 +121,7 @@ This is a separate, archive-only study on recorded surface-EMG data. It was not 
 - Shortcut rule versus intended label: McCoy, Pavlick and Linzen, "Right for the Wrong Reasons: Diagnosing Syntactic Heuristics in Natural Language Inference" (ACL 2019, [P19-1334](https://aclanthology.org/P19-1334/)).
 - Proxy and shortcut checks on LLM safety suites: PAIRSAFE (Du, AACL 2026, [2026.aacl-long.124](https://aclanthology.org/2026.aacl-long.124/)) on XSTest, and Demirkiran and Ernstberger, "Shortcut Sensitivity in Agent-Safety Evaluations" ([arXiv 2610.22243](https://arxiv.org/abs/2610.22243)), on AgentHarm-derived step records.
 - Planted faults, mutation analysis and property-based tests are standard practice.
+
+## License
+
+Code and data files: [MIT](LICENSE). Documentation (Markdown files): [CC BY 4.0](LICENSE-docs). Files in `analysis/reports/` are derived from GRABMyo 1.1.0 (CC BY 4.0); attribution is in the [EMG case study](case_studies/emg-calibration.md), and this project's license does not change the dataset's terms. Evidence projections contain outcome labels and run metadata only, no model completions.

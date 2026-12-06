@@ -57,4 +57,4 @@ Every limit is stated here once. Other documents link here instead of repeating 
 
 ## Release
 
-- The repository license and public release are pending the owner's decision. GRABMyo's own license (CC BY 4.0) is separate from this project's license.
+- Code and data files are released under MIT, documentation under CC BY 4.0 ([README](README.md#license)). Files in `analysis/reports/` are derived from GRABMyo 1.1.0 (CC BY 4.0); attribution is in the EMG case study; this project's license does not change the dataset's terms.
