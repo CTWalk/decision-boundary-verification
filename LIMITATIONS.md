@@ -17,7 +17,7 @@ Every limit is stated here once. Other documents link here instead of repeating 
 
 - One author built the system, the planted faults and the tests. The 12 faults are a small, hand-chosen set.
 - Not established: behavior on an independently built system, a full hazard analysis, tamper-proof audit records, or correctness with asynchronous reasoners.
-- Rerun on 2026-12-05 in CI and on macOS ([record](VERIFICATION.md)).
+- Rerun on macOS on 2026-12-05 and in CI on 2026-12-06 ([record](VERIFICATION.md)).
 - The cage checks only signal quality (floor 0.7) and the safety floor, not intent or goal ([`cage.py:23-35`](reference_loop/cage.py)). Its recorded requirement, CAG-001 in the [catalog](oracle_qualification/catalog.json), asks only for the action-quality floor. Respecting the task context is the reasoner's requirement (REA-001).
 - So, under the default routing policy, a `rest` reading with confidence below 0.9 goes to the reasoner ([`routing.py:60-70`](reference_loop/routing.py)). If the reasoner proposes act and quality is at least 0.7, the act is authorized. The [catalog redesign](docs/catalog-redesign.md) shows this with a reasoner that always proposes act (local run).
 - The historical model run never saw a `rest` case: all 190 runs routed to the model had intent `grasp` ([projection](evidence/model-run-projection.json)). The 2026-12-05 runs did: without the stated rule, DeepSeek V4 Pro proposed act on 51 of 104 `rest` calls and the cage authorized 44 ([model runs](docs/model-runs.md)).
@@ -26,7 +26,7 @@ Every limit is stated here once. Other documents link here instead of repeating 
 
 ## Test-quality and catalog work
 
-- One local run on 2026-12-05. No CI run covers it yet.
+- The mutation run is one local run on 2026-12-05; the 98 added tests were rerun in CI run 47612721123.
 - Mutation scores depend on mutmut's mutation operators. 86 of the 443 new kills depend on golden tests, which pin current output rather than check it is right.
 - 300 generated examples per property is a sample, not a proof.
 - The catalog matrix alone shows which of four chosen hypotheses the catalog could tell apart, not which one a model follows. The model runs below address that for two models.

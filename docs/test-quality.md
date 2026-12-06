@@ -248,4 +248,4 @@ python -m coverage run --branch --source=reference_loop -m pytest tests tests_qu
 python -m coverage report
 ```
 
-The mutation run is manual. The quality workflow is set to run only the property and gap tests; it has not run in CI yet (local run).
+The mutation run is manual. The quality workflow is set to run only the property and gap tests; it passed in CI run 47612721123 on 2026-12-06 (98 passed).
