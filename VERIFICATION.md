@@ -50,7 +50,7 @@ Still later on 2026-12-05, the catalog-check tests grew to 9 (46 tests in `tests
 
 The four model-run preregistration commits (`36f1f24`, `d28af12`, `26b119d`, `25e7687`) each added driver tests: 7, 9, 6 and 5, so `tests/` now holds 73 tests (37 archived, 9 catalog-check, 27 driver). A local run of the release preflight on 2026-12-05 after round 4 passed: 73 tests OK, artifact identities match, qualification identical to the archive. `pytest tests tests_quality` gives 171 passed. No CI run covers these changes yet.
 
-The 14 commits after `37a2fad` were re-authored with a noreply email before their first push; contents and dates are unchanged. Evidence files and documents keep the original commit ids; [the commit map](evidence/commit-map-2026-12-05.md) gives the published id for each.
+Of the 15 commits after `37a2fad`, the first 14 were re-authored with a noreply email before their first push (the 15th was written with it); contents and dates are unchanged. Evidence files and documents keep the original commit ids; [the commit map](evidence/commit-map-2026-12-05.md) gives the re-authored id for each. On 2026-12-06, before the public release, all 20 commits were re-authored again to one anonymous name and noreply email, again with identical trees and dates; [the second map](evidence/commit-map-2026-12-06.md) gives the public id for every id cited in this file (for example `37a2fad` is public `249831e`). CI run 47477109113 ran in the author's private repository on `37a2fad`.
 
 ## Required before public release
 
