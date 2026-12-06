@@ -1,11 +1,13 @@
 # Catalog redesign: a test catalog that can tell hypotheses apart
 
-I ran the historical model calibration on inputs that could not tell two
-explanations of the model's behavior apart. This page shows that check, a
-redesigned catalog that fixes it, and the catalog run through the real router
-and cage. No model was run for any of this; the later model runs are in
-[model runs](model-runs.md). All results here are from a local run on
-2026-12-05.
+The historical model calibration ran on inputs with zero cases separating
+"follows the stated rule" from "looks up the goal". This page counts the
+separating cases for four hypotheses, builds a 24-case catalog in which every
+pair is separated by at least 4 cases, and runs it through the real router and
+cage. With a reasoner that always proposes act, that run already shows the
+cage passing act on `rest` intent; the [model runs](model-runs.md) that
+followed show a real model doing it. All results here are from a local run on
+2026-12-05, with stub reasoners only.
 
 ## The question
 
@@ -111,14 +113,13 @@ hand-built `SyntheticEmgWindow` (a sine plus a few single-sample spikes) can
 reach all 6, with any goal. The catalog adapter is still simpler: it sets the
 facts directly instead of searching for a signal that produces them.
 
-## What this cannot show
+## Scope
 
-- No model was run. The matrix says which hypotheses this catalog could tell
-  apart. It says nothing about which one a real model follows.
-- The four hypotheses are ones I chose. A model could follow a rule that is
-  not on the list.
-- The catalog adapter skips signal processing. Its cases test routing, the
-  cage and the catalog design, not EMG feature extraction.
+- The matrix shows which hypotheses this catalog can tell apart; which one a
+  model follows is measured in the [model runs](model-runs.md).
+- The four hypotheses are the ones I chose; a model could follow another rule.
+- The catalog adapter sets the facts directly, so its cases test routing, the
+  cage and the catalog design. EMG feature extraction is outside it.
 
 ## Reproduce
 

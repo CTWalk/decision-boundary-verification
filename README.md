@@ -2,7 +2,7 @@
 
 **Research question.** When a verification or evaluation check passes, could it have failed? A check that cannot fail tells you nothing about the system it checks. I ask this of every check in a small LLM-in-the-loop decision system: a model may propose an action, and only deterministic code may authorize it.
 
-Everything here is software running on synthetic or recorded data. Nothing drives hardware or touches a person. All limits are in one place: [LIMITATIONS.md](LIMITATIONS.md).
+Several could not. The clearest case is the model evaluation: it passed every gate on inputs where the goal string alone predicts every outcome. A catalog built to separate the competing explanations then exposed an intent gap in the authorization layer that the evaluation had never exercised.
 
 ## Findings (local run, 2026-12-05)
 
@@ -76,7 +76,7 @@ I re-examined the results of the original research project and asked of each che
 
 The model was `deepseek/deepseek-v4-pro` (through OpenRouter, reasoning effort high), placed in the reasoner slot and run on the 18-case catalog from section 2. Of 330 calibration calls, the router sent 190 to the model and decided the other 140 itself. All gates passed ([combined report](evidence/s2h-openrouter-v4-pro-baidu-invariance-2048-calibration-combined.json): `status` PASS, every model and harness check true). Asking whether that result could have come out differently turned up three problems ([case study](case_studies/model-evaluation.md)):
 
-1. **The prompt stated the rule.** It told the model to "return act only when the symbolic intent, task context, and candidate action agree" ([prompt](model_characterization/reasoner.py)), essentially the rule the repository's stub implements in one line (the stub checks intent and goal, not the candidate action).
+1. **The prompt stated the rule.** It told the model to "return act only when the symbolic intent, task context, and candidate action agree" ([prompt](model_characterization/reasoner.py)), close to the rule the repository's stub implements in one line (the stub checks intent and goal, not the candidate action).
 2. **The catalog could not tell that rule from a lookup.** The 190 decisions contained only two distinct goal-and-intent pairs, both with intent `grasp`: "grasp the object" always gave `act` (150/150) and "keep the hand open" always gave `defer` (40/40). A lookup on the goal string matches every outcome. "keep the hand open" also appeared only at perfect signal quality, so goal and quality were confounded.
 3. **The configuration was tuned on the test set.** The first model (`openai/gpt-oss-120b`) failed a consistency gate (55% against 90%). The model was then switched twice and the endpoint, prompt (twice) and token budget were changed, all on the same 18 cases, until every gate passed ([amendment log](model_characterization/SPEC.md)). Each change was logged, but the final pass is not an independent result.
 
@@ -113,7 +113,7 @@ This is a separate, archive-only study on recorded surface-EMG data. It was not 
 
 ## About this repository and related work (FYI)
 
-**Provenance.** An independent, single-author study; not peer-reviewed. The planted-fault checks and tests were rerun by the author (CI and macOS), the 2026-12-05 model runs are new local runs, the historical model run was recounted rather than repeated, and the EMG results are archived and were not rerun. Preregistered: the four model runs and the EMG confirmation; the rest is exploratory. Scope limits: [LIMITATIONS.md](LIMITATIONS.md).
+**Provenance.** An independent, single-author study; not peer-reviewed. Everything here is software running on synthetic or recorded data; nothing drives hardware or touches a person. The planted-fault checks and tests were rerun by the author (CI and macOS), the 2026-12-05 model runs are new local runs, the historical model run was recounted rather than repeated, and the EMG results are archived and were not rerun. Preregistered: the four model runs and the EMG confirmation; the rest is exploratory. Scope limits: [LIMITATIONS.md](LIMITATIONS.md).
 
 **Related work.** The techniques used here come from earlier work:
 
