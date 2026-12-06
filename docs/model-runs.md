@@ -5,8 +5,10 @@ preregistration was committed before its first call, and the driver refuses a
 live run otherwise. Every output row carries the git commit and the
 preregistration's SHA-256. The evidence files store a projection only: no
 prompts, completions or rationales. All counts below can be recounted from
-those files; rounds 2 to 4 were recounted by a script that does not use the
-drivers' scoring code, with no mismatches.
+those files; rounds 2 to 4 were recounted by scripts that do not use the
+drivers' scoring code, with no mismatches. Only the round 3 vs round 4 recount
+is published (see [Recount](#recount)); the others can be redone from the
+projections and catalogs.
 
 | Round | Model (OpenRouter, provider pinned) | Preregistration | Evidence |
 |---|---|---|---|
